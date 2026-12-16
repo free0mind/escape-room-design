@@ -77,5 +77,7 @@ python3 production/browsercheck.py
 
 在仓库根目录执行 `python3 production/handoff.py`。打包前会核实交付目录的 SHA-256 清单，打包后再读取压缩包，逐个比对内容。脚本会更新根目录同名的两份本地归档，Git 忽略这两个文件。
 
-- `十二号站_完整交付.zip` 包含 README、创作准则、源稿与脚本、九组交付物、文件清单与离线总览。解压后打开 `十二号站/deliverables/index.html`。
-- `十二号站_无剧透物料.zip` 仅含两张主视觉、30 秒竖版预告与字幕。只需分发该包即可展示玩家向素材。
+两份归档和[合作放映包](partner/README.md)均在包内根目录保留 [WORK-ADOPTION.md](../WORK-ADOPTION.md) 和 [licenses/ai-context/](../licenses/ai-context/)。许可文件放在 `deliverables/` 外，不改变原交付清单。授权范围及生效状态请查看随包配置。
+
+- `十二号站_完整交付.zip` 包含 README、创作准则、源稿与脚本、九组交付物、文件清单、离线总览、玩家视角剧情稿和合作放映文件。解压后打开 `十二号站/deliverables/index.html`。
+- `十二号站_无剧透物料.zip` 除许可文件外，仅含两张主视觉、30 秒竖版预告与字幕。

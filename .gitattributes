@@ -1,5 +1,8 @@
 # Preserve exact bytes in the cross-platform SHA-256 manifest.
 deliverables/** -text
+# Keep the pinned license and its configuration identical in offline copies.
+licenses/ai-context/*.md text eol=lf
+WORK-ADOPTION.md text eol=lf
 *.blend binary
 *.png binary
 *.jpg binary
