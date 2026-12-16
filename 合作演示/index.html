@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>十二号站　｜　合作伙伴介绍</title>
+<style>
+*{box-sizing:border-box}html{background:#081112;color-scheme:dark}
+body{margin:0;background:radial-gradient(71% 70% at 75% 14%,#14272873,transparent),#081112;color:#f4efdf;font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+body{--orange:#ff7449;--mint:#a9d9c9;--grey:#9eafad;--line:#2a3b39;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+main,header{width:min(94vw,1840px);margin:auto}
+header{height:clamp(70px,11vh,120px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(18px,1.5vw,26px);font-weight:600;letter-spacing:.08em;display:flex;align-items:center;gap:18px}
+h1 b{color:var(--orange);font:900 38px/.9 Arial,sans-serif;letter-spacing:-.1em;transform:skew(-8deg);margin-right:4px;clip-path:polygon(0 0,100% 0,100% 56%,0 56%,0 61%,100% 61%,100% 100%,0 100%)}
+h1 em{color:var(--grey);font:500 14px var(--mono);letter-spacing:.11em}
+.kind{letter-spacing:.1em;color:#c5d1ca;font-size:14px}.kind span{padding-left:22px;color:#ee986f}
+main{padding-top:3.8vh;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,23vw,420px);gap:2.5vw;align-items:start;padding-bottom:30px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;outline:1px solid #263b38;max-height:67vh;object-fit:contain}
+nav{display:flex;flex-direction:column;min-height:0;height:calc(min((94vw - clamp(300px,23vw,420px) - 2.5vw)*.5625,67vh) + 116px);border-top:2px solid #a4c2b6;border-bottom:1px solid var(--line)}
+nav h2{font-weight:500;font-size:19px;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 13px}
+nav h2 span{font:14px var(--mono);color:var(--mint)}
+#chapters{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3a5250 #0a1414;overscroll-behavior:contain}
+button{color:#e5e8dc;width:100%;display:flex;align-items:center;gap:1.1em;font:inherit;font-size:clamp(15px,1.05vw,19px);background:none;border:0;cursor:pointer;text-align:left;border-top:1px solid var(--line);padding:13px 16px;position:relative}
+button time{font:14px var(--mono);color:var(--grey);font-variant-numeric:tabular-nums}
+button:hover{background:#182929}
+button[aria-current=true]{background:#213c3a;color:#fff9ec;box-shadow:inset 3px 0 var(--orange)}
+button[aria-current=true] time{color:#ff986c}button[aria-current=true] i{margin-left:auto;border-left:8px solid var(--orange);border-block:5px solid transparent}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+.info{display:flex;gap:24px;align-items:baseline;margin-top:26px}
+.info small{font:600 17px var(--mono);color:var(--orange);white-space:nowrap}
+h2{margin:0;font-weight:550;font-size:clamp(20px,1.6vw,30px);letter-spacing:.05em}
+p{margin:6px 0 0;color:#adc2bb;font-size:clamp(15px,1.04vw,19px)}
+a{color:var(--mint)}
+@media(max-width:965px),(orientation:portrait){header,main{width:94vw} header{height:70px}h1{gap:12px}h1 em{display:none}h1 b{font-size:31px}.kind{font-size:12px}.kind span{padding-left:9px}main{display:block;padding-top:16px}.info{margin:17px 3px 22px;gap:14px}.info small{font-size:14px}section{position:sticky;top:0;background:#081112;z-index:2;padding-bottom:1px}nav{height:auto}nav h2{font-size:17px}#chapters{max-height:49vh}button{padding:14px 10px}}
+@media(max-width:540px){.kind{font-size:0}.kind span{font-size:13px}h1{font-size:17px}.info{margin-bottom:16px}p{font-size:13px}#chapters{max-height:44vh}}
+</style></head>
+<body>
+<header><h1><b>12</b>十二号站 <em>СТАНЦИЯ 12</em></h1><div class="kind">合作伙伴介绍<span>含完整剧透</span></div></header>
+<main>
+<section aria-label="影片播放">
+<video controls preload="metadata" playsinline poster="封面.jpg" src="十二号站_合作伙伴介绍_分享版.mp4">请直接打开同目录中的 MP4。</video>
+<div class="info"><small id="page">01 / 19</small><div><h2 id="title">主题与交付概览</h2><p id="hint"></p></div></div>
+</section>
+<nav aria-label="选择章节"><h2>选择章节<span id="timer">00:00 / 06:00</span></h2><div id="chapters">
+<button type="button" data-start="0" data-note="工作台总装、astra6.3 制作流程、九组交付内容" aria-current="true"><time>00:00</time><span>主题与交付概览</span><i></i></button>
+<button type="button" data-start="24" data-note="完整播放原片，含场景、主视觉与八段玩家视角预演" aria-current="false"><time>00:24</time><span>三分钟主题介绍</span><i></i></button>
+<button type="button" data-start="204" data-note="03:28 进入首页，查看海报后回到首页" aria-current="false"><time>03:24</time><span>打开离线总览</span><i></i></button>
+<button type="button" data-start="216" data-note="仅看上区。原速 5 秒，60 倍速 10 秒并三次跳转，原速听 A 路 4 秒" aria-current="false"><time>03:36</time><span>全场联排</span><i></i></button>
+<button type="button" data-start="235" data-note="承接 26:15，按原速追踪各轨 5 秒" aria-current="false"><time>03:55</time><span>联排时间轴</span><i></i></button>
+<button type="button" data-start="240" data-note="承接 26:20，A1 跟场 5 秒，之后四次拖动" aria-current="false"><time>04:00</time><span>切到玩家眼位</span><i></i></button>
+<button type="button" data-start="252" data-note="34:30 的走位、同段台本、警察分本各 2 秒" aria-current="false"><time>04:12</time><span>同一场戏的三份资料</span><i></i></button>
+<button type="button" data-start="258" data-note="回首页进入 01，切换罐笼和病房" aria-current="false"><time>04:18</time><span>六室路线</span><i></i></button>
+<button type="button" data-start="264" data-note="在 02 拖动《被拖走》和《背对我们》的明暗分界" aria-current="false"><time>04:24</time><span>明暗对照</span><i></i></button>
+<button type="button" data-start="274" data-note="进入 03，04:37 起旋转完整基地 3 秒" aria-current="false"><time>04:34</time><span>三维总装</span><i></i></button>
+<button type="button" data-start="280" data-note="从 05 CAST 进入，查看入口、会合、北闸三段走位" aria-current="false"><time>04:40</time><span>全程俯视调度</span><i></i></button>
+<button type="button" data-start="291" data-note="进入 04，依次旋转和播放 T1 侧摆座架与 G6 北闸" aria-current="false"><time>04:51</time><span>两套机关演示</span><i></i></button>
+<button type="button" data-start="307" data-note="进入 05，依次播放 M03《接线》与 M06《北闸》" aria-current="false"><time>05:07</time><span>试听站内声音</span><i></i></button>
+<button type="button" data-start="320" data-note="05:22 翻到第 11 页，查看百叶后的演出调度" aria-current="false"><time>05:20</time><span>导演手册</span><i></i></button>
+<button type="button" data-start="324" data-note="装置请求、回执与静态替代" aria-current="false"><time>05:24</time><span>北闸电气信号</span><i></i></button>
+<button type="button" data-start="326" data-note="核对录音号、开口时点和表演提示" aria-current="false"><time>05:26</time><span>画外音录制本</span><i></i></button>
+<button type="button" data-start="328" data-note="卸装、步行、穿装、核验、休息和机动" aria-current="false"><time>05:28</time><span>换装时间预算</span><i></i></button>
+<button type="button" data-start="330" data-note="用时点和坐标复排道具动作" aria-current="false"><time>05:30</time><span>取放与触点</span><i></i></button>
+<button type="button" data-start="332" data-note="从总览目录展开全部收录项，05:55 回到模型工作台" aria-current="false"><time>05:32</time><span>完整文件目录</span><i></i></button>
+</div></nav>
+</main>
+<script>
+const by=s=>document.querySelector(s),film=by('video'),list=by('#chapters'),items=Array.from(list.children);
+const pad=s=>String(Math.floor(s)).padStart(2,'0'),fmt=t=>pad(t/60)+':'+pad(t%60);
+let last=-1;
+function display(){
+ const t=film.currentTime;
+ by('#timer').textContent=fmt(t)+' / 06:00';
+ let i=items.reduce((a,b,k)=>t+.003>=Number(b.dataset.start)?k:a,0);
+ if(i===last)return;
+ const el=items[i];last=i;
+ items.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ by('#page').textContent=pad(i+1)+' / 19';by('#title').textContent=el.querySelector('span').textContent;by('#hint').textContent=el.dataset.note;
+ const c=list.getBoundingClientRect(),d=el.getBoundingClientRect();
+ if(d.top<c.top||d.bottom>c.bottom)list.scrollTop+=d.top-c.top-(c.height-d.height)/2;
+}
+for(const row of items)row.addEventListener('click',()=>{film.currentTime=Number(row.dataset.start);display();film.play().catch(()=>{})});
+for(const e of ['timeupdate','seeking','loadedmetadata','ended'])film.addEventListener(e,display);
+film.addEventListener('error',()=>{by('#hint').textContent='请把分享版 MP4 和放映页保存在同一目录，或直接用播放器打开视频。'});
+display()
+</script></body></html>
