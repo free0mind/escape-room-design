@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>十二号站 / 检修廊调度</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142b2c;--sea:#176963;--red:#ad3e21;--rule:#b4c0b5;--paper:#f5f1e7;--thin:#d5dfd6;--white:#fffcf4}
+body{margin:0;background:var(--paper);font:15px/1.64 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main,.top{max-width:1570px;margin:auto;padding:0 4vw}
+header{background:var(--ink);color:var(--white)}
+.top,section,.ctrl,nav,.row,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top{padding-block:16px}
+.top b{color:#9ed4c4;font:600 14px Menlo,monospace;letter-spacing:.1em}
+.top a{color:var(--paper);font-size:14px}
+h1,h2,p,h3{margin:0}h1{font-size:21px;font-weight:600}
+h2{font-size:22px;font-weight:600}
+h3{font-size:16px}
+.push{margin-left:auto}
+a{color:var(--sea);text-underline-offset:4px}
+a:hover{color:#d35632}
+button,select{background:transparent;color:inherit;cursor:pointer;border:1px solid var(--rule);border-radius:3px;font:inherit;padding:7px 12px;line-height:1.45}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button:hover,button.on{background:var(--ink);color:var(--paper)}
+nav{gap:7px;padding:21px 0 15px;align-items:stretch}
+nav button{padding:8px 11px;font-size:14px}
+#time{font:600 32px Menlo,monospace;color:var(--red)}
+#list{max-width:100%}
+section{padding:12px 0}
+section label{font-size:14px}
+select{background:var(--white);max-width:100%}
+.plot{position:relative;background:var(--ink);padding:10px 0 5px;overflow-x:auto}
+svg{display:block;width:100%;min-width:715px;height:auto}
+svg text{font-family:Menlo,"PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:white;font-size:15px}
+#meta{padding:11px 18px;background:#233e3d;color:var(--paper);display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font-size:13px}
+#meta span{display:flex;align-items:center;gap:8px}
+#meta i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
+#chart{margin-top:6px}
+.ctrl{gap:8px;padding-top:10px}
+#range{flex:1;min-width:140px;margin:6px 8px;height:20px;accent-color:var(--red)}
+#play{background:var(--red);border-color:var(--red);color:white;min-width:114px}
+#ruler{display:flex;gap:0;height:30px;padding:0;overflow:hidden;position:relative;background:#dfe4db}
+#ruler button{position:absolute;top:0;padding:0;border:0;bottom:0;border-radius:0;background-color:#617b7a;border-right:1px solid var(--paper);font:12px Menlo,monospace;color:white}
+#ruler .focus{background:var(--red)}#ruler button:hover{background:var(--ink)}
+#ruler i{width:2px;background:#ffe08c;position:absolute;top:0;bottom:0;pointer-events:none;box-shadow:0px 0px 0px 1px #86502c}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:35px;margin:25px 0 15px}
+.title{border-bottom:1px solid var(--rule);padding-bottom:8px;font-weight:600;min-height:39px}
+.subtitle{font-size:13px;color:#49645e}
+#notes,#locs,#cost{margin-top:9px}
+#notes{font-size:16px}
+.actor,.rest{padding:9px 0;border-bottom:1px solid var(--thin)}
+.actor{display:flex;gap:10px;align-items:flex-start}
+.actor b{display:inline-grid;place-items:center;width:47px;height:29px;color:white;background:#245556;font:600 14px/1 Menlo,sans-serif;border-radius:2px;flex:none}
+.actor time{color:var(--red)}
+time,#scale,.num,.stage{font-family:Menlo,monospace;font-size:13px}
+#crew{color:var(--sea);font-size:14px}
+#cost{font-size:14px}
+.meter{display:flex;gap:2px;height:9px;margin:8px 0 6px}
+.meter i{display:block;background:#c1884d}.meter i:nth-child(2){background:#416664}.meter i:nth-child(3){background:#678792}.meter i:nth-child(4){background:#962e1c}.meter i:nth-child(5){background:#709a86}.meter i:last-child{background:#dcd9c4}
+.warn{font-size:14px;background:#e9e0cc;border-left:3px solid #c1522e;padding:15px 19px;color:#4d3627}
+footer{padding:21px 0 36px;font-size:14px;gap:12px 19px}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:18px}#list{order:5;width:100%}#time{font-size:25px}h2{font-size:18px}.top b{display:none}.top a:last-child{display:none}.top{gap:10px}.top h1{font-size:17px}.ctrl{gap:5px}#range{flex-basis:100%;order:-1;margin:0}#meta{padding:10px 14px;font-size:12px;gap:6px 10px}#meta .push{margin-left:0}#ruler button{font-size:0}#scale{margin-left:auto}.slot{margin-left:0}nav{display:flex;overflow:auto;flex-wrap:nowrap;padding:14px 0 8px}nav button{white-space:nowrap}button,select{font-size:14px;padding:8px}body{font-size:14px}}
+@media(max-width:370px){.top a{font-size:12px}.top h1{font-size:15px}#play{min-width:92px}.top{gap:5px}}
+</style>
+</head>
+<body><header><div class="top"><b>ST12 / K</b><h1>十二号站　检修廊调度</h1><a id="book" class="push" href="并轨排练本.html">并轨台本 ↗</a><a href="../index.html">总览</a></div></header>
+<main><div class="row" style="margin:14px 0 8px;gap:16px;flex-wrap:wrap"><label>54 分演法　<select id="variant" aria-label="回风演法"><option value="live">真人短装</option><option value="shadow">低位替影</option></select></label><a href="并轨排练本.html#G6F">审看替影</a><a href="../01_剧本/M_回风替影.csv">替影分工</a><span id="alternate"></span></div><nav id="jump" aria-label="困难场面"></nav>
+<section><output id="time"></output><h2 id="label"></h2><label class="push">总人数　<select id="n"><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label><select id="list" aria-label="时段"></select></section>
+<div class="plot" id="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 280" role="img" aria-label="检修廊平面模拟，北向上">
+<defs><pattern id="rule" x="0" y="0" width="74" height="74" patternUnits="userSpaceOnUse"><path d="M0 0L0 74" stroke="#425452" stroke-width="1.5"/></pattern></defs>
+<g id="base"></g><g id="mark"></g></svg></div>
+<div id="meta"><span><i style="--c:#ffc77f"></i>演出位置</span><span><i style="--c:#768a8f"></i>暗侧移动</span><span><i style="--c:#80dfc5"></i>玩家与带队</span><span><i style="--c:#ef8b75"></i>跟尾员</span><span class="push">北向上　 15 m × 1.46 m　/　无实时输入</span></div>
+<div id="chart"><div id="ruler"></div></div>
+<div class="ctrl"><button id="play">播放走位</button><button data-step="-5">−5 s</button><button data-step="5">+5 s</button><input type="range" min="0" max="4200" step=".1" id="range" aria-label="进度，秒">
+<select id="scale" aria-label="播放倍率"><option value="1">1×</option><option value="3">3×</option><option value="6" selected>6×</option><option value="15">15×</option></select><button id="first">从头</button></div>
+<div class="grid">
+<div>
+<div class="title row"><h3 id="action">上场</h3><span class="push" id="crew"></span></div><p id="notes"></p><div id="locs"></div></div>
+<div><div class="title row"><h3>换装与恢复</h3><span class="push subtitle">按出廊至下次入廊计</span></div><div id="cost"></div></div>
+</div>
+<div class="warn">位置是排练预算。圆按收臂外形估算，未计演员伸手踢步、转体、真实袖摆与端部五金。玩家点只画在两道口之间，进屋后由室内人员接住。过门以实际清点为准。错过节拍就延长等待来车的动作，不能要求追时。此页无现场监控与设备控制能力。</div>
+<footer><a href="K_分段复排.csv">14 条表演线</a><a href="K_路径坐标.csv">坐标</a><a href="K_错位抽查.csv">错位抽查</a><a href="K_调度.json">结构化数据</a><a href="检修廊占用.csv">占用表</a><a href="../01_剧本/换装时间预算.csv">换装预算</a><a href="../03_CAD/ST12_空间图册.pdf#page=5">A05 图纸</a><a href="../03_CAD/排位与遮挡.html">玩家视线</a></footer>
+</main>
+<script>
+const Q=__LANE__,el=s=>document.getElementById(s),xx=x=>85+74*x,yy=y=>140-74*(y-5);
+const warm='#ffd29b',teal='#9ed4c4',red='#ec886d',pale='#d8e5d8',dark='#152b2b';
+const Tc=x=>String(Math.floor(Math.min(4200,x)/60)).padStart(2,'0')+':'+String(Math.floor(x%60)).padStart(2,'0');
+const who={M:'异变者',M1:'铝罐',M2:'伏行体',L:'莉达',臂:'软臂',V:'维克托',P:'马拉特',F:'阿妮娅',尾:'跟尾员'};
+const story=['风口换人','井道手影','送 B 过廊','铝罐露面','莉达敲雷','送 A 向西','两侧借位','换线失联','试动空窗','低影扑空','认出父亲','让路与接手','关下层闸','守住出口'];
+const events=[['风口交接',372],['二摆前',895],['送 B',1389],['百叶',1584],['病房',1775],['送 A',2028],['错位',2594],['失联',2954],['换装',3050],['末次挡人',3739],['过侧门',3860],['合闸',3922]];
+el('jump').innerHTML=events.map(([name,x])=>'<button data-at="'+x+'">'+name+'</button>').join('');
+el('list').innerHTML='<option value="-1">选择占用段</option>'+Q.slots.map(([a,b,zone],i)=>'<option value="'+i+'">'+Tc(a)+' – '+Tc(b)+'　'+zone+'　'+story[i]+'</option>').join('');
+let initial=location.hash.slice(1).split('/');if(initial[1]==='G6F')el('variant').value='shadow';
+const swapped=()=>el('variant').value==='shadow';
+let t=Number(initial[0]);if(!Number.isFinite(t)||!location.hash)t=2594;
+let running=false,stamp,old=-5,auto=true;
+let text=(x,y,val,c=pale,h=15)=>'<text x="'+x+'" y="'+y+'" style="font-size:'+h+'px;fill:'+c+'">'+val+'</text>';
+let rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+let geom=rect(85,86,1110,108,'#243e3c')+rect(85,86,1110,108,'url(#rule)')+rect(85,76,1110,10,'#497470')+rect(85,194,1110,10,'#497470');
+for(const [i,nm] of ['R1　接风站','R2　下行罐笼','R3　调度室','R6　北闸站','R5　回升舱','R4　隔离病房'].entries()){
+ let cx=xx([2.4,7.5,12.6][i%3]);
+ geom+=text(cx,i<3?261:30,nm,'#dce8de',16);
+}
+for(const [name,[x,y,w]] of Object.entries(Q.ports)){
+ if(!/^[SV]/.test(name)){geom+=text(name==='W0'?30:1250,67,name,warm,17);continue}
+ const f=name[0]==='V',ty=y<5?194:76;
+ geom+=rect(xx(x-w/2),ty,w*74,10,f?'#9fb8aa':'#142b2c')+text(xx(x),y<5?230:59,name,f?'#a2b5af':teal,14);
+}
+for(let i=0;i<=15;i++){geom+=text(xx(i),183,i+'', '#6f9490',11)}
+el('base').innerHTML=geom;
+el('ruler').innerHTML=Q.slots.map(([a,b,c],i)=>'<button title="'+Tc(a)+' '+story[i]+'" data-at="'+a+'" style="left:'+a/42+'%;width:'+(b-a)/42+'%">'+((b-a)>92?c:'')+'</button>').join('')+'<i id="now"></i>';
+function interp(p){
+ for(let i=1;i<p.length;i++){let [a,x,y]=p[i-1],[b,u,v]=p[i];if(t>=a&&t<=b){let q=(t-a)/(b-a);return [x+q*(u-x),y+q*(v-y)]}}
+}
+function active(costumes){
+ return costumes.filter(r=>r.start<=t&&t<r.end).map(r=>{
+   let [x,y]=interp(r.p),tr=['A','B'].includes(r.bay);
+   let hit=r.hit<=t&&t<r.fade,col=tr?(r.role==='尾'?red:'#80dfc5'):hit?warm:'#768a8f';
+   let stat=tr?'通行':hit?'窗后见光':t>=r.clear?'复核':t<r.hit?'进场':'撤出';
+   let nm=who[r.role]||r.role+' 号';
+   if(r.role==='臂')nm='莉达 · 软臂';
+   return {r,x,y,col,stat,nm,tr}
+ })
+}
+function display(){
+ t=Math.min(4200,Math.max(0,t));el('range').value=t;el('time').textContent=Tc(t);
+ let n=+el('n').value,slot=Q.slots.findIndex(([a,b])=>a<=t&&t<b),s=Q.slots[slot];
+ let cue=Q.cues.filter(r=>r[0]<=t&&(r[2]!=='B'||slot===2)).at(-1);
+ const alt=swapped(), opted=Q.standby, use=alt&&slot===9;
+ const sw=opted.change,now=active(Q.cast.filter(a=>!alt||a.actor!=='M'||a.start!==opted.disabled_slot[0]).concat(Q.groups[n]));
+ el('alternate').textContent=alt?'50:20–60:30　M 留在 E0 外　/　W0 无需接人':'50:20–53:30　原计划机动 19 秒';
+ if(old!==slot){
+   el('label').textContent=use?'回风替影':s?story[slot]:'廊外段';
+   el('list').value=slot;old=slot;
+   el('action').textContent=use?'V6　取消真人。53:56 起 G6F，沿用 R6 声场。':s?s[2]+'　'+s[3]:'无编排通行';
+   el('notes').textContent=use?'只播画。K 仍保留此段，G6 不动。仅媒体缺失时留双撞声与演员反应。人员或设备状态不明就中止。':s?s[4]:'没有安排人员经过。这段空白不代表具备放行条件。';
+   [...el('ruler').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('focus',i===slot))
+ }
+ el('book').href='并轨排练本.html#'+cue[1];el('book').textContent=cue[1]+'　台本 ↗';
+ el('crew').textContent=(s?Tc(s[0])+' – '+Tc(s[1]):'')+'　A '+Math.floor(n/2)+' 人　B '+Math.ceil(n/2)+' 人';
+ el('now').style.left=(t/42)+'%';
+ let draw='';
+ if(s){
+  let v=Q.ports[s[2]];if(v){let [x,y,w]=v;draw+=rect(xx(x-w/2),y<5?192:74,w*74,14,'#f29158')}
+  if(['A','B'].includes(s[2]))draw+='<path d="'+(s[2]==='A'?'M1125 216 V140 H502 V64':'M1125 208 V68')+'" stroke="#9bd8c0" stroke-width="3" stroke-dasharray="4 6" fill="none"/>'
+ }
+ let xx0=0;
+ for(let {r,x,y,col,stat,nm,tr} of now){
+   let q=xx(x);xx0+=q;
+   draw+='<circle cx="'+q+'" cy="'+yy(y)+'" r="'+(74*r.r)+'" fill="'+col+'" fill-opacity=".22" stroke="'+col+'" stroke-width="1.4"/>';
+   draw+='<circle cx="'+q+'" cy="'+yy(y)+'" r="15" fill="'+col+'"/>'+text(q,yy(y)+5,r.role,dark,14)
+ }
+ el('mark').innerHTML=draw;
+ let box=el('scroll');
+ if(auto&&box.scrollWidth>box.clientWidth&&now.length){
+  let p=xx0/now.length/1280*box.scrollWidth;box.scrollLeft=p-box.clientWidth*.5;
+ }
+ el('locs').innerHTML=now.map(({r,x,y,col,stat,nm,tr})=>'<div class="actor"><b>'+r.role+'</b><div><strong>'+nm+'　'+stat+'</strong>　<span class="num">X '+x.toFixed(2)+'　Y '+y.toFixed(2)+' m</span><p class="subtitle">'+(tr?'过口时间仅作走位。到下一间再复点。':'可见 '+Tc(r.hit)+' – '+Tc(r.fade)+'　目标出廊 '+Tc(r.clear)+'　/　'+r.alt)+'</p></div></div>').join('')||'<p class="subtitle">图内没有角色。两端仍要留人核查，独立确认撤清。</p>';
+ const changes=alt?[...Q.changes.filter(r=>r.who!=='M'||r.a<sw.a||r.a>=sw.b),sw]:Q.changes;
+ let list=changes.filter(c=>c.a<=t&&t<c.b),inBreak=list.length;
+ if(!inBreak)list=changes.filter(c=>c.a>t).sort((a,b)=>a.a-b.a).slice(0,1);
+ el('cost').innerHTML=list.map(c=>{
+   let title=who[c.who]+'　'+Tc(c.a)+' – '+Tc(c.b);
+   if(c===sw&&t>=sw.a&&t<sw.b)title+='　'+opted.steps.find(r=>r[0]<=t&&t<r[1])[2];
+   const items=[...c.uses,c.extra],fields=items.map((v,i)=>['卸件','外圈','穿戴','核验','休息','机动'][i]+' '+v+'s');
+   return '<div class="rest"><div class="row"><strong>'+title+'</strong><span class="push stage">'+(inBreak?'距再入 '+Math.ceil(c.b-t)+' s':'下一次')+'</span></div>'+c.desc+'<div class="meter">'+items.map((d,i)=>'<i title="'+fields[i]+'" style="flex:'+d+';'+(!d?'display:none':'')+'"></i>').join('')+'</div><p class="subtitle">'+fields.filter((a,i)=>items[i]).join('　')+'</p></div>'
+ }).join('')||'<p>最后一轮无需换装。服装撤到各自廊外，由助理接收。</p>'
+}
+el('variant').onchange=()=>{old=-5;halt();display()};
+function halt(){
+ running=false;el('play').textContent='播放走位';
+ try{history.replaceState(null,'','#'+Math.floor(t)+(swapped()?'/G6F':''))}catch{}
+}
+function tick(w){
+ if(!running)return;
+ if(stamp)t+=Math.min(w-stamp,100)*.001*(+el('scale').value);
+ stamp=w;display();if(t>=4200)halt();else requestAnimationFrame(tick)
+}
+function jump(v){t=v;auto=true;display();halt()}
+document.addEventListener('click',e=>{
+ let d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.at!=null)jump(+d.at);
+ else if(d.step!=null)jump(t+ +d.step)
+});
+el('play').onclick=()=>{if(running)halt();else{if(t>=4200)t=0;running=true;stamp=null;auto=true;el('play').textContent='暂停走位';requestAnimationFrame(tick)}};
+el('first').onclick=()=>jump(0);el('range').oninput=e=>jump(+e.target.value);
+el('n').onchange=display;el('list').onchange=e=>{if(+e.target.value>=0)jump(Q.slots[+e.target.value][0])};
+el('scroll').addEventListener('touchstart',()=>auto=false,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+display()
+</script></body></html>

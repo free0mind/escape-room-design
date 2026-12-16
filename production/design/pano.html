@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>十二号站　/　玩家眼位</title>
+<style>
+:root{color-scheme:dark;--paper:#f1edda;--sea:#9ecfc4;--red:#ff8355;--rule:#3a5051}
+*{box-sizing:border-box}body{margin:0;font:15px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--paper);background:#0b1618}
+a{color:inherit;text-underline-offset:4px}button,a.ctrl{appearance:none;cursor:pointer;font:inherit;color:inherit;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border:1px solid #475959;padding:8px 15px;background:#0c1619e8;border-radius:3px}
+button:hover,a.ctrl:hover,button:focus-visible,input:focus-visible{border-color:var(--red);outline:none}button[aria-pressed=true]{background:var(--paper);color:#0c2323;border-color:var(--paper)}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header,footer{display:flex;align-items:center;padding:14px clamp(14px,2.4vw,50px);gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;border-top:3px solid var(--red);border-bottom:1px solid var(--rule);background:#112326}
+header h1{font-size:21px;font-weight:650;letter-spacing:.09em;margin:0}
+small,.small{font:12px/1.5 Menlo,monospace;letter-spacing:.11em;color:var(--sea)}
+header .group{display:flex;align-items:center;gap:6px}
+#mode{display:flex;align-items:center;gap:3px}header a{color:var(--sea)}
+main{position:relative;flex:1;min-height:0;overflow:hidden;background:black}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+canvas:active{cursor:grabbing}
+#info{position:absolute;top:0;left:0;width:min(420px,80vw);padding:clamp(15px,3vw,52px);background:radial-gradient(ellipse at top left,#031012ba 12%,transparent 73%);text-shadow:0 2px 8px #000,0 0 20px #000;pointer-events:none}
+#where{color:#b6d2cb;font:600 14px Menlo,monospace;letter-spacing:.05em}#where b{color:var(--red)}h2{font-size:clamp(26px,3.2vw,60px);margin:7px 0 0;line-height:1.21;letter-spacing:.08em}
+#info span{display:block;color:#fff7e5;margin:6px 0;font-weight:450;font-size:16px}
+#map{position:absolute;bottom:20px;right:24px;background:#0b181ee6;padding:12px 14px 10px;border:1px solid #66716a6b;box-shadow:0 5px 22px #0003;pointer-events:none;width:190px}
+#map svg{display:block;width:100%;height:auto}#map small{font-size:10px;display:flex;justify-content:space-between;margin-bottom:5px;color:#b4cbc4}
+#help{position:absolute;top:18px;right:22px;text-shadow:0 2px 9px #000;font-size:13px;color:#ece5d7;background:#0815169e;padding:7px 12px;pointer-events:none}
+#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0b1e21bd;color:var(--paper);padding:8px 13px;pointer-events:none}#status:empty{display:none}
+#actions{position:absolute;left:clamp(12px,2.3vw,46px);bottom:24px;display:flex;align-items:center;gap:7px;font-size:14px}
+#actions input{width:102px;accent-color:var(--red);cursor:pointer}.zoom{display:flex;align-items:center;gap:6px;padding:8px 15px;background:#0c1619db;border:1px solid #475959}
+footer{padding-block:11px;border-top:1px solid var(--rule);color:#cbd8d2;font-size:14px}footer #hint{flex:1}footer b{color:var(--sea);font-weight:550}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--rule);background:#0b1719}
+nav button{border-width:0 1px 0 0;border-radius:0;min-width:0;display:block;padding:15px 6px;white-space:nowrap}
+nav button span{display:block;font-size:13px;font-family:Menlo,monospace;letter-spacing:.04em;margin-bottom:5px;color:var(--sea)}
+nav button[aria-pressed=true]{background:#214747;color:var(--paper);box-shadow:0 3px var(--red) inset}
+nav button[aria-pressed=true] span{color:#ff9b76}
+body.quiet header,body.quiet footer,body.quiet nav,body.quiet #info,body.quiet #help,body.quiet #map,body.quiet #actions>*:not(#hide){display:none}body.quiet #hide{opacity:.48}
+@media(max-width:850px){header{padding-block:7px;gap:6px}header .brand small,#help,header a,#actions .zoom{display:none}nav{grid-template-columns:repeat(4,1fr)}nav button{padding:8px 3px;font-size:13px;line-height:1.3;border-bottom:1px solid #243f41}nav button span{font-size:10px;margin-bottom:2px}header h1{font-size:15px}button,a.ctrl{font-size:12px;padding:7px 9px}#map{right:12px;bottom:57px;width:126px;padding:7px}#map small{font-size:8px}#actions{bottom:13px}#where{font-size:11px}#info span{font-size:13px}footer{font-size:12px;gap:8px}footer b{display:none}}
+@media(max-height:600px){#map,#help,header .brand small,footer{display:none}#info{padding:12px}header{padding:5px 10px;gap:5px}#info h2{font-size:20px}#info span{font-size:12px}nav{display:flex;overflow:auto;justify-content:space-between}nav button{min-width:88px;padding:7px}nav button span{display:none}#actions{bottom:9px}}
+</style></head>
+<body>
+<header><div class="brand"><small>СТАНЦИЯ 12　 ·　 EYE LEVEL</small><h1>十二号站　玩家眼位</h1></div>
+<div id="mode"><button id="dark" aria-pressed="true">动作光</button><button id="lit" aria-pressed="false">审图亮场</button></div>
+<div class="group"><a href="../index.html">总览</a><button id="origin">回到焦点</button><button id="full">全屏</button></div></header>
+<main id="viewer">
+<canvas id="image" tabindex="0" aria-label="全景，拖动或用方向键转动视野，双击回正"></canvas>
+<div id="info"><div id="where"></div><h2 id="name"></h2><span id="place"></span></div>
+<div id="help">拖动环视　/　滚轮缩放　/　B 换光　/　H 隐藏界面</div>
+<div id="map"><small>15 × 10 m <span>北 ↑</span></small>
+<svg viewBox="-1 -1 152 102"><rect width="150" height="100" fill="#0d2528"/><g id="spaces"></g><path id="fan" fill="#ffae68" opacity=".52"/><circle id="pt" fill="#ff794c" stroke="#fff0d7" r="2.7" stroke-width=".84"/></svg></div>
+<div id="status" role="status">载入全景</div>
+<div id="actions"><a class="ctrl" id="clip">播放此段 ↗</a><a class="ctrl" id="cue">排练提示 ↗</a><label class="zoom">视野 <input id="zoom" type="range" min="41" max="108" value="83"></label><button id="hide">隐藏界面</button></div></main>
+<footer><b id="height"></b><span id="hint"></span><span class="small" id="size"></span></footer>
+<nav id="shots"></nav>
+<script type="application/json" id="data">__SPHERES__</script>
+<script>
+'use strict';
+const el=x=>document.getElementById(x),S=JSON.parse(el('data').textContent),cv0=el('image');
+let cv=cv0,gl=null,drawGPU,upload,ctx,source,SX,SY,drawing=0,hi,token=0,photo,mode='show',spin=0,tilt=0,index=0,zoom=83;
+const pi=Math.PI,clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
+function initGPU(){
+ gl=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});
+ if(!gl)throw Error('canvas');
+ function shader(type,code){
+  const sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh
+ }
+ const p=gl.createProgram();
+ gl.attachShader(p,shader(gl.VERTEX_SHADER,'#version 300 es\nout vec2 xy; void main(){xy=vec2((gl_VertexID==1)?3.0:-1.0,(gl_VertexID==2)?3.0:-1.0);gl_Position=vec4(xy,0.,1.);}'));
+ gl.attachShader(p,shader(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float; uniform sampler2D frame; uniform vec2 scale; uniform mat3 basis; in vec2 xy; out vec4 pix; void main(){vec3 v=normalize(basis*vec3(xy*scale,1.));vec2 uv=vec2(0.5+atan(v.x,v.z)*0.159154943,0.5-asin(v.y)*0.318309886);pix=texture(frame,uv);}'));
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);
+ const mat=gl.getUniformLocation(p,'basis'),scl=gl.getUniformLocation(p,'scale');
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ upload=im=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D)};
+ drawGPU=(matrix,w,h)=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(scl,w,h);gl.uniformMatrix3fv(mat,false,matrix);gl.drawArrays(gl.TRIANGLES,0,3)}
+}
+function initFlat(){
+ gl=null;cv=el('image');let twin=cv.cloneNode();cv.replaceWith(twin);cv=twin;
+ ctx=cv.getContext('2d',{alpha:false});
+ upload=im=>{
+  const f=document.createElement('canvas');SX=f.width=im.naturalWidth;SY=f.height=im.naturalHeight;
+  let x=f.getContext('2d');x.drawImage(im,0,0);
+  source=new Uint32Array(x.getImageData(0,0,SX,SY).data.buffer)
+ }
+}
+try{initGPU()}catch(ex){initFlat()}
+function drawCPU(m,ax,ay){
+ const w=cv.width,h=cv.height,im=ctx.createImageData(w,h),buf=new Uint32Array(im.data.buffer);
+ for(let y=0,j=0;y<h;y++){
+  const a=(1-2*(y+.5)/h)*ay,x0=m[6]+a*m[3]-ax*m[0],z0=m[8]+a*m[5]-ax*m[2],Y=m[7]+m[4]*a,xi=m[0]*(2*ax/w),zi=m[2]*(2*ax/w);
+  for(let i=0;i<w;i++,j++){
+    let X=x0+xi*i,Z=z0+zi*i;
+    let u=(SX*(.5+Math.atan2(X,Z)/(2*pi))|0)%SX,v=Math.min(SY-1,SY*(.5-Math.atan2(Y,Math.sqrt(X*X+Z*Z))/pi)|0);
+    buf[j]=source[u+SX*v]
+  }
+ }
+ ctx.putImageData(im,0,0)
+}
+function render(low=false){
+ if(!photo)return;
+ const rect=cv.getBoundingClientRect(),aspect=rect.width/Math.max(1,rect.height),w=Math.max(1,Math.round(Math.min(gl?2784:low?732:1820,rect.width*Math.min(devicePixelRatio,2)))),h=Math.max(1,Math.round(w/aspect));
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const a=Math.cos(spin),b=Math.sin(spin),c=Math.cos(tilt),d=Math.sin(tilt),m=[a,0,-b,-b*d,c,-a*d,b*c,d,a*c];
+ const ax=Math.tan(zoom*pi/360)*Math.min(1,aspect/1.09),ay=ax/aspect;
+ if(gl)drawGPU(m,ax,ay);else drawCPU(m,ax,ay);
+ let [x,y]=S[index].position;x*=10;y=100-y*10;
+ el('pt').setAttribute('cx',x);el('pt').setAttribute('cy',y);
+ let arc='M'+x+' '+y;const ang=Math.atan(ax);
+ for(let i=-6;i<=6;i++){let f=spin+ang*i/6;arc+=' L'+(x+24*Math.sin(f))+' '+(y-24*Math.cos(f))}
+ el('fan').setAttribute('d',arc+' Z')
+}
+function schedule(low=true){if(!drawing)drawing=requestAnimationFrame(()=>{drawing=0;render(low)});clearTimeout(hi);if(low&&!gl)hi=setTimeout(()=>render(false),99)}
+function reset(){const r=S[index];spin=r.yaw;tilt=r.pitch;zoom=83;el('zoom').value=zoom;render()}
+function load(i,resetEye=true){
+ let id=++token;index=i;let r=S[i];el('status').textContent='载入 '+r.tag;
+ if(resetEye){spin=r.yaw;tilt=r.pitch;zoom=83;el('zoom').value=zoom}
+ el('where').innerHTML='<b>'+r.tag+'</b>　 '+r.room+'　 /　'+r.time;
+ el('name').textContent=r.title;el('place').textContent=r.place;
+ el('hint').textContent=r.hint;el('height').textContent='眼高 '+r.position[2].toFixed(2)+' m';
+ el('size').textContent='360°  /  '+(mode==='show'?'SHOW':'REVIEW')+'  /  '+r.frame+' F';
+ el('clip').href='../08_预演/'+r.video;el('cue').href='../02_时间轴/并轨排练本.html#'+r.cue;
+ el('dark').setAttribute('aria-pressed',mode==='show');el('lit').setAttribute('aria-pressed',mode==='review');
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ document.querySelectorAll('rect[data-zone]').forEach(b=>b.setAttribute('fill',b.dataset.zone===r.room?'#24665f':'#183438'));
+ let img=new Image();img.onload=()=>{if(id!==token)return;upload(img);photo=img;render();el('status').textContent='';cv.dataset.loaded=r.tag+mode};
+ img.onerror=()=>el('status').textContent='全景未能载入，请检查文件完整性';
+ img.src='data:image/jpeg;base64,'+r.maps[mode];
+}
+function light(k){mode=k;load(index,false)}
+function hide(){let flag=document.body.classList.toggle('quiet');el('hide').textContent=flag?'显示界面':'隐藏界面';schedule(false)}
+function updateZoom(v){zoom=clamp(v,41,108);el('zoom').value=zoom;schedule()}
+const fingers=new Map();
+function gap(){const [f,g]=[...fingers.values()];return Math.hypot(f.x-g.x,f.y-g.y)}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+cv.onpointermove=e=>{
+ const point=fingers.get(e.pointerId);if(!point)return;
+ const d=fingers.size===2?gap():0,dx=e.clientX-point.x,dy=e.clientY-point.y;
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fingers.size===2){updateZoom(zoom+(d-gap())*.29);return}
+ const gain=zoom*pi/180/Math.max(cv.clientWidth,cv.clientHeight);
+ spin-=dx*gain;tilt=clamp(tilt+dy*gain,-1.48,1.48);schedule()
+};
+cv.onpointercancel=cv.onlostpointercapture=cv.onpointerup=e=>fingers.delete(e.pointerId);
+cv.onwheel=e=>{e.preventDefault();updateZoom(zoom+e.deltaY*.055)};cv.ondblclick=reset;
+el('zoom').oninput=e=>updateZoom(+e.target.value);el('hide').onclick=hide;el('origin').onclick=reset;
+el('dark').onclick=()=>light('show');el('lit').onclick=()=>light('review');
+el('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(ex){if(!document.body.classList.contains('quiet'))hide()}};
+document.onfullscreenchange=()=>{el('full').textContent=document.fullscreenElement?'退出全屏':'全屏';schedule(false)};
+window.onresize=()=>schedule(false);
+window.onkeydown=e=>{
+ if(e.target.type==='range')return;
+ const k=e.key.toLowerCase();if(k==='h')hide();if(k==='b')light(mode==='show'?'review':'show');if(k==='r')reset();
+ if(/^[1-8]$/.test(k))load(+k-1);
+ if(k.startsWith('arrow')){e.preventDefault();spin+=(k==='arrowright'?.115:k==='arrowleft'?-.115:0);tilt=clamp(tilt+(k==='arrowup'?.103:k==='arrowdown'?-.103:0),-1.48,1.48);schedule()}
+};
+el('spaces').innerHTML=[[1,0,58,48],[2,48,58,54],[3,102,58,48],[4,102,0,48],[5,48,0,54],[6,0,0,48]].map(([r,x,y,w])=>'<rect data-zone="R'+r+'" x="'+x+'" y="'+y+'" width="'+w+'" height="42" stroke="#b0c5bc" stroke-width=".8"/><text x="'+(x+5)+'" y="'+(y+11)+'" font-family="monospace" fill="#dae5d9" font-size="8">R'+r+'</text>').join('');
+el('shots').innerHTML=S.map(r=>'<button><span>'+r.tag+'　'+r.room+'</span>'+r.title+'</button>').join('');
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>load(i));
+let init=location.hash.match(/^#([1-8])(?:-(review))?$/);
+if(init&&init[2])mode='review';load(init?+init[1]-1:0);
+</script></body></html>

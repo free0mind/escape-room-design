@@ -1,0 +1,11 @@
+.venv/
+.uv-cache/
+.build/
+.DS_Store
+__pycache__/
+*.blend[0-9]*
+*.pyc
+node_modules/
+.npm-cache/
+/十二号站_完整交付.zip
+/十二号站_无剧透物料.zip

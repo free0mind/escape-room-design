@@ -1,0 +1,271 @@
+{
+  "排演工作簿": {
+    "tabs": 6,
+    "source_fields": 16043,
+    "formula_cells": 149,
+    "timing_entries": 50,
+    "seconds": {
+      "A": 4200.0,
+      "B": 4200.0
+    }
+  },
+  "时间轴": {
+    "duration_s": 4200,
+    "cues": 119,
+    "windows": 101,
+    "paired": 18,
+    "live": 135,
+    "studio": 39,
+    "requests_after_pairing": 34,
+    "beats": 700,
+    "trigger": 36,
+    "foley": 734,
+    "lx": 171,
+    "buses": 82,
+    "manual_portals": 48,
+    "doubles": 9
+  },
+  "跟场核对": {
+    "routes": 22,
+    "positions_with_endpoints": 92422,
+    "focus_tests": 396,
+    "hand_positions": 56,
+    "grip_samples": 4674,
+    "max_digital_yaw_dps": 76.0
+  },
+  "DXF实体数": {
+    "A01_shell.dxf": 319,
+    "A02_set.dxf": 355,
+    "A03_route.dxf": 374,
+    "A04_ceiling.dxf": 387,
+    "A05_cast.dxf": 343,
+    "A06_elevations.dxf": 134,
+    "A07_marks.dxf": 404,
+    "A08_datum.dxf": 377,
+    "A09_linings.dxf": 1924,
+    "A10_north.dxf": 227,
+    "A11_costume.dxf": 675,
+    "A12_isolation.dxf": 247,
+    "A13_staging.dxf": 165,
+    "A14_swing.dxf": 900,
+    "A15_corners.dxf": 461,
+    "A16_light.dxf": 442,
+    "A17_window.dxf": 271,
+    "M01_T1_roll.dxf": 103,
+    "M02_T2_heave.dxf": 79,
+    "M03_G1_G3_windows.dxf": 97,
+    "M04_G6_gate.dxf": 80,
+    "M05_G6_transfer.dxf": 174
+  },
+  "走位点数": {
+    "4": 769,
+    "5": 824,
+    "6": 872,
+    "7": 929
+  },
+  "纸本页数": {
+    "全程台本": 62,
+    "导演手册": 24,
+    "平面置景": 6,
+    "机关与电控原理": 9,
+    "演员分本": 74,
+    "空间图册": 17,
+    "试排记录": 8
+  },
+  "本地引用": {
+    "links": 353,
+    "images": 142,
+    "html": 13
+  },
+  "Blender原生回读": {
+    "standalone": 83,
+    "rigs": 7,
+    "bones_per_rig": 16,
+    "check_frames_at_window": 104,
+    "scenes": {
+      "04_Blender/ST12_竖版预告.blend": {
+        "objects": 770,
+        "frames": 624,
+        "fps": 24,
+        "pictures": {
+          "stock-2.png": [
+            991,
+            1400
+          ],
+          "stock-4.png": [
+            991,
+            1400
+          ]
+        }
+      },
+      "04_Blender/ST12_回风替影.blend": {
+        "objects": 118,
+        "frames": 384,
+        "fps": 24,
+        "pictures": {}
+      },
+      "04_Blender/ST12_片头与片尾.blend": {
+        "objects": 271,
+        "frames": 552,
+        "fps": 24,
+        "pictures": {
+          "stock-2.png": [
+            991,
+            1400
+          ],
+          "stock-4.png": [
+            991,
+            1400
+          ]
+        }
+      },
+      "04_Blender/ST12_旧带源镜头.blend": {
+        "objects": 5032,
+        "frames": 1140,
+        "fps": 12,
+        "pictures": {
+          "stock-1.png": [
+            991,
+            1400
+          ],
+          "stock-2.png": [
+            991,
+            1400
+          ],
+          "stock-4.png": [
+            991,
+            1400
+          ]
+        }
+      },
+      "04_Blender/ST12_走位排演.blend": {
+        "objects": 1211,
+        "frames": 100800,
+        "fps": 24,
+        "pictures": {}
+      },
+      "04_Blender/ST12.blend": {
+        "objects": 5054,
+        "frames": 2736,
+        "fps": 24,
+        "pictures": {
+          "stock-1.png": [
+            991,
+            1400
+          ],
+          "stock-2.png": [
+            991,
+            1400
+          ],
+          "stock-4.png": [
+            991,
+            1400
+          ]
+        }
+      },
+      "04_Blender/ST12_低照度预演.blend": {
+        "objects": 5137,
+        "frames": 1920,
+        "fps": 24,
+        "pictures": {
+          "stock-1.png": [
+            991,
+            1400
+          ],
+          "stock-2.png": [
+            991,
+            1400
+          ],
+          "stock-4.png": [
+            991,
+            1400
+          ]
+        }
+      },
+      "05_机电/ST12_机关剖视.blend": {
+        "objects": 899,
+        "frames": 241,
+        "fps": 24,
+        "pictures": {}
+      }
+    }
+  },
+  "Blender文件": {
+    "total": 91,
+    "independent": 83,
+    "props": 70,
+    "wall_sets": 6,
+    "characters": 7
+  },
+  "并轨预览段": 18,
+  "人声听排": {
+    "local_and_recorded": 174,
+    "extra_laugh": 1,
+    "route_A": 154,
+    "route_B": 159
+  },
+  "无剧透预告": {
+    "frames": 720,
+    "sec": 30,
+    "subtitles": 5
+  },
+  "介绍片": {
+    "frames": 4320,
+    "sec": 180,
+    "chapters": 19,
+    "subtitles": 42
+  },
+  "井壁运动抽查": {
+    "POV02": {
+      "sampled": 161,
+      "usable": 161,
+      "matched": 161,
+      "direction": "上移",
+      "median_dy_432p": -7.0
+    },
+    "POV02 压光": {
+      "sampled": 161,
+      "usable": 161,
+      "matched": 161,
+      "direction": "上移",
+      "median_dy_432p": -7.0
+    },
+    "G2D": {
+      "sampled": 161,
+      "usable": 161,
+      "matched": 161,
+      "direction": "上移",
+      "median_dy_432p": -12.0
+    },
+    "POV05": {
+      "sampled": 161,
+      "usable": 161,
+      "matched": 161,
+      "direction": "下移",
+      "median_dy_432p": 6.0
+    },
+    "POV05 压光": {
+      "sampled": 161,
+      "usable": 161,
+      "matched": 161,
+      "direction": "下移",
+      "median_dy_432p": 6.0
+    },
+    "G5U": {
+      "sampled": 161,
+      "usable": 161,
+      "matched": 161,
+      "direction": "下移",
+      "median_dy_432p": 12.0
+    }
+  },
+  "明暗预演声轨同源": 8,
+  "音视频": {
+    "mp4": 28,
+    "frames": 24960,
+    "tracks": 14,
+    "decoded_all": true
+  },
+  "范围": "数字文件、读回、结构、媒体及排演数据。没有实测场地、载荷、照度或试运营。",
+  "文件数_不含报告与清单": 398
+}

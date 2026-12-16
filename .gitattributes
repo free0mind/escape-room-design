@@ -1,0 +1,8 @@
+# Preserve exact bytes in the cross-platform SHA-256 manifest.
+deliverables/** -text
+*.blend binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.mp4 binary
+*.m4a binary

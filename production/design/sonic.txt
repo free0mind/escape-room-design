@@ -1,0 +1,123 @@
+# local seconds : effect name : pan (-100..100) : gain percentage
+# All effects are new procedural demos, no dialogue or public-address alarm signals.
+0000 0:storm:-35 9:sand:70 17:horn:-65 21:seal:-75 30:sand:-20:55
+0040 0:whistle:-67 5:static:18 15:static:8 24:key:-34 33:cloth:31
+0120 2:foot:-32 13:key:62 23:rattle:-61 31:cloth:35 36:bang:-83
+0200 0:gust:-38 8:static:2 12:horn:-72 17:switch:43 25:electric:61 34:hiss:64
+0240 0:key:46 3:key:38 7:seal:34 12:gust:62 20:foot:67 27:switch:-21 34:knock:81
+0320 0:gust:-64 9:static:17 19:switch:54 23:knock:76 25:knock:73 31:knock:44:135 36:cloth:-18
+0400 4:foot:52 12:cloth:-48 15:seal:-20 22:static:-47 28:electric:17 35:hiss:1
+0440 4:tap:-22 12:scrape:32 22:cloth:12 28:scrape:57 35:step:43
+0520 0:arm:37 7:step:42 15:cloth:-7 21:breath:48 30:cloth:44 35:breath:8
+0600 0:pov1:0 12:tear:63 19:bang:-39 23:rattle:22 27:breath:-31
+0630 0:bang:-52 4:breath:-62 12:knock:68 17:knock:59 20:breath:-40 23:tin:73:47 31:cloth:-28 36:static:12
+0710 0:gust:-63 5:static:5 14:step:-28 16:step:-63 21:horn:-76 26:seal:75 36:sand:-67 42:motor:66
+0800 1:foot:68 9:gust:-23:52 16:cloth:44 25:foot:-37 33:step:-69 47:motor:55 49:seal:-71 53:ratchet:-18
+0900 0:cloth:14 7:tap:54 17:switch:-72 25:switch:39 27:tap:33 35:static:5 44:ratchet:-32
+0950 1:hiss:14 9:static:1 18:static:17 25:electric:57 35:knock:-55
+1030 2:breath:3:42 9:tap:-12 12:knock:40 17:static:25:52 27:cloth:43 34:buzz:7
+1110 1:bell:-42 12:bell:7 15:cloth:73 24:bell:53:71 31:knock:-58 35:rattle:-46
+1150 0:electric:23 9:tap:61 17:cloth:44 25:static:-12 32:ratchet:-34 37:grind:33
+1230 0:wheel:-35 7:grind:47 16:wheel:37 20:rub:75 25:wheel:-11 35:ratchet:14
+1310 0:pov2:0 11:wheel:6 14:valve:-24 23:rub:75 30:knock:41 35:static:-35
+1350 0:brake:22 7:static:-55:50 15:grind:8 22:arm:66 31:buzz:-20 36:tap:-39
+1430 1:arm:-57 8:rattle:-23 15:scrape:5 23:breath:-9 30:tap:-51 36:wheel:-24
+1510 0:pov2:0:61 10:brake:27 21:cloth:57 28:cloth:54 33:key:47
+1550 0:tap:35:60 5:rain:45 13:cloth:23:49 26:thunder:-48:61 34:tap:60
+1630 0:knock:42 4:whistle:57 12:static:0 21:valve:36 30:wheel:70 37:rattle:34
+1710 2:foot:-34 9:cart:82 17:foot:41 25:cloth:-18 32:foot:-46 39:cart:16 45:knock:61
+1800 1:foot:-64 10:valve:48 19:knock:-41 22:knock:61 30:foot:62 39:seal:-71 46:static:53 52:ward:20
+1900 0:static:24 6:switch:57 15:static:15 21:ward:13 30:cloth:43 36:buzz:-28
+1940 1:hiss:18 6:static:-22 14:valve:67 25:switch:23 32:ward:-34
+2020 0:ward:-45 8:seal:79 15:foot:78 19:bang:32 30:tap:54 36:switch:45
+2100 0:key:-54 8:cloth:54 19:hiss:63 26:switch:25 34:ward:-39 44:static:20 52:cloth:56
+2200 0:blind:5 7:seal:75 18:switch:23 26:foot:41 39:reel:-63 52:step:57
+2300A 0:foot:68:68 8:reel:-63 14:seal:71 18:static:-26 29:tap:-30 34:reel:-58
+2300B 0:foot:-65 6:cloth:25 12:seal:-73 22:foot:68 28:ward:-19 35:seal:69
+2340A 0:reel:-66 6:static:-61:55 16:warble:-42 22:reel:-58 31:brake:-66
+2340B 1:cart:32:67 7:cloth:-42 16:ward:-61:50 27:rattle:-46 35:tap:58
+2420A 0:switch:-51 2:brake:-46 8:ward:40 15:static:-27:58 22:ward:32 31:knock:21
+2420B 0:reel:38 6:tap:-27 13:switch:41 20:static:36:68 24:warble:57 33:tap:24
+2500A 0:blind:4 8:tin:27:48 17:hiss:-27 20:static:-23 29:step:16 32:tin:21 37:can:32
+2500B 1:warble:32 7:childrain:28 15:rain:40:60 21:thunder:-3 26:cloth:-32 32:warble:29 37:rattle:-36
+2540A 1:can:52 9:can:46 16:cloth:19 22:tin:35 28:can:23 34:hiss:46
+2540B 0:step:41 5:step:33 10:step:18 14:step:12 18:step:6 22:step:-12 25:bang:-24:63 33:key:38
+2620A 0:pov3:0 12:tear:21 16:can:1 23:tin:-40 26:hiss:-39
+2620B 0:warble:39 5:static:34 7:key:16 18:cloth:-43 25:knock:43
+2650A 0:blind:-15 9:can:-44 15:step:-57 21:bang:-68 29:buzz:47 36:static:12
+2650B 0:knock:39 7:rattle:36 15:cloth:-34 22:tap:48 23:tap:48 31:buzz:-34
+2730A 0:static:3 11:hiss:21 16:electric:55 24:switch:34 31:warble:-16
+2730B 1:switch:31 8:switch:28 15:static:5:55 21:rattle:44 30:scrape:-27 36:tap:37
+2810A 1:warble:-19 12:static:-26 17:breath:-21 19:static:-24 28:rewind:-25 34:hiss:5
+2810B 0:tap:-43 9:cloth:27 19:knock:37 23:rub:-51 31:foot:-38
+2850A 0:guard:-31 8:rewind:-18 11:guard:-31 22:warble:-24 30:static:37:64
+2850B 0:tap:-46 7:rain:-45 15:arm:-24 22:childrain:-31 31:hiss:12:43 38:rub:35
+2930A 0:static:-24 5:thunder:34:68 13:static:31:52 20:static:18:64 27:tap:28 35:buzz:17
+2930B 0:static:28:59 1:cloth:-42 5:thunder:16 13:static:34:60 21:tap:-23 29:arm:-12 36:bang:48:63
+3010A 0:buzz:-35 7:static:-17:60 15:static:1 24:tap:27 31:switch:-42
+3010B 0:guard:54 6:bang:37 9:bang:26:71 16:arm:48 24:static:33:61 32:cloth:-45
+3050A 1:switch:-44 9:rattle:-27 15:static:-6:61 23:static:24:60 32:motor:44
+3050B 0:tap:-24 8:hiss:23 15:static:13:68 23:cloth:31 30:motor:-28
+3130A 0:static:2 5:hiss:35:45 10:switch:-40 10.3:switch:9 12:gust:42 17:rattle:18 25:switch:-41 33:gust:-53
+3130B 0:static:2 5:hiss:-35:45 10:switch:40 10.3:switch:-9 12:gust:-42 17:rattle:-18 25:switch:41 33:gust:53
+3210A 0:bang:42 2:bang:-27:81 7:static:13 13:valve:-38 22:wheel:69 32:tap:-14
+3210B 0:static:19 7:cloth:-33 13:switch:23 21:valve:62 31:ward:-34
+3250A 0:seal:62 7:step:-52 13:static:-18 21:hiss:21 30:foot:72 36:reel:-42
+3250B 0:cloth:32 8:tap:26 16:brake:-35 18:brake:7 21:brake:58 25:cloth:27 32:step:-68
+3330A 1:seal:54 3:foot:31 12:foot:-23 21:valve:-37 28:foot:55 36:foot:69 40:bell:56 51:valve:67
+3330B 0:wheel:-53 10:brake:-36 18:cloth:-37 25:static:27 34:valve:-46 46:wheel:-25 54:bell:13
+3430A 0:foot:-49 9:seal:-41 17:bell:24 29:valve:72 37:cloth:-47 46:static:13 54:step:73
+3430B 0:foot:-43 9:seal:-62 18:step:-34 30:breath:34:64 38:static:-31 49:ward:63:47
+
+3530 0:valve:36 9:cloth:39 16:key:-18 26:motor:-53 35:static:15
+3610 0:cloth:-42 9:hiss:18 14:tap:-49 26:static:12 31:static:12 36:scrape:47
+3650 0:tin:-51 6:can:-36 14:rub:23 24:can:32 30:scrape:54 37:key:-35
+3730 0:tap:-38 7:cloth:-31 16:motor:46 25:buzz:34 29:static:28 35:warble:13
+3810 0:electric:5 6:static:22 11:warble:18 20:tap:14 26:hiss:-24 34:cloth:-52
+3850 0:foot:-48 8:static:31:65 15:static:18:52 23:cloth:37 31:valve:-52 36:motor:47
+3930 0:wheel:-52 9:grind:44 19:wheel:49 28:brake:21:56 33:wheel:-41 40:hiss:35 51:gust:-57
+4030 0:pov5:0 11:valve:32 18:can:-26 24:bang:-44:45
+4100 0:scrape:-43 7:can:-49:63 15:arm:53 23:breath:54 31:hiss:-56
+4140 0:tin:-44 6:can:-53 16:arm:52 22:rub:49 26:can:-37 30:breath:37 36:cloth:25
+4220 0:tin:-58:45 4:can:-48 11:step:39 16:breath:33 26:cloth:-27 33:arm:32 42:can:-39 45:breath:49
+4310 0:pov6:0 11:static:35 18:breath:52 23:tin:-70 27:cloth:63
+4340 0:wheel:-19 7:brake:46 15:knock:68 22:motor:18 30:brake:-39 35:buzz:-26
+4420 0:pov5:0:60 11:bell:42 14:bell:-47 19:valve:-31 29:tap:56 35:switch:-24
+4500 0:brake:41 8:hiss:37 12:static:4 22:cloth:-36 28:step:49 36:valve:14
+4540 0:foot:13 9:foot:45 17:cart:-25 22:step:-46 30:seal:56 35:foot:47
+4620 0:cloth:17 7:static:-52 12:tap:46 18:cloth:4 28:hiss:-35 34:breath:-54
+4700 0:tap:16 6:switch:-43 13:ratchet:37 21:rub:-76 30:scrape:-55 37:tap:17
+4740 0:arm:-73 7:breath:-60 15:rub:-67 21:cloth:36 28:step:-46 35:switch:18
+4820 0:switch:28 2:electric:7 6:static:37 11:breath:-46 16:arm:-27 24:hiss:19 29:breath:-41 36:rattle:11 42:rub:-19
+4910 0:pov7:0 15:foot:-68:62 21:static:32 26:hiss:24
+4940 0:hiss:27 5:static:26 12:static:26 19:cloth:-31 25:static:26 32:rub:-44
+5020 0:step:31 7:cloth:39 19:valve:-47 28:foot:-41 32:scrape:-38 36:step:-56 43:seal:67
+5110 0:foot:32 8:sand:58 16:static:32 25:foot:-44 35:seal:-63 44:tap:39
+5200 0:gust:58 9:horn:65 14:switch:-34 22:rub:-30 26:knock:65 27:knock:65 28:knock:65 36:cloth:34
+5240 0:motor:-45 3:brake:-47 6:static:17 11:static:24 16:horn:66 21:switch:32 28:sand:53 34:rattle:8
+5320 0:arm:24 7:cloth:-13 15:ratchet:14 19:scrape:63 26:horn:53 32:rub:36
+5400 0:bang:24 4:breath:48 9:step:47 14:bang:-72:61 23:rub:43 30:breath:59 36:horn:73
+5440 0:horn:77 5:foot:33 15:cloth:-36 21:can:62:54 29:hiss:-53 36:rattle:-23
+5520 0:cloth:42 9:whistle:77 15:tap:-36 24:static:34 32:sand:68 37:gust:39
+5600 0:static:31 14:key:44 19:horn:61 25:static:-26 30:wheel:71:42 36:cloth:23
+5640 0:arm:43 8:breath:57 15:cloth:-29 23:hiss:44:42 28:cloth:36 35:bang:-68:43
+5720 0:cloth:-32 12:breath:51 18:rub:53 22:guard:16 30:bang:-33:50 35:tap:48
+5800 0:cloth:33 6:key:14 16:arm:43 22:bang:-52:68 26:step:42 32:key:24
+5840 0:electric:53 8:tap:-51 14:switch:-35 21:hiss:38 27:static:14 34:buzz:-36
+5920 0:foot:-41 9:ratchet:-25 15:tin:-66 19:rub:48 22:can:-48 28:arm:54 33:warble:5
+6000 0:guard:15:69 7:tap:-37 10:guard:15:84 20:guard:24 25:tap:-23 34:rub:-48
+6040 0:rain:-36 7:bang:-51 12:arm:43 18:tap:-47 23:can:-67 30:tin:-62 35:cloth:47
+6120 0:tin:-55 6:can:-49 12:step:-35 19:rub:-32 23:step:-28 30:arm:49 35:cloth:-43
+6200 0:guard:42 8:can:-37 14:cloth:-65 18:tear:-77 25:tin:-60 29:step:-68 35:can:-73:55
+6240 1:tap:-55 5:rain:-37 13:cloth:46 18:childrain:-37 28:arm:38 33:rain:-37:56
+6320 0:horn:74:30 6:breath:43:54 13:tap:36 14:thunder:36 21:cloth:-31 26:bang:-65 32:step:52
+6400 0:step:45 8:cloth:37 15:arm:68 21:rub:-43 30:bell:-28:48 35:seal:56
+6440 0:cloth:56 6:breath:51 15:cloth:36 21:can:-37 23:breath:-63 31:step:-22 36:key:44
+6520 1:switch:24 2:shut:0 7:bang:2:41 14:sand:-45:62 19:cloth:32 24:tap:-28
+6550 0:hiss:32 5:static:41:59 12:tap:-20 21:sand:63:47 25:static:-24 33:knock:-16:59
+6630 1:cloth:47 7:step:65 16:foot:34 23:sand:64 29:breath:32:46 34:foot:42
+6710 0:static:21 7:cloth:-48 17:hiss:23:44 21:static:-19 27:horn:59:71 35:valve:56
+6750 0:sand:37 7:rain:-37:51 17:cloth:36 22:childrain:-24:67 28:rain:-24:73 32:thunder:35:83 39:seal:66 47:foot:49
+6840 0:seal:59 7:foot:27 14:cloth:25 23:step:49 26:tap:52 33:foot:-33
+6920 0:foot:-35:66 10:cloth:48:71 18:static:32 25:static:32:58 32:sand:44:37
+

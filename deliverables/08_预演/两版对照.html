@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>十二号站　/　同一眼位，两种用光</title>
+<style>
+:root{--bg:#0a0f10;--ink:#ebe7d9;--weak:#a4b1ad;--edge:#2b3938;--mint:#95d2c0;--hot:#ff754c;--mono:Menlo,Consolas,monospace;--font:'PingFang SC','Microsoft YaHei',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
+a{color:var(--mint);text-decoration:none}a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+header,main,footer{width:min(calc(100% - 6vw),1590px);margin:auto}
+header,.row,.controls,.bar,footer,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header,footer{justify-content:space-between;padding:15px 0;font-size:13px}
+header{border-bottom:1px solid var(--edge)}
+.brand{font:600 13px var(--mono);letter-spacing:.12em;color:var(--ink)}
+.brand i{display:inline-block;border:2px solid var(--hot);width:13px;height:13px;vertical-align:bottom;margin-right:10px}
+h1,h2,p{margin:0}
+.row{justify-content:space-between;margin:20px 0 16px}
+.kicker,.time,small{font:12px var(--mono);color:var(--weak);letter-spacing:.05em}
+.kicker{color:var(--hot)}
+h1{font:550 clamp(26px,2.35vw,40px)/1.25 'Songti SC',STSong,serif;letter-spacing:.055em;margin-top:6px}
+h2{font-size:20px;font-weight:500;letter-spacing:.02em;line-height:1.5}
+button,select{appearance:none;cursor:pointer;font:14px var(--font);border:1px solid var(--edge);border-radius:4px;padding:9px 13px;color:var(--ink);background:transparent}
+button:hover,select:hover{border-color:var(--mint)}
+button:disabled{opacity:.45;cursor:auto}
+button[aria-pressed=true],.key{background:var(--mint);color:#0c1a17;border-color:var(--mint);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+.modes,.nav{display:flex;gap:6px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,22.3%);gap:clamp(20px,2.1vw,44px)}
+.stage{min-width:0}
+#viewport{position:relative;background:#000;aspect-ratio:16/9;isolation:isolate;--split:100%;overflow:hidden}
+#viewport video,#viewport img,#divider{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+#low,#lowPic{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#line{position:absolute;inset:0 auto 0 var(--split);width:1px;background:#fff8}
+#line:after{content:'↔';position:absolute;inset:50% auto auto 0;transform:translate(-50%,-50%);font:16px/28px var(--mono);color:var(--ink);background:#0f1818cd;border:1px solid #eee9;width:28px;height:28px;text-align:center;border-radius:50%}
+#divider{cursor:ew-resize;margin:0;opacity:0}
+.bar{justify-content:space-between;padding:10px 0 7px;font-size:12px;gap:8px;color:var(--weak)}
+#track{display:block;cursor:pointer;margin:0;width:100%;accent-color:var(--hot)}
+.controls{gap:8px;margin-top:12px}
+.controls button,.controls select{padding:8px 11px;font-size:13px}
+#clock{margin-left:auto;font:13px var(--mono);color:var(--ink)}
+.key{min-width:80px}
+aside{border-top:1px solid var(--edge)}
+aside div,aside .links{padding:13px 0;border-bottom:1px solid var(--edge);gap:8px 18px}
+aside .kicker{font-size:11px;display:block;margin:0 0 7px}
+aside p{font-size:14px;line-height:1.7;color:#c4cfca}
+aside h2{margin-bottom:7px}
+aside .links{font-size:13px}
+#bank{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:26px 0 20px}
+#bank button{padding:0;background:#121a1a;border:1px solid transparent;color:var(--ink);text-align:left;overflow:hidden}
+#bank button[aria-pressed=true]{border-color:var(--hot)}
+#bank button:hover{border-color:var(--mint)}
+#bank img{display:block;aspect-ratio:16/9;width:100%;object-fit:cover}
+#bank span{display:flex;align-items:baseline;gap:7px;padding:9px 8px;font-size:13px}
+#bank small{font-size:10px;color:var(--hot)}
+footer{border-top:1px solid var(--edge);color:var(--weak);font-size:12px;padding-bottom:40px}
+#catch{margin-top:12px;color:#e7bf89;font-size:13px}
+[hidden],#viewport [hidden]{display:none!important}
+body.focus{overflow:hidden;background:black}
+body.focus .stage{position:fixed;inset:0;z-index:10;background:black;display:flex;align-items:center;flex-direction:column;justify-content:center}
+body.focus #viewport{width:min(100vw,calc(177.7778dvh - 188px));max-width:100vw}
+body.focus #transport{width:min(95vw,calc(177.7778dvh - 188px));opacity:.37;transition:.3s}
+body.focus #transport:hover,body.focus #transport:focus-within{opacity:1}
+body.focus #shade{color:var(--mint)}
+body.focus #catch,body.focus .bar span:first-child{display:none}
+@media(max-width:1080px){.grid{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}aside .links{grid-column:1/-1;padding:0 0 12px}#bank{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:660px){header,main,footer{width:92%}header{font-size:12px;gap:12px}.brand{font-size:11px}.grid{gap:18px}.row{gap:12px;margin:16px 0 13px}.modes button{font-size:13px;padding:8px 10px}.bar{font-size:11px}.controls{gap:6px}.controls button,.controls select{font-size:12px;padding:8px}.key{min-width:59px}#clock{font-size:11px}aside{display:block}aside .links{padding:12px 0}aside h2{font-size:18px}#bank{grid-template-columns:repeat(2,1fr)}.time{font-size:11px;letter-spacing:0}.controls #clock{width:100%;text-align:right}}
+@media(max-height:470px){body.focus #transport{width:96%;position:fixed;bottom:8px;background:#000a;padding:4px 7px;opacity:.16}body.focus #viewport{width:min(100vw,177.778dvh)}body.focus .bar{display:none}body.focus .controls{margin:4px 0}}
+</style></head>
+<body>
+<header><a class="brand" href="../index.html#experiences"><i></i>СТАНЦИЯ 12</a><a id="script">并轨排练本 ↗</a></header>
+<main>
+<div class="row"><div><div id="chap" class="kicker"></div><h1 id="title"></h1></div><div class="modes"><button data-at="100">演出压光</button><button data-at="50">左右对照</button><button data-at="0">核对动作</button></div></div>
+<div class="grid">
+<section class="stage">
+<div id="viewport">
+<video id="ref" playsinline preload="auto" disablepictureinpicture></video><video id="low" playsinline muted preload="auto" disablepictureinpicture></video>
+<img id="refPic" alt="核对动作"><img id="lowPic" alt="演出压光">
+<div id="line" hidden></div><input aria-label="演出压光所占宽度" id="divider" type="range" min="0" max="100" value="100">
+</div>
+<div id="transport">
+<div class="bar"><span id="legend">演出压光</span><span id="disp" class="time"></span></div>
+<input id="track" aria-label="当前帧" type="range" min="0" max="239" value="0">
+<div class="controls">
+<button id="run" class="key">▶ 播放</button><button id="prev" aria-label="前一帧">−1 帧</button><button id="next" aria-label="后一帧">+1 帧</button><button id="go">定帧</button>
+<select id="rate" aria-label="倍速"><option value="1">1.00 ×</option><option value="0.5">0.50 ×</option><option value="0.25">0.25 ×</option></select>
+<button id="audio" aria-pressed="false">静音</button><button id="shade">关周边</button><output id="clock">00:00:00</output></div>
+</div>
+<p id="catch" hidden></p></section>
+<aside>
+<div><span class="kicker">01　/　先看哪里</span><h2 id="name"></h2><p id="see"></p></div>
+<div><span class="kicker">02　/　留在暗处</span><p id="off"></p></div>
+<div><span class="kicker">03　/　实演与镜头</span><p id="where"></p></div>
+<nav class="links"><a id="lit">同帧明场</a><a id="pano">转身看全景</a><a id="dimfile">压光原片</a><a id="refFile">动作原片</a></nav>
+</aside></div>
+<div id="bank" aria-label="八处眼位"></div>
+</main>
+<footer><span>拖动画面切换用光　 /　空格播放　 /　← → 逐帧　 /　1–8 换段　 /　Esc 退出关周边</span><span>同一机位 · 同一声轨 · 24 fps　　数字预演，现场须重新试光</span></footer>
+<script>
+'use strict'
+const book=[{"id":1,"tag":"01","title":"被拖走","room":"R1","time":"06:00","cue":"Q0600","place":"回风口","intro":"长手从格栅右侧伸进光里。教授往东退，软袖的影子补完最后一截。","hint":"留意教授身后的手，随后再看左侧警察的反应。","video":"01_被拖走.mp4","start":1,"stop":240,"key":105,"aside":104,"credits":["长手搭上教授的肩","先认出教授的白发，再让手比袖口晚半拍出现。手退了，格栅再响。","风口侧翼、教授的退步、软袖末端","教授自己退步。最后可见的一段由空袖接替。"],"main":"../08_预演/01_被拖走.mp4","dim":"../08_预演/压光版/01_被拖走.mp4","posters":["../04_Blender/场景图/POV01_压光.jpg","../04_Blender/场景图/POV01_暗场.jpg","../04_Blender/场景图/POV01_明场.jpg"],"meter":[{"file":"POV01_压光.jpg","mean":4.41,"portion_0_8_pct":87.3,"p99":63},{"file":"POV01_暗场.jpg","mean":16.54,"portion_0_8_pct":67.9,"p99":172},{"file":"POV01_明场.jpg","mean":57.01,"portion_0_8_pct":9.3,"p99":192}]},{"id":2,"tag":"02","title":"下行","room":"R2","time":"13:10","cue":"Q1310","place":"下行罐笼","intro":"井壁先上行，三联座组随后绕纵轴慢摆。固定席保留同一段声画。","hint":"从坐姿看层位与井壁。铜色刻度由下往上经过，演员站在固定区。","video":"02_下行.mp4","start":241,"stop":480,"key":357,"aside":116,"credits":["铜色标带往上走","看井壁的速度和身体侧偏的先后，固定席也能跟上落差。","墙角、窗片边缘、等候换装的人","T1 围绕纵向轴轻摆。影片按其中一排的坐高取景。"],"main":"../08_预演/02_下行.mp4","dim":"../08_预演/压光版/02_下行.mp4","posters":["../04_Blender/场景图/POV02_压光.jpg","../04_Blender/场景图/POV02_暗场.jpg","../04_Blender/场景图/POV02_明场.jpg"],"meter":[{"file":"POV02_压光.jpg","mean":2.44,"portion_0_8_pct":92.6,"p99":45},{"file":"POV02_暗场.jpg","mean":9.74,"portion_0_8_pct":76.9,"p99":150},{"file":"POV02_明场.jpg","mean":46.14,"portion_0_8_pct":21.7,"p99":196}]},{"id":3,"tag":"03","title":"铝罐","room":"R3","time":"26:20","cue":"Q2620A","place":"调度室 · A 线","intro":"百叶张开，袖口低过膝盖。高处一线冷光勾出没有面孔的铝筒。","hint":"盔顶高 2.50 米。镜头压缩了展叶和收叶，实演到 26:50 才收。转身可见开盘机。","video":"03_铝罐.mp4","start":481,"stop":720,"key":626,"aside":145,"credits":["从低垂的袖口抬到盔顶","先看见袖口低过膝，最后才给铝制圆筒一条竖光。","演员视孔、另一扇窗、百叶驱动","实演展叶在 26:20，26:50 收叶。十秒只交代一次显露与遮断。"],"main":"../08_预演/03_铝罐.mp4","dim":"../08_预演/压光版/03_铝罐.mp4","posters":["../04_Blender/场景图/POV03_压光.jpg","../04_Blender/场景图/POV03_暗场.jpg","../04_Blender/场景图/POV03_明场.jpg"],"meter":[{"file":"POV03_压光.jpg","mean":5.63,"portion_0_8_pct":85.5,"p99":81},{"file":"POV03_暗场.jpg","mean":20.19,"portion_0_8_pct":62.9,"p99":184},{"file":"POV03_明场.jpg","mean":63.35,"portion_0_8_pct":5.8,"p99":217}]},{"id":4,"tag":"04","title":"病房的雷","room":"R4","time":"29:30","cue":"Q2930B","place":"隔离病房 · B 线","intro":"姐姐留空最后一拍。窗后的长手等她凑近才补雷。","hint":"身后是病床和录像机。前面这只手和接风站风口里的手属于同一个人。","video":"04_病房的雷.mp4","start":721,"stop":960,"key":865,"aside":144,"credits":["两只手之间空了一拍","看左边停下，再到右边找补雷的手。窗后掌心跟声音一起落。","姐姐身后的病床、玻璃上的观众倒影","没有口令。姐姐一只手的停顿给莉达起拍。"],"main":"../08_预演/04_病房的雷.mp4","dim":"../08_预演/压光版/04_病房的雷.mp4","posters":["../04_Blender/场景图/POV04_压光.jpg","../04_Blender/场景图/POV04_暗场.jpg","../04_Blender/场景图/POV04_明场.jpg"],"meter":[{"file":"POV04_压光.jpg","mean":3.78,"portion_0_8_pct":88.7,"p99":49},{"file":"POV04_暗场.jpg","mean":24.45,"portion_0_8_pct":52.4,"p99":163},{"file":"POV04_明场.jpg","mean":89.1,"portion_0_8_pct":4.7,"p99":223}]},{"id":5,"tag":"05","title":"回升","room":"R5","time":"40:30","cue":"Q4030","place":"回升舱","intro":"箭头朝上，井壁向下。座架先升，再沿导向回落。","hint":"座面升程示意 54 毫米。大幅位移由井壁运动和刹声完成。","video":"05_回升.mp4","start":961,"stop":1200,"key":1102,"aside":141,"credits":["井壁逆向，座位轻落","只让一小段箭头和刹车后的余振露出来，不照亮整面井壁。","屏幕黑边、动座裙板、左右两端检修通道","T2 先升后回落，与 T1 的运动方向不同。"],"main":"../08_预演/05_回升.mp4","dim":"../08_预演/压光版/05_回升.mp4","posters":["../04_Blender/场景图/POV05_压光.jpg","../04_Blender/场景图/POV05_暗场.jpg","../04_Blender/场景图/POV05_明场.jpg"],"meter":[{"file":"POV05_压光.jpg","mean":2.7,"portion_0_8_pct":92.8,"p99":54},{"file":"POV05_暗场.jpg","mean":11.26,"portion_0_8_pct":72.0,"p99":150},{"file":"POV05_明场.jpg","mean":54.72,"portion_0_8_pct":16.4,"p99":202}]},{"id":6,"tag":"06","title":"背对我们","room":"R5","time":"43:10","cue":"Q4310","place":"回升舱","intro":"长手转过身去，替玩家挡住铝罐。两个演员分区错位。","hint":"窗左是高装，右为莉达。先看背向，再看谁退回了暗处。","video":"06_背对我们.mp4","start":1201,"stop":1440,"key":1330,"aside":129,"credits":["谁的背朝着我们","长手横拦，莉达的背越过最亮的一块，铝筒退进黑里。","两人之间的实际间距、窗两端遮片","两人脚下各守一区，手在视线上相遇。"],"main":"../08_预演/06_背对我们.mp4","dim":"../08_预演/压光版/06_背对我们.mp4","posters":["../04_Blender/场景图/POV06_压光.jpg","../04_Blender/场景图/POV06_暗场.jpg","../04_Blender/场景图/POV06_明场.jpg"],"meter":[{"file":"POV06_压光.jpg","mean":2.83,"portion_0_8_pct":91.3,"p99":47},{"file":"POV06_暗场.jpg","mean":10.09,"portion_0_8_pct":75.2,"p99":116},{"file":"POV06_明场.jpg","mean":51.71,"portion_0_8_pct":12.7,"p99":192}]},{"id":7,"tag":"07","title":"失联","room":"R5","time":"49:10","cue":"Q4910","place":"换线窗","intro":"窗外两道人影重合。警察的声音断在半句，帽子落上窗沿，手套垂下来。","hint":"这一次全部观众已离席。玩家看到短装的背影，不会被追赶。","video":"07_失联.mp4","start":1441,"stop":1680,"key":1549,"aside":108,"credits":["帽子留在原地","先给帽檐与对讲机，再让制服上的光消失。帽檐落定，袖口再垂下。","警察自行退出的侧翼、矮装与演员的距离","全员离座后才演。帽子由夹层接住，假袖从柄下垂落。短装在远侧停住。"],"main":"../08_预演/07_失联.mp4","dim":"../08_预演/压光版/07_失联.mp4","posters":["../04_Blender/场景图/POV07_压光.jpg","../04_Blender/场景图/POV07_暗场.jpg","../04_Blender/场景图/POV07_明场.jpg"],"meter":[{"file":"POV07_压光.jpg","mean":4.07,"portion_0_8_pct":85.7,"p99":47},{"file":"POV07_暗场.jpg","mean":16.74,"portion_0_8_pct":63.4,"p99":132},{"file":"POV07_明场.jpg","mean":47.7,"portion_0_8_pct":14.2,"p99":183}]},{"id":8,"tag":"08","title":"换天气","room":"R6","time":"63:20","cue":"Q6320","place":"北闸站","intro":"姐姐故意把耳朵凑了过去。莉达补雷，绕到姐姐这边。","hint":"此眼位对应补雷。影片将让路与 65:20 隔窗收闸压进同一段，实演分开。","video":"08_换天气.mp4","start":1681,"stop":1920,"key":1777,"aside":96,"credits":["在玻璃两侧换手","先看盆沿、掌心，再看肩上的棉袖。回声在掌心出现时收掉。","侧门、替袖支点、纱幕边和退路","63:20 起靠近，63:34 补雷。65:20 起合闸，65:22 才请求动作。暗切省去退场和换手。"],"main":"../08_预演/08_换天气.mp4","dim":"../08_预演/压光版/08_换天气.mp4","posters":["../04_Blender/场景图/POV08_压光.jpg","../04_Blender/场景图/POV08_暗场.jpg","../04_Blender/场景图/POV08_明场.jpg"],"meter":[{"file":"POV08_压光.jpg","mean":5.5,"portion_0_8_pct":80.6,"p99":54},{"file":"POV08_暗场.jpg","mean":26.05,"portion_0_8_pct":42.3,"p99":174},{"file":"POV08_明场.jpg","mean":85.01,"portion_0_8_pct":9.1,"p99":222}]}], $=x=>document.getElementById(x), all=x=>Array.from(document.querySelectorAll(x))
+const ref=$('ref'),low=$('low'),track=$('track'),division=$('divider')
+let i=0, frame=0, active=false, token=0, live=false, raf=0
+const pad=x=>String(x).padStart(2,'0')
+const code=n=>'00:'+pad(Math.floor(n/24))+':'+pad(n%24)
+function split(t){
+ t=Math.max(0,Math.min(100,+t));division.value=t
+ $('viewport').style.setProperty('--split',t+'%');$('line').hidden=t<1||t>99
+ $('legend').textContent=t===0?'核对动作':t===100?'演出压光':'压光 '+t+'%　 /　动作 '+(100-t)+'%'
+ all('[data-at]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===(t===0?'0':t===100?'100':'50')))
+}
+function display(n){
+ frame=Math.min(239,Math.max(0,Math.trunc(n)))
+ track.value=frame
+ $('clock').textContent=code(frame)+' / 00:10:00'
+ $('disp').textContent='3D　F'+String(book[i].start+frame).padStart(4,'0')+'　·　'+(frame+1)+' / 240'
+}
+function stop(align=true){
+ active=false;token++;cancelAnimationFrame(raf);ref.pause();low.pause();$('run').textContent='▶ 播放'
+ if(align&&live)seek(frame)
+}
+function seek(n){
+ display(n);if(!live)return
+ for(const v of [ref,low])v.currentTime=(frame+.5)/24
+}
+let checkpoint=0,advancedAt=0,adjustAfter=0,lastFallback=false;
+function sound(off,fallback=false){
+ ref.muted=off;low.muted=true;lastFallback=fallback;
+ $('audio').textContent=off?'开声':'静音';$('audio').setAttribute('aria-pressed',off);
+ $('catch').hidden=!fallback;
+ if(fallback)$('catch').textContent='声音通道没有前进，已静音继续。可以点“开声”重试。'
+}
+$('audio').onclick=()=>{
+ const resume=active;stop();sound(!ref.muted);
+ if(resume)toggle();
+};
+function pulse(){
+ if(!active)return
+ display(ref.currentTime*24+1e-5)
+ if(ref.ended||ref.currentTime>=9.999){stop(false);seek(239);return}
+ const now=performance.now()
+ if(Math.abs(ref.currentTime-checkpoint)>.016){advancedAt=now;checkpoint=ref.currentTime}
+ else if(now-advancedAt>970&&ref.readyState>=3&&!ref.seeking&&!document.hidden){
+   if(!ref.muted){stop();sound(true,true);toggle();return}
+   if(now-advancedAt>4800){stop();$('catch').textContent='双画面没有前进。可逐帧检查，或打开原片单独播放。';$('catch').hidden=false;return}
+ }
+ if(now>adjustAfter&&!low.seeking&&!ref.seeking&&now-advancedAt<230&&Math.abs(ref.currentTime-low.currentTime)>.06){
+   low.currentTime=ref.currentTime;adjustAfter=now+320
+ }
+ raf=requestAnimationFrame(pulse)
+}
+async function toggle(){
+ if(!live)return
+ if(active){stop();return}
+ if(frame===239){display(0);ref.currentTime=low.currentTime=0}
+ const id=++token
+ active=true;$('run').textContent='Ⅱ 暂停'
+ for(const v of [low,ref])v.playbackRate=+$('rate').value
+ try{
+    await Promise.all([low.play(),ref.play()])
+    if(id!==token||!active)return
+    $('catch').hidden=!lastFallback;checkpoint=ref.currentTime;advancedAt=performance.now();adjustAfter=advancedAt+110;pulse()
+ }catch(err){
+    if(id!==token)return
+    stop();$('catch').textContent='播放器无法同时解码。可用右侧原片链接分别观看。';$('catch').hidden=false
+ }
+}
+function move(n){if(live){stop(false);seek(n)}}
+function change(j){
+ stop(false);i=j;const item=book[j];live=!!item.dim
+ $('title').textContent=item.title;$('chap').textContent=item.tag+'　/　'+item.time+'　'+item.place
+ ;['name','see','off','where'].forEach((id,k)=>$(id).textContent=item.credits[k])
+ $('script').href='../02_时间轴/并轨排练本.html#'+item.cue
+ $('lit').href=item.posters[2];$('pano').href='../04_Blender/玩家眼位全景.html#'+(i+1)
+ for(const [link,path] of [['refFile',item.main],['dimfile',item.dim]]){$(link).hidden=!path;if(path)$(link).href=path;else $(link).removeAttribute('href')}
+ for(const [v,file,pic] of [[ref,item.main,item.posters[1]],[low,item.dim,item.posters[0]]]){
+    const still=$(v.id+'Pic')
+    still.src=pic;v.hidden=!live;still.hidden=live
+    if(live){v.src=file;v.load();v.playbackRate=+$('rate').value}
+    else{v.removeAttribute('src');v.load()}
+ }
+ lastFallback=false;
+ for(const n of ['track','prev','next','run','go','rate','audio'])$(n).disabled=!live
+ display(live?0:item.aside)
+ $('catch').textContent=live?'':'当前为同帧静态对照。拖动画面改变压光范围。'
+ $('catch').hidden=live
+ all('#bank button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+ if(location.hash!==('#'+(i+1)))history.replaceState(null,'','#'+(i+1))
+}
+$('bank').innerHTML=book.map(o=>'<button><img alt="" src="'+o.posters[1]+'"><span><small>'+o.tag+'</small>'+o.title+'</span></button>').join('')
+all('#bank button').forEach((b,k)=>b.onclick=()=>change(k))
+all('[data-at]').forEach(b=>b.onclick=()=>split(b.dataset.at))
+track.oninput=()=>move(+track.value);division.oninput=()=>split(division.value)
+$('run').onclick=toggle;$('go').onclick=()=>move(book[i].aside)
+$('prev').onclick=()=>move(frame-1);$('next').onclick=()=>move(frame+1)
+$('rate').onchange=()=>{low.playbackRate=ref.playbackRate=+$('rate').value}
+ref.onended=()=>{if(active){stop(false);seek(239)}}
+function focus(v){document.body.classList.toggle('focus',v);$('shade').textContent=v?'亮周边':'关周边';$('shade').setAttribute('aria-pressed',v)}
+$('shade').onclick=()=>focus(!document.body.classList.contains('focus'))
+addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key==='Escape'){focus(false);return}
+ if(e.target.matches('input,select')&&e.key!==' ')return
+ if(/^[1-8]$/.test(e.key)){change(+e.key-1);return}
+ if(e.key===' '){if(e.target.matches('button:not(#run),select'))return;e.preventDefault();toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(frame+(e.key==='ArrowLeft'?-1:1))}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop()})
+function gotoHash(){change(/^[1-8]$/.test(location.hash.slice(1))?Number(location.hash.slice(1))-1:2)}
+addEventListener('hashchange',gotoHash);split(100);gotoHash()
+</script></body></html>

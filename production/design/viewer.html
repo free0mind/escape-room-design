@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>十二号站　/　三维资产图鉴</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1a1b;--ink:#f3f0de;--dim:#99c6be;--red:#ff8459;--rule:#395054}
+*{box-sizing:border-box}body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;display:flex;height:100dvh;flex-direction:column;overflow:hidden}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration-color:var(--dim);text-underline-offset:4px}button,input,select,.btn{font:inherit;cursor:pointer;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:4px;line-height:1.4;text-decoration:none;padding:8px 12px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}button[aria-pressed=true],.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:hover,.btn:hover{border-color:var(--red)}
+button:disabled{opacity:.38;cursor:default}small,.tech{font:12px/1.5 Menlo,Consolas,monospace;color:var(--dim);letter-spacing:.085em}
+header,footer{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px 24px;flex-wrap:wrap;background:#102326}
+header{border-top:3px solid var(--red);border-bottom:1px solid var(--rule)}header h1{font-size:21px;letter-spacing:.08em;font-weight:660}
+header nav{display:flex;align-items:center;gap:13px;font-size:14px}header nav a{color:var(--dim)}
+main{display:grid;grid-template-columns:305px minmax(0,1fr);flex:1;min-height:0}
+aside{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--rule);min-height:0}
+aside .filters{border-bottom:1px solid var(--rule);padding:14px;display:grid;gap:9px;grid-template-columns:1fr 1fr}
+#q{cursor:text;grid-column:1/-1}select,input{min-width:0;font-size:14px}#list{overflow:auto;display:flex;flex-direction:column;gap:2px;padding:8px;scrollbar-color:#3e6164 var(--bg)}
+.row{flex-shrink:0;display:grid;grid-template-columns:59px 1fr;text-align:left;align-items:center;padding:6px;gap:12px;background:transparent;border-color:transparent;font-size:15px}
+.row .label{display:flex;flex-direction:column;gap:3px;min-width:0}.row small,.row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row b{font-weight:530}.row small{font-size:11px}
+.row img{width:59px;height:59px;object-fit:cover;border-radius:3px}.row[aria-current=true]{background:#193939;border-color:var(--dim)}.row[aria-current=true] small{color:var(--red)}
+#count{grid-column:1/-1;font-size:12px}
+#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 30%,#345155 0%,#1a3236 37%,#112427 72%,#0a191d 100%);overflow:hidden}
+canvas,#fallback{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}#fallback{object-fit:contain;background:#0f1d1f}#model{cursor:grab}#model:active{cursor:grabbing}#bone{pointer-events:none}
+.hud{position:absolute;left:22px;top:19px;pointer-events:none;text-shadow:0 1px 8px #0a1416;max-width:46%}
+#name{font-size:clamp(21px,2.9vw,41px);font-weight:600;line-height:1.32;margin-block:4px;letter-spacing:.035em}
+#desc{font-size:14px;text-wrap:balance;max-width:28em}#code{color:var(--red);font-weight:bold}
+#tools{position:absolute;right:19px;top:19px;display:flex;max-width:50%;flex-direction:column;gap:7px;align-items:flex-end}
+.group{display:flex;gap:5px;justify-content:flex-end;align-items:center;flex-wrap:wrap}#tools button{font-size:13px;padding:7px 10px;background-color:#091819d9}#tools button[aria-pressed=true]{background-color:var(--ink)}
+#layers{color:var(--dim);font-size:13px;background-color:#0b1c1ecf;border:1px solid #33484b;padding:7px;border-radius:4px}
+#layers label{display:inline-flex;align-items:center}input[type=checkbox],input[type=range]{accent-color:var(--red)}#slice{width:120px;height:16px;padding:0}
+#bar{position:absolute;left:22px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+#note{position:absolute;right:20px;bottom:23px;font:12px/1.5 Menlo,monospace;color:var(--dim);pointer-events:none;text-align:right;text-shadow:0 1px 7px #091819}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#d5d9c5;pointer-events:none}
+footer{padding:12px 21px;border-top:1px solid var(--rule);gap:9px 20px;font-size:14px}
+footer p{color:var(--ink);font:14px/1.7 Menlo,monospace;white-space:pre}
+footer label{display:block;font-size:12px;letter-spacing:.05em;color:var(--dim)}
+footer .btn{font-size:14px;display:inline-block}#details{display:flex;gap:9px 23px;flex-wrap:wrap}
+#assets{display:flex;gap:7px}
+[hidden]{display:none!important}
+@media(max-width:1100px){main{grid-template-columns:245px 1fr}.filters{font-size:13px}#note{display:none}.row{font-size:14px;grid-template-columns:49px 1fr}.row img{width:49px;height:49px}.row b{white-space:normal}.hud{max-width:39%}#desc{font-size:12px}header nav{font-size:13px}}
+@media(max-width:800px){header{padding:7px 13px;gap:6px}header h1{font-size:16px}header small{font-size:9px}header nav{font-size:12px;gap:9px}header nav .tech{display:none}main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}aside{grid-row:2;border-top:1px solid var(--rule);border-right:none}aside .filters{padding:6px 10px;grid-template-columns:1.15fr 1fr 1fr;gap:4px}#q{grid-column:1}aside .filters>*{padding:6px;font-size:12px}#count{display:none}#list{padding:5px 8px;gap:6px;flex-direction:row}.row{padding:4px;grid-template-columns:42px 1fr;width:156px;gap:6px}.row img{width:42px;height:42px}.row b{font-size:12px;white-space:nowrap}.row small{font-size:10px}.hud{top:11px;left:13px;max-width:45%}#tools{top:10px;right:9px;gap:4px}#tools button{padding:4px 7px;font-size:11px}#layers{font-size:11px;padding:4px}#slice{width:78px}#desc{font-size:11px;max-width:180px}#bar{left:10px;bottom:10px;gap:4px}#bar button{padding:5px 8px;font-size:11px}footer{font-size:12px;padding:8px 12px;gap:7px}footer label{font-size:10px}footer p{font-size:11px}#details{gap:4px 14px}footer .btn{font-size:12px;padding:5px 7px}#details>div:last-child{display:none}}
+@media(max-height:620px) and (max-width:800px){body{height:auto;min-height:100dvh;overflow:auto}main{height:575px;flex:none}#stage{min-height:345px}}
+</style></head>
+<body>
+<header><div><small>СТАНЦИЯ 12　/　OBJECT REGISTER</small><h1>十二号站　模型图鉴</h1></div>
+<nav><span class="tech">70 PROPS　+　06 SETS　+　07 RIGS</span><a href="玩家眼位全景.html">看全景</a><a href="../03_CAD/ST12_空间图册.pdf">看图纸</a><a href="../index.html">总览</a></nav></header>
+<main>
+<aside><div class="filters"><input id="q" type="search" placeholder="搜编号或名称" aria-label="名称或编号">
+<select id="room" aria-label="筛房间"><option value="">所有区域</option></select>
+<select id="kind" aria-label="筛分组"><option value="">全部类别</option></select>
+<small id="count"></small></div><div id="list"></div></aside>
+<div id="stage">
+<canvas id="model" aria-label="三维模型，拖动旋转、滚轮拉近，按 R 复位"></canvas><canvas id="bone"></canvas><img id="fallback" alt="模型渲染图" hidden>
+<div id="wait">正在解压本地网格…</div>
+<div class="hud"><small id="code"></small><h2 id="name"></h2><p id="desc"></p></div>
+<div id="tools"><div class="group"><button id="assembly" aria-pressed="true">总装</button><button id="unit">单件</button><button id="home">复位</button></div>
+<div class="group"><button id="ortho">俯视</button><button id="front">正视</button><button id="wire" aria-pressed="false">网格</button><button id="skeleton" aria-pressed="false" hidden>骨架</button></div>
+<div id="layers" class="group"><label><input id="cast" type="checkbox" checked>人形</label><label><input id="pipes" type="checkbox" checked>管线</label><label><input id="extra" type="checkbox">替件</label><label>剖切<input type="range" id="slice" min=".40" max="3.5" step=".02" value="3.5"></label><output id="mm">全高</output></div></div>
+<div id="bar"><button id="prev">← 上一件</button><button id="next">下一件 →</button><button id="spot">查看摆位</button><button id="clear">清除选中</button></div>
+<div id="note">拖动旋转　/　滚轮缩放　/　右键平移<br>总装点取物件　·　R 复位　·　仅审图</div>
+</div></main>
+<footer><div id="details"><div><label id="f1"></label><p id="p1"></p></div><div><label id="f2"></label><p id="p2"></p></div><div><label id="f3"></label><p id="p3"></p></div></div><div id="assets"><a class="btn" id="still" target="_blank" rel="noopener">渲染图</a><a class="btn main" id="native" download>打开 .blend</a></div></footer>
+<script>
+const scene=__SCENE__,dollar=id=>document.getElementById(id),can=dollar('model'),paint=dollar('bone'),pen=paint.getContext('2d'),root=dollar('stage');
+const codes=Object.keys(scene),ids=codes.filter(id=>scene[id].room),rooms=__ROOMS__;
+const data='__PAYLOAD__';
+const idx=ids.indexOf('M1'),two=true,clamp=(v,a,z)=>Math.min(z,Math.max(a,v));
+let gl,ready=false,failed=false,all=true,sel='',yaw=.38,pitch=.94,zoom=1,dx=0,dy=0,wire=false,skel=false,active=ids,shot,pass,prog,depthProgram,smap,fb,first=true,needsDepth=true;
+const ident=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+__VIEWPORT__
+function mul(A,p){return [0,1,2].map(j=>A[j]*p[0]+A[j+4]*p[1]+A[j+8]*p[2]+A[j+12])}
+function frame(){
+ const w=can.width,h=can.height,asp=w/h;
+ const item=scene[sel],ctr=all?[7.5,5,1.23]:item.c;
+ let ext=all?Math.max(9.9/asp,8.78):item.r*Math.max(1.26/asp,1.29);
+ if(!all&&['H4','P24','H14'].includes(sel))ext*=1.14;
+ if(asp<1){ext*=1.07}
+ ext/=zoom;const deep=all?31:item.r*5;
+ let sh=view(-.59,1.14,ctr,all?11.4:item.r*1.88,1,deep);
+ let pr=view(yaw,pitch,ctr,ext,asp,deep,[dx,dy-(asp<.8?.075:0)]);
+ return {cam:pr,sun:sh,ext,deep,ctr};
+}
+function objects(){
+ if(!all)return [sel];
+ return codes.filter(id=>id!=='L0'&&(id!=='SERVICES'||dollar('pipes').checked)&&(scene[id].room!=='CAST'||dollar('cast').checked)&&(dollar('extra').checked||!id.startsWith('H')||+id.slice(1)<9));
+}
+function joints(cam){
+ pen.clearRect(0,0,paint.width,paint.height);
+ let item=scene[sel];
+ if(!skel||all||!item?.rig)return;
+ const project=p=>{let [x,y]=mul(cam.m,p);return [(x+1)*paint.width/2,(1-y)*paint.height/2]};
+ const r=paint.width/paint.clientWidth;
+ for(const [name,...xyz] of item.rig){
+   let [x,y]=project(xyz.slice(0,3)),[u,v]=project(xyz.slice(3));
+   pen.beginPath();pen.moveTo(x,y);pen.lineTo(u,v);pen.lineWidth=4*r;pen.strokeStyle='#0b151dbc';pen.stroke();pen.lineWidth=r*2;pen.strokeStyle='#ffd988';pen.stroke();
+   for(const [cx,cy] of [[x,y],[u,v]]){
+    pen.beginPath();pen.arc(cx,cy,3.3*r,0,Math.PI*2);pen.fillStyle='#ff764c';pen.fill();pen.lineWidth=r*1;pen.strokeStyle='#181b20';pen.stroke();
+   }
+ }
+}
+function selectAt(ev){
+ if(!ready||!all||!shot)return;
+ const b=can.getBoundingClientRect(),x=Math.floor((ev.clientX-b.left)*can.width/b.width),y=can.height-1-Math.floor((ev.clientY-b.top)*can.height/b.height);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);batch(shot,false,true);
+ const c=new Uint8Array(4);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,c);
+ const id=codes[c[0]-1];
+ sel=ids.includes(id)?id:'';
+ if(sel&&!active.includes(sel)){dollar('room').value=dollar('kind').value=dollar('q').value='';renderRows()}
+ ui();draw();
+}
+function home(){
+ yaw=all?.43:.55;pitch=all?1.05:scene[sel]?.rig?.152:.45;
+ if(!all&&/^(P24|H2|H4|H14)$/.test(sel)){yaw=.21;pitch=1.0}
+ zoom=1;dx=dy=0;
+ draw(true)
+}
+function group(id){
+ if(scene[id].room==='CAST')return '角色';
+ return ({T:'座组',G:'景窗和手柄',P:'陈设',H:'手持与替件',Q:'灯光与音响',L:'灯光与音响',J:'墙面置景'})[id[0]];
+}
+function text(id,t){dollar(id).textContent=t}
+function press(id,v){dollar(id).setAttribute('aria-pressed',!!v)}
+const detail={
+ M1:'M 高装　盔顶 2.50 m　窄铝筒 0.50 m',M2:'M 短装　假背制造伏低轮廓',L0:'莉达的录像形象　只在 P22 出镜',L:'莉达　退 W0，S6 由 H10 接替',V:'维克托　S1 退场，R4 再见',F:'阿妮娅　B 线领队',P:'马拉特　A 线领队',G1:'Q0600　只牵引软袖 H7',G6:'Q6520　双侧景门与真实出口分离',H9:'V5 换线窗内　只在警察离场后上光',H10:'S6 侧　只承空袖，不托真人',P22:'Q2420B　床头旧带',P14:'Q2810A　昨夜试线回放',G3:'Q2620A　铝罐亮相',G4:'Q2930B　末拍回应',G5:'Q4030　回升，Q4910 换线窗',G2:'Q1310　井壁上行'
+};
+function ui(){
+ const it=scene[sel],show=it&&!all,inAssembly=all&&it;
+ press('assembly',all);press('unit',!all);press('wire',wire);press('skeleton',skel);
+ dollar('skeleton').hidden=!show||!it.rig;
+ dollar('layers').hidden=!all;
+ dollar('unit').disabled=!it;
+ dollar('clear').hidden=!it;dollar('spot').hidden=!it||sel==='L0'||all;
+ dollar('prev').disabled=dollar('next').disabled=!active.length;
+ text('code',it?sel+'     /     '+it.room+'     ·     '+group(sel):'ST12   /   15.00 × 10.00 M');
+ text('name',it?it.name:'十二号站总装');
+ text('desc',failed?'当前浏览器显示静态预览图。':inAssembly?'橙色标记当前选件，点单件查看局部。':show?(detail[sel]||rooms[it.room]+'　/　'+it.root):'剖开顶棚的审图视角，人物为比例参考。');
+ text('f1',it?'局部包络宽 × 深 × 高  /  mm':'围护外边线  /  mm');
+ text('p1',it?it.size_m.map(k=>Math.round(k*1000)).join(' × '):'15000 × 10000 × 3400');
+ text('f2',!it?'地面分区':it.rig?'绑定骨架':'总装原点 X / Y / Z  ·  mm');
+ text('p2',!it?'6 室  +  1 廊':it.rig?'16 根 · 刚性分段':it.origin_m.map(k=>Math.round(k*1000)).join(' / '));
+ text('f3',it?'独立对象   /   预览三角面':'总装模型   /   比例基准');
+ text('p3',it?it.objects+'   /   '+it.tris.toLocaleString():'__OBJECTS__   /   1 u = 1 m');
+ $('still').href=it?'预览/'+sel+'.jpg':'场景图/00_鸟瞰.jpg';$('native').href=it?it.file:'ST12.blend';
+ text('native',it?'取单件 .blend':'取总装 .blend');
+ if(failed)dollar('fallback').src=show?dollar('still').href:'场景图/00_鸟瞰.jpg';
+ for(const row of dollar('list').children){
+  row.setAttribute('aria-current',row.dataset.id===sel);
+  if(row.dataset.id===sel)row.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ const hash=sel?(all?'at-':'')+sel:'all';
+ if(location.hash!=='#'+hash){try{history.replaceState(null,'','#'+hash)}catch(_){}}
+}
+const $=dollar;
+function choose(id,inScene=false){
+ sel=id;all=inScene||!sel;
+ if(sel==='L0')all=false;
+ if(all&&sel){if(scene[sel].rig)$('cast').checked=true;if(sel[0]==='H'&&+sel.slice(1)>=9)$('extra').checked=true}
+ if(all){$('slice').value=3.5;text('mm','全高')}
+ ui();home()
+}
+function renderRows(){
+ const list=$('list'),q=$('q').value.trim().toLowerCase();
+ active=ids.filter(id=>{
+  let it=scene[id];
+  return (!$('room').value||it.room===$('room').value)&&(!$('kind').value||group(id)===$('kind').value)&&(!q||[id,it.name,it.root,rooms[it.room],group(id),it.room,detail[id]].join(' ').toLowerCase().includes(q))
+ }).sort((a,b)=>{
+    let m=scene[a],n=scene[b];if(m.rig||n.rig)return (!!n.rig-!!m.rig)||ids.indexOf(a)-ids.indexOf(b);
+    return m.room.localeCompare(n.room)||a.localeCompare(b,'en',{numeric:true})
+ });
+ list.innerHTML='';text('count',active.length+' / '+ids.length+'　件');
+ for(const id of active){
+  let row=document.createElement('button');row.dataset.id=id;
+  row.setAttribute('aria-current',sel===id);row.className='row';
+  row.innerHTML='<img loading="lazy" alt="" src="预览/'+id+'.jpg"><span class="label"><small>'+id+'　/　'+scene[id].room+'</small><b>'+scene[id].name+'</b></span>';
+  row.onclick=()=>choose(id);list.appendChild(row);
+ }
+ if(!active.length)list.textContent='没有匹配项。清除关键词或更换筛选。';
+ $('prev').disabled=$('next').disabled=!active.length
+}
+for(const [id,lab] of Object.entries(rooms))$('room').add(new Option(lab,id));
+for(const kind of new Set(ids.map(group)))$('kind').add(new Option(kind,kind));
+$('q').oninput=$('room').onchange=$('kind').onchange=renderRows;
+function jump(dir){let off=active.indexOf(sel);if(active.length)choose(active[off<0?(dir<0?active.length-1:0):(off+active.length+dir)%active.length])}
+$('next').onclick=()=>jump(1);$('prev').onclick=()=>jump(-1);
+$('clear').onclick=$('assembly').onclick=()=>choose('');$('spot').onclick=()=>choose(sel,true);$('unit').onclick=()=>choose(sel);
+$('home').onclick=()=>{if(all){$('slice').value=3.5;text('mm','全高')}home()};
+$('wire').onclick=()=>{wire=!wire;press('wire',wire);draw()};
+$('skeleton').onclick=()=>{skel=!skel;press('skeleton',skel);draw()};
+$('ortho').onclick=()=>{home();pitch=Math.PI/2;yaw=0;draw()};
+$('front').onclick=()=>{home();pitch=yaw=0;draw()};
+$('slice').oninput=()=>{let a=+$('slice').value;text('mm',a>=3.41?'全高':a.toFixed(2)+' m');draw(true)};
+for(const id of ['cast','pipes','extra'])$(id).onchange=()=>draw(true);
+let pointers=new Map(),moved=false;
+can.oncontextmenu=ev=>ev.preventDefault();
+can.onpointerdown=e=>{moved=pointers.size>0;can.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])}
+can.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return;
+ const [x,y]=pointers.get(e.pointerId),a=e.clientX-x,b=e.clientY-y;
+ let next=[e.clientX,e.clientY];
+ if(!moved&&Math.hypot(a,b)<3)return;
+ moved=true;
+ if(pointers.size===1){
+   if(e.shiftKey||e.buttons===2||e.buttons===4){dx+=a*2/can.clientWidth;dy-=b*2/can.clientHeight}
+   else{yaw-=a*.008;pitch=clamp(pitch+b*.008,-Math.PI/2,Math.PI/2)}
+ }else if(pointers.size===2){
+   let [u,v]=[...pointers.entries()].find(l=>l[0]!==e.pointerId)[1];
+   zoom=clamp(zoom*Math.hypot(next[0]-u,next[1]-v)/Math.max(7,Math.hypot(x-u,y-v)),.39,9)
+ }
+ pointers.set(e.pointerId,next);draw()
+}
+can.onpointerup=e=>{if(!moved&&e.button===0)selectAt(e);pointers.delete(e.pointerId)};
+can.onlostpointercapture=can.onpointercancel=e=>pointers.delete(e.pointerId);
+can.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0018),.39,9);draw()};
+addEventListener('keydown',e=>{if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return;
+ if(e.key==='ArrowRight')jump(1);if(e.key==='ArrowLeft')jump(-1);if(e.key.toLowerCase()==='r')$('home').click();if(e.key==='Escape')choose('')});
+new ResizeObserver(()=>draw()).observe(root);
+renderRows();
+let hash=location.hash.slice(1),key=hash.replace(/^at-/,'');choose(ids.includes(key)?key:'',hash.startsWith('at-'));
+loadMesh().catch(e=>{
+ console.warn(e.message);failed=true;root.dataset.ready='cards';$('wait').hidden=true;$('fallback').hidden=false;
+ $('tools').hidden=true;$('spot').hidden=true;ui()
+});
+</script></body></html>

@@ -1,0 +1,37 @@
+﻿号,模拟条件,输入序列,抽象状态轨迹,预期末状态,逻辑比较,解释
+1,单次闭环,reset / arm / request #1 / sample completion=1 / sample,INHIBITED → READY → ARMED → MOVING → CHECK → COMPLETE,COMPLETE,吻合,到目标后还需静止与保持回读
+2,乱序口令,request #1 / reset / arm / request #1,INHIBITED → INHIBITED → READY → ARMED → ARMED,ARMED,吻合,旧序号不补发
+3,单按复位,reset,INHIBITED → READY,READY,吻合,复位不启动
+4,未武装,reset / request #1,INHIBITED → READY → READY,READY,吻合,未许可的请求消费后失效
+5,短时失位,reset / arm / request #1 area_clear=0 / sample / request #1,INHIBITED → READY → ARMED → STOP_LATCH → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,重入后仍锁存
+6,连续重复,reset / arm / request #1 / sample completion=1 / sample / request #1,INHIBITED → READY → ARMED → MOVING → CHECK → COMPLETE → COMPLETE,COMPLETE,吻合,不能二次启动
+7,单次结束再来新号,reset / arm / request #1 / sample completion=1 / sample / request #2,INHIBITED → READY → ARMED → MOVING → CHECK → COMPLETE → COMPLETE,COMPLETE,吻合,每次单独复位和武装
+8,双次独立给行,reset / arm / request #1 / sample completion=1 / sample / reset / reset / arm / request #2,INHIBITED → READY → ARMED → MOVING → CHECK → COMPLETE → INHIBITED → READY → ARMED → MOVING,MOVING,吻合,第二次有独立复核
+9,无参与意向,reset enabled=0 / request #1,INHIBITED → STATIC → STATIC,STATIC,吻合,各组三联席可单独保持静止
+10,人员未通过,reset / arm passenger_ok=0 / request #1,INHIBITED → READY → READY → READY,READY,吻合,无有效允许
+11,观众占用廊道,reset / arm owner=0 / request #1,INHIBITED → READY → READY → READY,READY,吻合,K 过街时景效不获准
+12,残余速度,reset / arm / request #1 / sample completion=1 / sample stationary=0,INHIBITED → READY → ARMED → MOVING → CHECK → CHECK,CHECK,吻合,无可离席回报
+13,保持未回读,reset / arm / request #1 / sample completion=1 / sample retained=0,INHIBITED → READY → ARMED → MOVING → CHECK → CHECK,CHECK,吻合,保持等待，若超时则进入停止锁存
+14,停止后再按启动,reset / arm / request #1 / abort / request #2,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,普通 GO 不解除锁存
+15,掉电恢复后只按复位,reset / arm / request #1 / sample supply_ok=0 / reset,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,故障需现场排除并另行确认
+16,非目标位误报,reset / arm / request #1 / sample completion=1 / sample home=0,INHIBITED → READY → ARMED → MOVING → CHECK → STOP_LATCH,STOP_LATCH,吻合,目标不一致，禁止自动回位
+17,审查清除,"reset / arm / request #1 / abort / ack fault_reviewed=1,ack_clear=1",INHIBITED → READY → ARMED → MOVING → STOP_LATCH → INHIBITED,INHIBITED,吻合,恢复仍禁止运动
+18,静态座组出现移动,reset enabled=0 / sample stationary=0,INHIBITED → STATIC → STOP_LATCH,STOP_LATCH,吻合,停演核查，保持静止并非仅靠停用标志
+19,静态时失去保持,"reset enabled=0 / sample enabled=0,retained=0",INHIBITED → STATIC → STOP_LATCH,STOP_LATCH,吻合,不得认为乘员可以离席
+20,未在目标却选静态,"reset / sample home=0,enabled=0",INHIBITED → READY → STOP_LATCH,STOP_LATCH,吻合,不能用静态选项掩盖异常
+21,未到位时按禁止,"reset home=0,enabled=0",INHIBITED → INHIBITED,INHIBITED,吻合,无法确认受控位置，不许宣称静态就绪
+22,没有现场人员确认,"reset / arm / request #1 / abort / ack operator=0,fault_reviewed=1,ack_clear=1",INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,未确认前保持停止锁存
+23,区域仍被占用,"reset / arm / request #1 / abort / ack area_clear=0,fault_reviewed=1,ack_clear=1",INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,独立人员核查前不可清除
+24,撤销后立刻重号,reset / arm / request #1 operator=0 / reset / request #1,INHIBITED → READY → ARMED → STOP_LATCH → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,复位不消除停止锁存
+25,完成后装置失位,reset / arm / request #1 / sample completion=1 / sample / sample home=0,INHIBITED → READY → ARMED → MOVING → CHECK → COMPLETE → STOP_LATCH,STOP_LATCH,吻合,完成回报失效，须应急处置
+26,动作中 / 急停,reset / arm / request #1 / sample e_ok=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+27,动作中 / 操盘撤销,reset / arm / request #1 / sample operator=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+28,动作中 / 防护异常,reset / arm / request #1 / sample protection_ok=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+29,动作中 / 反馈矛盾,reset / arm / request #1 / sample feedback_ok=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+30,动作中 / 通讯丢失,reset / arm / request #1 / sample comm_ok=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+31,动作中 / 动力丢失,reset / arm / request #1 / sample supply_ok=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+32,动作中 / 窗口权变更,reset / arm / request #1 / sample owner=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+33,动作中 / 闯入隔区,reset / arm / request #1 / sample area_clear=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+34,动作中 / 乘员变化,reset / arm / request #1 / sample passenger_ok=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+35,动作中 / 动作超时,reset / arm / request #1 / sample in_time=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效
+36,动作中 / 中途改静态,reset / arm / request #1 / sample enabled=0 / sample,INHIBITED → READY → ARMED → MOVING → STOP_LATCH → STOP_LATCH,STOP_LATCH,吻合,请求停止并保持，禁止自启。不能据此证明硬件止动有效

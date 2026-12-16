@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>逐人跟场 · 十二号站</title>
+<style>
+:root{color-scheme:dark;--stock:#eae6d9;--sub:#a2b2aa;--line:#303e3d;--bg:#0e1718;--flat:#131e20;--sea:#8ad3be;--b:#ecae86;--v:#f36443;--code:Menlo,Consolas,monospace;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--stock);background:#0a1011}
+*{box-sizing:border-box}body{margin:0}button,select,input,a{font:inherit}a{color:var(--sea);text-decoration:none}button,select,input[type=text],.button{border:1px solid var(--line);border-radius:3px;color:var(--stock);background:#131e20;padding:7px 11px;cursor:pointer}select{padding-inline:9px;max-width:100%}button:hover,select:hover,a:hover{color:#fff;border-color:var(--sea)}button:disabled{opacity:.5}button[aria-pressed=true]{border-color:var(--sea);color:var(--sea);background:#163633}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--sea);margin:0;cursor:pointer}
+main{max-width:1730px;margin:auto;padding:0 2.8vw 26px}
+header,.row,nav,#under,.controls,.routes,.group,.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;height:72px}h1,h2,p{margin:0}h1{font-size:20px;letter-spacing:.1em}h2{font-size:clamp(20px,1.72vw,27px);line-height:1.37;margin:7px 0 9px;letter-spacing:.042em}small,.tip{font-size:12px;color:var(--sub)}.code,time,output{font-family:var(--code);letter-spacing:.045em;font-variant-numeric:tabular-nums}.code{font-size:11px;color:var(--sub)}
+.logo{display:inline-block;margin-right:8px;background:var(--v);color:#0b1211;padding:2px 9px;font:800 17px/1.5 var(--code);transform:skew(-10deg);letter-spacing:0}
+nav{font-size:13px;gap:23px}nav a{color:var(--sub)}
+.hero{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) clamp(287px,23.4vw,384px);background:var(--bg)}
+.stage{min-width:0;display:flex;flex-direction:column;background:#0a1011;border-right:1px solid var(--line)}
+#screen{position:relative;width:100%;height:clamp(374px,min(44vw,61vh),820px);flex-grow:1;background:#060a0b;overflow:hidden}
+#camera{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#camera:active{cursor:grabbing}
+.viewtop,.viewbot{display:flex;position:absolute;left:0;right:0;justify-content:space-between;align-items:flex-start;padding:18px 21px;pointer-events:none;gap:10px}
+.viewtop{top:0;background:linear-gradient(#060b0cd8,transparent);align-items:baseline;padding-bottom:36px}
+.viewbot{bottom:0;background:linear-gradient(transparent,#05090add);padding-top:54px;align-items:flex-end}
+.viewtop b{font-size:15px;font-weight:570}.viewtop .code{color:var(--sea);margin-right:9px}.viewtop output{font-size:11px;color:#ddd}
+.viewbot .tip{color:#d0d7d0}.viewbot button{pointer-events:auto;font-size:12px;background:#09111289;color:#f0eade;border-color:#b3c5c577}
+#wait{display:grid;position:absolute;inset:0;place-content:center;text-align:center;background:#091213f0;padding:25px;z-index:3}#wait b{display:block;font-size:23px;margin-bottom:9px}#wait button,#wait a{margin:15px auto;display:inline-block}
+[hidden]{display:none!important}
+#screenWord{display:none;position:absolute;padding:5px 12px;bottom:13%;left:50%;transform:translateX(-50%);font-size:clamp(14px,1.45vw,24px);max-width:85%;width:max-content;text-align:center;background:#020706bc;border-radius:2px;color:#fff6df;pointer-events:none}
+body.big #screenWord:not(:empty){display:block}
+#aim{position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid #e4fff598;box-shadow:0 0 1px #0009;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.toolbar{justify-content:space-between;padding:12px 15px;background:var(--flat);font-size:13px;border-bottom:1px solid var(--line)}
+.toolbar button,.toolbar select{padding:6px 9px}.group{gap:5px}
+#lens,#revise{min-width:85px}#count{width:76px}.routes{gap:3px}
+.routes button{font:600 13px/1.45 var(--code);min-width:33px;color:var(--sea);padding:6px 8px}
+.routes button[data-lane=B]{color:var(--b)}.routes button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:transparent}.routes button[data-lane=B][aria-pressed=true]{background:var(--b);color:var(--bg)}
+.mapframe{border-bottom:1px solid var(--line);padding:12px 17px 8px}
+#plan{width:100%;display:block;aspect-ratio:1.53;cursor:crosshair;touch-action:manipulation}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card{padding:18px 20px;min-height:203px}.card p{font-size:14px;color:#c9d0c9}
+#who{display:flex;gap:11px;color:var(--sub);font-size:11px;padding:7px 0 0;flex-wrap:wrap}
+#who span:before{content:'';display:inline-block;border-radius:50%;background:currentColor;width:7px;height:7px;margin-right:5px}
+#act{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px;color:var(--sub);font-size:13px}
+#line{color:#ecd1b8;margin-top:7px}#cue{color:var(--sea)}
+#bench{padding:13px 19px;background:var(--flat);border-bottom:1px solid var(--line);display:flex;gap:15px;align-items:center}
+.leftclock{width:125px;flex:0 0 auto}
+#time{line-height:1.22;display:block;color:var(--sea);font-size:26px;margin-bottom:3px;letter-spacing:-.05em}
+#tt{color:#92a29c;font-size:11px}
+.timeline{flex:1;min-width:0}#ruler{width:100%;height:49px;display:block;touch-action:none;cursor:ew-resize;background:transparent}
+#range{height:13px;display:block}#zoom{border-left:1px solid var(--line);padding-left:18px;display:grid;gap:4px;min-width:138px;flex-basis:205px}
+.controls{width:100%;padding:12px 0;gap:7px}.controls button,.controls select{font-size:13px}
+.controls .main{background:var(--stock);color:var(--bg);min-width:92px;font-weight:610}
+.controls .main:hover{background:#fff}
+.push{margin-left:auto}.grow{flex-grow:1}
+#jump{max-width:min(36vw,255px)}#marks{max-width:min(38vw,230px)}
+#jump,#marks{min-width:0}
+#under{border-top:1px solid var(--line);padding-top:12px;gap:15px;justify-content:space-between}
+#remarks{color:var(--sub);font-size:13px;max-width:860px}
+#links,.links{display:flex;gap:15px;font-size:13px;flex-wrap:wrap}
+footer{margin-top:18px;color:var(--sub);font-size:12px}footer details summary{cursor:pointer;color:var(--sea)}footer p{margin:9px 0;max-width:90ch}
+body.big main{max-width:none;padding:0}body.big header,body.big .hero aside,body.big .toolbar,body.big footer,body.big #under{display:none}body.big .hero{display:block}body.big #screen{height:calc(100dvh - 155px)}body.big .controls{padding:9px 16px}
+@media (max-width:1030px){main{padding-inline:14px}.hero{grid-template-columns:minmax(0,1fr) 266px}.toolbar{gap:8px;padding:9px}.card{padding:14px}.mapframe{padding:9px}#bench{padding:11px 12px}#revise{min-width:0}.code.subtitle{display:none}nav{gap:12px}.toolbar .group{gap:3px}}
+@media (max-width:780px){main{padding:0 12px 20px;display:flex;flex-direction:column}header{height:auto;padding:10px 0 12px;gap:7px}h1{font-size:18px}nav{font-size:12px}.hero{display:contents}.stage{order:1;border-right:0}.hero aside{order:4;display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);background:var(--bg)}#screen{height:clamp(251px,56vw,430px)}#bench{order:2}.controls{order:3}#under{order:5}footer{order:6}#zoom{display:none}.leftclock{width:95px}#time{font-size:21px}.viewtop,.viewbot{padding:12px}.viewtop{padding-bottom:29px}.viewbot{padding-top:32px}.viewbot .tip{font-size:11px}.toolbar{padding:8px;gap:6px}.routes button{min-width:30px;padding:6px}.toolbar button,.toolbar select{padding:6px 7px;font-size:12px}.controls .push{margin-left:0}#jump,#marks{max-width:calc(50% - 6px);flex:1 0 45%}.mapframe{border-bottom:0}body.big #screen{height:calc(100dvh - 202px)}}
+@media (max-width:540px){main{padding-inline:9px}#screen{height:clamp(258px,71vw,355px)}.hero aside{display:flex;flex-direction:column}.mapframe{border-bottom:1px solid var(--line);padding:11px 15px}#plan{max-height:185px}.card{min-height:0}#wait b{font-size:18px}.viewtop output{font-size:10px}#position{display:none}#bench{gap:9px;padding:7px 8px}.group{flex-wrap:wrap}.viewbot .tip{max-width:53%;line-height:1.42}.viewbot button{padding:6px}.controls{gap:5px}#count{width:64px}.toolbar .routes{gap:3px}.toolbar button{padding:5px}.toolbar .group>button{font-size:12px}.controls button,.controls select{font-size:12px;padding:6px 8px}.controls .main{min-width:76px}.viewtop b{font-size:13px}#tip{font-size:11px}#tt{font-size:10px}}
+</style>
+<main>
+<header><div class="row"><h1><span class="logo">12</span>逐人跟场</h1><span class="code subtitle">СТАНЦИЯ 12　/　BLOCKING</span></div><nav><a href="../index.html">主题总览</a><a href="三维图鉴.html">拆看总装</a><a href="../08_预演/两版对照.html">动作与压光 ↗</a></nav></header>
+<section class="hero">
+<div class="stage">
+ <div id="screen">
+ <canvas id="camera" tabindex="0" aria-label="拖动环顾，双击回正，空格播放"></canvas>
+ <div id="aim"></div><div id="screenWord"></div>
+ <div id="wait"><b>正装入站内模型</b><span>本地几何与走位</span></div>
+ <div class="viewtop"><b><span id="where" class="code"></span><span id="location"></span></b><output id="position"></output></div>
+ <div class="viewbot"><span class="tip" id="tip"></span><div class="group"><button id="reset">回正</button><button id="wide">放大画面</button></div></div>
+ </div>
+ <div class="toolbar">
+   <div class="group"><select id="count" aria-label="场次人数"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7" selected>7 人</option></select><div class="routes" role="group" aria-label="跟随哪位玩家"></div></div>
+   <div class="group"><select id="height" aria-label="眼高和同伴"><option value="0">常规眼高</option><option value="1">矮看高挡</option></select><button id="friends" aria-pressed="true">同伴</button><button id="still" aria-pressed="false">静置</button><button id="shade" aria-pressed="false">压暗</button></div>
+ </div>
+</div>
+<aside>
+ <div class="mapframe"><div class="head"><span class="code">PLAN　/　N ↑</span><span class="tip">点圆点换人</span></div><canvas id="plan" aria-label="北向上，红橙色箭头为当前玩家"></canvas><div id="who"><span style="color:var(--sea)">A 组</span><span style="color:var(--b)">B 组</span><span>演员</span><span style="color:var(--v)">自己</span></div></div>
+ <div class="card">
+  <div class="head"><span id="cue" class="code"></span><a class="tip" id="back">打开同秒联排 ↗</a></div>
+  <h2 id="beat"></h2><p id="planText"></p>
+  <div id="act"></div><div id="line"></div>
+ </div>
+</aside>
+</section>
+<div id="bench">
+ <div class="leftclock"><output id="time"></output><span class="code" id="tt"></span></div>
+ <div class="timeline"><canvas id="ruler" aria-label="全程时标，可以点击定位"></canvas><input id="range" type="range" min="0" max="4200" step=".1" aria-label="全场时间"></div>
+ <div id="zoom"><div class="head"><span class="tip">本段细调</span><span class="code" id="seconds"></span></div><input id="micro" type="range" step=".05" aria-label="本段定位"></div>
+</div>
+<div class="controls">
+ <button class="main" id="play">▶　跟场</button><button id="prev" title="上一个提示点">‹ 上段</button><button id="next" title="下一个提示点">下段 ›</button><select id="speed" aria-label="播放速度"><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="4">4 ×</option><option value="12">12 ×</option></select>
+ <button id="sound" aria-pressed="false">听声场</button><button id="pass" aria-pressed="false" title="镜头保持当前方向，脚步继续跟随">定朝向</button>
+ <select id="jump" aria-label="跳到事件" class="push"></select><select id="marks" aria-label="复排停点"></select>
+</div>
+<div id="under">
+ <p id="remarks"></p>
+ <div id="links"><a id="scheme">人员与门扇</a><a id="listen">分线听排</a><a id="script">台本</a><button id="copy">保存此视角</button></div>
+</div>
+<footer><details><summary>操作和复核边界</summary>
+<p>脚按编排走，眼睛可以自由看。拖画面环顾，双击或按 R 回正。空格播放或停下，左右键前后 1 秒，按住 Shift 改为 10 秒，按 A 或 B 跳到另一组的第一人。保存视角会更新地址栏并尝试复制本地链接，链接仅在同一目录有效。未入站或已离站时可直接跳回本人入场。</p>
+<p>常规站姿眼高 1.55 米，坐姿 1.22 米。矮看高挡把自己设为 1.40 / 1.07 米，其他玩家为 1.70 / 1.34 米。A、B 只是排练编号。静置按钮取消两次乘坐时的座组运动。七号固定席始终静止。听声场只随原速播放，台词由演员补入。右边的人声提示和放大画面里的对白按本组话路显示，跨组人声带有「对讲」标记。</p>
+<p>走位引用全部四种人数的 XY 点列。人物用基础造型，手势、着装、动作幅度、眼睛朝向和遮挡只作示意。每秒三张小画幅模拟 P14、P22、北闸投影，不替代放映带。场外等候区不在图内。机械动作与景片以默认真人方案顺时演示，门侧授权、人体穿插和现场光声另核。暗色只帮助集中视线，实际演出用光请看<a href="../08_预演/两版对照.html">同帧对照</a>。此页与实体设备没有连接。</p>
+</details></footer>
+<audio id="music" preload="none"></audio>
+</main>
+<script>
+'use strict';
+const S=__SCENE__,stream='__PACK__';
+__SHADER__
+
+const $=k=>document.getElementById(k), cameraEl=$('camera'), plan=$('plan'),sound=$('music');
+const fmt=(t,sub=false)=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t)%60).padStart(2,'0')+(sub?'.'+Math.floor(t*10+.00001)%10:'');
+const token=location.hash.slice(1).split('/'),num=(x,a)=>x!==undefined&&x!==''&&Number.isFinite(+x)?+x:a;
+let n=['4','5','6','7'].includes(token[1])?token[1]:'7',w=Object.hasOwn(S.runs[n].mapping,token[2])?token[2]:'B1';
+let t=sat(num(token[0],1775),0,4200),yaw=short(num(token[3],0)*rad),pitch=sat(num(token[4],0)*rad,-1.4,1.4);
+const settings=(token[5]||'').replace(/[^dfhs]/g,'');
+let mode={running:false,lowlight:settings.includes('d'),friends:!settings.includes('f'),low:settings.includes('h'),still:settings.includes('s'),fov:88};
+let timer=0,since=0,base=t,render=null,speech=false,frozen=null,drag=null,oldTime=-99,audioCode='',error=false,updated=0,pending=0,modeinfo=null,coor,bookmarkKey='',gaze=[0,0];
+let clock=atClock(n,w,t,mode.low,mode.still);
+$('count').value=n;$('height').value=mode.low?'1':'0';
+const action=(el,f)=>$(el).onclick=f;
+const pressed=(el,b)=>$(el).setAttribute('aria-pressed',String(!!b));
+function warning(info){
+ error=true;
+ let a=$('wait');a.hidden=false;a.innerHTML='<b>此处仍可核对走位和时间</b><span></span><a href="玩家眼位全景.html">打开八处眼位全景 ↗</a>';a.querySelector('span').textContent=info
+}
+function option(p,v,text){let o=document.createElement('option');o.value=v;o.textContent=text;p.appendChild(o)}
+let stops=[[0,'ALL','开场'],[161,'ALL','钥匙到门前'],[366,'ALL','教授离窗'],[501,'ALL','队尾过门'],[794,'ALL','下行体感'],[1386,'B','B 路穿过 K 廊'],[1586,'A','百叶里出现铝罐'],[1581,'B','病区旧带'],[1775,'A','监控里的半声笑'],[1775,'B','病房里的雷'],[2042,'A','A 路向西借道'],[2098,'B','并入回升舱'],[2435,'ALL','回升体感'],[2595.4,'ALL','莉达背朝我们'],[2955,'ALL','失联'],[3240,'ALL','回风反灌'],[3610,'ALL','北闸放映'],[3779,'ALL','端盆'],[3833,'ALL','递盆'],[3878,'ALL','空袖接力'],[3924,'ALL','合闸'],[4131,'ALL','北口离场']];
+function choose(){
+ $('count').value=n;
+ if(!S.runs[n].mapping[w])w=w[0]+'1';
+ const group=document.querySelector('.routes');group.replaceChildren();
+ for(let name of Object.keys(S.runs[n].mapping).sort()){
+   let el=document.createElement('button');el.type='button';el.dataset.lane=name[0];el.dataset.name=name;el.textContent=name;
+   el.title='切到 '+name+'　/　两次体感均为 '+S.runs[n].mapping[name].T+' 号席';
+   el.setAttribute('aria-pressed',name===w);el.onclick=()=>swap(name);group.append(el)
+ }
+ let menu=$('jump');menu.replaceChildren();
+ for(let q of timelines[w[0]])option(menu,q[2],fmt(q[0])+'　'+q[4])
+}
+function swap(v){
+ if(!S.runs[n].mapping[v])return;
+ w=v;choose();reset(false);display(true)
+}
+option($('marks'),'','定位到排练时刻');
+for(let [j,[sec,side,txt]] of stops.entries())option($('marks'),j,fmt(sec)+'　'+txt);
+function layout(c){
+ let ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),d=min(2,devicePixelRatio||1);
+ if(rect.width<1||rect.height<1)return;
+ let a=Math.round(rect.width*d),b=Math.round(rect.height*d);
+ if(c.width!==a||c.height!==b){c.width=a;c.height=b}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+ return [ctx,rect.width,rect.height]
+}
+function map(z,look){
+ let info=layout(plan);if(!info)return;
+ const [ctx,W,H]=info,r=min((W-4)/15,(H-4)/10),cx=(W-r*15)/2,cy=(H+r*10)/2;
+ coor={r,cx,cy};
+ const X=x=>cx+x*r,Y=y=>cy-y*r;
+ function stroke(x,y,u,v,color,weight){
+   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.moveTo(X(x),Y(y));ctx.lineTo(X(u),Y(v));ctx.stroke()
+ }
+ for(let [k,[name,x,y,u,v]] of Object.entries(S.rooms)){
+   ctx.fillStyle=k===z.here?'#263e3c':'#182428';
+   ctx.fillRect(X(x),Y(v),r*(u-x),r*(v-y));
+   ctx.font='10px Menlo,monospace';ctx.fillStyle='#738781';ctx.textAlign='center';
+   ctx.fillText(k,X((x+u)/2),Y((y+v)/2)+3)
+ }
+ for(let [tag,a,b,c,d,th]of S.walls)stroke(a,b,c,d,'#70817b',max(1,r*th*.73));
+ for(let [k,g]of Object.entries(S.leaves)){
+    let a=doorFrac(g,z.t)*PI/2;
+    for(let d of g.wings){
+      let [x,y]=d.origin;
+      stroke(x,y,x+d.span*(d.ax[0]*cos(a)+d.normal[0]*sin(a)),y+d.span*(d.ax[1]*cos(a)+d.normal[1]*sin(a)),'#c3aa84',1.5)
+    }
+ }
+ for(let [x,y,v] of Object.values(S.windows))stroke(x-v/2,y,x+v/2,y,'#709a9d',1.4);
+ let tr=S.runs[n].tracks[w].p;ctx.lineWidth=1.4;ctx.strokeStyle='#d2aba366';ctx.beginPath();
+ for(let j=-15;j<=15;j+=.33){let pt=sample(tr,z.t+j,false,true);ctx.lineTo(X(pt[0]),Y(pt[1]))}ctx.stroke();
+ for(let a of z.people){
+   let col=a.guest?(a.key.startsWith('A')?'#8ad3be':'#ecae86'):'#dadace';
+   if(a.key.includes('尾'))col='#767e80';
+   ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(a.p[0]),Y(a.p[1]),a.guest?max(3,r*.201):r*.175,0,2*PI);ctx.fill()
+ }
+ if(z.present){
+   let [x,y]=z.pos;
+   ctx.save();ctx.translate(X(x),Y(y));ctx.rotate(-look[0]);
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r*2.46,-.72,.72);ctx.lineTo(0,0);ctx.fillStyle='#ff6b3e47';ctx.fill();
+   ctx.lineWidth=1.2;ctx.strokeStyle='#ffd2b7';ctx.fillStyle='#f15939';
+   ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-4,4.4);ctx.lineTo(-2.86,0);ctx.lineTo(-4,-4.4);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()
+ }
+}
+function rail(z){
+ const c=$('ruler'),info=layout(c);if(!info)return;
+ let [ctx,W,H]=info,wide=W>532;
+ const X=s=>6+(W-12)*s/4200;
+ for(let i=0;i<6;i++){
+    let a=[0,540,1140,1380,2130,3120][i],b=[540,1140,1380,2130,3120,4200][i];
+    ctx.fillStyle=z.t>=a&&(z.t<b||b===4200)?'#314f4c':i%2?'#1c2b2d':'#213133';
+    ctx.fillRect(X(a),14,X(b)-X(a)-2,26);
+    let name=(wide?['接风站','南井','调度','两线并行','回升舱','北闸站']:['1','2','3','A+B','5','6'])[i];
+    ctx.fillStyle='#c6d2c8';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(name,(X(a)+X(b))*.5,31)
+ }
+ for(let mark of S.marks){ctx.fillStyle='#eb906f';ctx.fillRect(X(mark[0]),9,1.6,4)}
+ for(let i of timelines[z.side]){ctx.fillStyle='#78968d';ctx.fillRect(X(i[0]),41,1,4)}
+ ctx.fillStyle='#fff8e8';ctx.fillRect(X(z.t)-1,2,2,45);
+ ctx.beginPath();ctx.moveTo(X(z.t)-4,1);ctx.lineTo(X(z.t)+4,1);ctx.lineTo(X(z.t),7);ctx.fill()
+}
+function onscreen(z){
+ const a=$('wait');
+ if(error)return;
+ if(!render)return;
+ if(z.present){
+    a.hidden=true;a.dataset.state='in'
+ }else{
+    let s=(z.t<z.a?'before':'after')+z.w+z.n;
+    a.hidden=false;
+    if(a.dataset.state!==s){
+       a.dataset.state=s;
+       a.innerHTML='<b>'+z.w+(z.t<z.a?' 还在入口外':' 已走出西门')+'</b><span>'+fmt(z.a,true)+'　入场　／　'+fmt(z.b,true)+'　离开<br>场外区域留待选址</span><button id="entry">回到此人的入场点</button>';
+       action('entry',()=>seek(z.a+.4))
+    }
+ }
+}
+const roleText={...S.actorsText,M1:'铝罐',M2:'伏行体'};
+function dialogue(a,head=true){
+ let v=a.replace(/〔N〕/g,({4:'四',5:'五',6:'六',7:'七'})[n]);
+ if(!head)return v;
+ return v.replace(/(^|[。？！ ，；、])([PFVML])(?=[ ，。？！、]|$)/g,(s,a,k)=>a+(roleText[k]||k))
+}
+function display(force=false){
+ let z=clock=atClock(n,w,t,mode.low,mode.still);
+ let orig=frozen||z.look;
+ gaze=[short(orig[0]+yaw),sat(orig[1]+pitch,-1.241,1.241)];
+ onscreen(z);
+ if(render&&z.present&&!error)modeinfo=render(z,gaze,mode);
+ if(!force&&mode.running&&Math.abs(oldTime-t)<.075)return;
+ oldTime=t;
+ let c=z.cue,m=z.beat;
+ $('time').textContent=fmt(t,true);$('tt').textContent=w+'　/　'+n+' 人场';
+ $('range').value=t;
+ $('micro').min=c[0];$('micro').max=c[1]-.05;$('micro').value=t;
+ $('seconds').textContent='+'+(t-c[0]).toFixed(1)+' s';
+ $('where').textContent=w+' / '+z.here;$('location').textContent=S.rooms[z.here][0]+(z.seat>.5?'　'+(z.m.T===7?'固定席':z.m.T+' 号席'):'');
+ $('position').textContent='X '+z.pos[0].toFixed(2)+'　Y '+z.pos[1].toFixed(2)+'　眼高 '+z.pos[2].toFixed(2)+' m';
+ $('tip').textContent=(frozen?'方向已定':(abs(yaw)+abs(pitch)>.04?'正在环顾':'跟随走位'))+'　·　'+(mode.lowlight?'聚光示意':'排位明场')+(z.seat>.5?'　·　'+(mode.still||z.m.T===7?'静坐':'联动席'):'');
+ $('cue').textContent=c[2]+'　'+(c[3]==='ALL'?'全体':z.side+' 路');
+ $('beat').textContent=c[4];$('planText').textContent=c[5];$('jump').value=c[2];
+ $('act').textContent=fmt(m[0])+'　'+dialogue(m[2]);
+ let audible=S.words[w[0]].find(r=>r[0]<=t&&r[1]>t);
+ let line=audible?(audible[4]==='对讲'?'对讲 · ':'')+audible[2]+'　'+dialogue(audible[5],false):'';
+ $('line').textContent=line;$('screenWord').textContent=line;
+ let anchor=S.marks.find(a=>t>=a[0]-1.5&&t<a[0]+8&&(!/[AB]$/.test(a[1])||a[1].endsWith(w[0])));
+ $('remarks').textContent=anchor?anchor[2]+'　·　'+anchor[3]:'拖动画面环顾，双击回正。点 A、B 同秒换位。姓名与台词仅供带场核对，场景按走位点列显示。';
+ if(error)$('remarks').textContent='本机未启用三维显示。可以继续按地图、台词和时间复核。';
+ let ts=(Math.round(t*20)/20).toFixed(2);
+ $('back').href='../02_时间轴/全场联排.html#'+ts+'/'+n;
+ $('scheme').href='../03_CAD/全程人员调度.html#'+ts+'/'+n+'/'+w;
+ $('listen').href='../02_时间轴/分线听排.html#'+ts+'/'+z.side+'/'+n;
+ $('script').href='../02_时间轴/并轨排练本.html#'+c[2];
+ pressed('friends',mode.friends);pressed('still',mode.still);pressed('shade',mode.lowlight);pressed('sound',speech);pressed('pass',frozen);
+ $('play').textContent=mode.running?'Ⅱ　停下':'▶　跟场';
+ $('sound').textContent=speech&&+$('speed').value!==1?'变速静音':speech?'声场开':'听声场';
+ map(z,gaze);rail(z);sync(z);
+}
+let lastLock=-1000;
+function sync(z){
+ let q=S.beds.find(a=>(a.track==='ALL'||a.track===z.side)&&a.from_s<=t&&a.to_s>t);
+ if(!q||!mode.running||!speech||+$('speed').value!==1){sound.pause();return}
+ let tm=t-q.from_s;
+ if(audioCode!==q.clip){
+    sound.pause();audioCode=q.clip;sound.src='../'+audioCode;
+    sound.currentTime=tm
+ }else if(sound.readyState>=1&&!sound.seeking){
+    const delta=Math.abs(sound.currentTime-tm),stamp=performance.now();
+    if(delta>.52||delta>.115&&stamp-lastLock>430){sound.currentTime=tm;lastLock=stamp}
+ }
+ if(sound.paused){
+    sound.play().catch(e=>{if(e.name!=='AbortError'&&mode.running&&speech){speech=false;pressed('sound',false);$('sound').textContent='点此再试'}})
+ }
+}
+function frame(now){
+ if(!mode.running)return;
+ t=sat(base+(now-since)*.001*+$('speed').value,0,4200);
+ if(t>=4200){state(false);return}
+ if(now-updated>37){updated=now;display()}
+ timer=requestAnimationFrame(frame)
+}
+function state(on){
+ if(timer)cancelAnimationFrame(timer);timer=0;
+ if(on&&t>=4200)t=0;
+ mode.running=on;since=performance.now();base=t;
+ display(true);if(on)timer=requestAnimationFrame(frame)
+}
+function seek(q,keep=false){
+ t=sat(q,0,4200);state(keep&&mode.running)
+}
+function reset(update=true){yaw=pitch=0;frozen=null;if(update)display(true)}
+function queue(){
+ if(pending)return;
+ pending=requestAnimationFrame(()=>{pending=0;display(true)})
+}
+choose();display(true);
+setup(cameraEl).then(draw=>{render=draw;display(true);cameraEl.dataset.ready='1'}).catch(e=>{console.error(e.message);warning('三维视口未载入。请使用支持 WebGL 2 的新版浏览器。')});
+action('play',()=>state(!mode.running));action('reset',()=>reset());
+action('still',()=>{mode.still=!mode.still;display(true)});
+action('friends',()=>{mode.friends=!mode.friends;display(true)});
+action('shade',()=>{mode.lowlight=!mode.lowlight;display(true)});
+action('sound',()=>{speech=!speech;display(true)});
+action('pass',()=>{
+ if(frozen){yaw=short(gaze[0]-clock.look[0]);pitch=gaze[1]-clock.look[1];frozen=null}
+ else frozen=[...clock.look];display(true)
+});
+action('wide',()=>{let big=document.body.classList.toggle('big');$('wide').textContent=big?'还原布局':'放大画面';queue()});
+action('prev',()=>seek(timelines[w[0]][Math.max(0,clock.seg-1)][0]));
+action('next',()=>seek(timelines[w[0]][clock.seg+1]?.[0]??4200));
+$('speed').onchange=()=>state(mode.running);
+$('count').onchange=e=>{n=e.target.value;choose();reset()};
+$('height').onchange=e=>{mode.low=e.target.value==='1';display(true)};
+$('range').oninput=e=>seek(+e.target.value);
+$('micro').oninput=e=>seek(+e.target.value);
+$('jump').onchange=e=>{reset(false);seek(S.clock.find(q=>q[2]===e.target.value)[0])};
+$('marks').onchange=e=>{
+ if(e.target.value==='')return;
+ const [x,side]=stops[+e.target.value];
+ if(side!=='ALL'&&side!==w[0]){w=side+'1';choose()}
+ e.target.value='';reset(false);seek(x)
+};
+action('copy',async()=>{
+ if(mode.running)state(false);
+ let flag=(mode.low?'h':'')+(mode.friends?'':'f')+(mode.still?'s':'')+(mode.lowlight?'d':'');
+ let tag='#'+t.toFixed(2)+'/'+n+'/'+w+'/'+(short(gaze[0]-clock.look[0])/rad).toFixed(3)+'/'+((gaze[1]-clock.look[1])/rad).toFixed(3)+'/'+flag;
+ try{history.replaceState(null,'',tag)}catch{location.hash=tag}
+ let title='已存到地址栏';
+ try{await navigator.clipboard.writeText(location.href);title='已复制本地链接'}catch{}
+ $('copy').textContent=title;setTimeout(()=>$('copy').textContent='保存此视角',2610)
+});
+plan.onclick=e=>{
+ let q=plan.getBoundingClientRect();if(!coor)return;
+ let x=(e.clientX-q.x-coor.cx)/coor.r,y=(coor.cy-e.clientY+q.y)/coor.r;
+ let p=clock.people.filter(u=>u.guest).map(u=>[norm(u.p[0]-x,u.p[1]-y),u.key]).sort((a,b)=>a[0]-b[0])[0];
+ if(p&&p[0]<.57)swap(p[1])
+};
+function moveRail(e){
+ const q=$('ruler').getBoundingClientRect();
+ seek((e.clientX-q.x-6)/(q.width-12)*4200)
+}
+$('ruler').onpointerdown=e=>{$('ruler').setPointerCapture(e.pointerId);moveRail(e)};
+$('ruler').onpointermove=e=>{if($('ruler').hasPointerCapture(e.pointerId))moveRail(e)};
+cameraEl.onpointerdown=e=>{
+ cameraEl.setPointerCapture(e.pointerId);
+ drag=[e.clientX,e.clientY,yaw,pitch,e.pointerId]
+};
+cameraEl.onpointermove=e=>{
+ if(!drag||drag[4]!==e.pointerId)return;
+ let scale=1.974/cameraEl.getBoundingClientRect().width;
+ yaw=short(drag[2]+(e.clientX-drag[0])*scale);pitch=sat(drag[3]+(e.clientY-drag[1])*scale,-1.4,1.4);queue()
+};
+cameraEl.onlostpointercapture=()=>drag=null;
+cameraEl.ondblclick=()=>reset();
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return;
+ if(e.key==='Escape'&&document.body.classList.contains('big'))$('wide').click();
+ if(e.key===' '&&!e.target.matches('button:not(#play)')){e.preventDefault();state(!mode.running)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();seek(t+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1))
+ }
+ if(e.key.toLowerCase()==='r')reset();
+ if(e.key.toLowerCase()==='a'||e.key.toLowerCase()==='b')swap(e.key.toUpperCase()+'1')
+});
+addEventListener('resize',queue);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode.running)state(false)});
+</script></html>

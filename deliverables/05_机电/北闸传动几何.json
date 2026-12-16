@@ -1,0 +1,15 @@
+{
+  "gear_pitch_radius_mm": 59.0,
+  "pin_offset_mm": -114.0,
+  "rack_length_mm": 438.0,
+  "stationary_centre_mm": 651.5,
+  "moving_offset_mm": 63.5,
+  "pin_start_end_mm": [
+    844.0,
+    459.0
+  ],
+  "min_distance_to_end_mm": 26.5,
+  "min_between_racks_mm": 95.0,
+  "min_to_outer_reference_mm": 14.5,
+  "scope": "仅两齿条节线与切点的理想几何关系。端距不是合格啮合长度或净空。未核定齿形、齿宽、接触比、端部齿数、承载、惯量、制动、装配和加厚窗楣尺寸。"
+}

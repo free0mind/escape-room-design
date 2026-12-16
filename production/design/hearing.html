@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十二号站　/　分线听排</title>
+<style>
+:root{--ink:#f3f0e8;--ash:#b2c0c2;--serif:"Songti SC","STSong",serif;--mono:ui-monospace,Menlo,monospace;--line:#32434a;--card:#16282e;--dark:#0e1a20;--mint:#80ddc1;--warm:#ffaf79;--paper:#ffe4a6;--accent:var(--mint)}
+*{box-sizing:border-box}html{font:15px/1.65 "PingFang SC","Microsoft Yahei",sans-serif;background:var(--dark);color:var(--ink)}
+body{max-width:1484px;width:93%;margin:0 auto;padding:1.8rem 0 4rem}body.trackB{--accent:var(--warm)}
+h1,h2,h3,p{padding:0;margin:0;font-weight:500}h1{font-size:clamp(23px,2.4vw,34px);letter-spacing:.1em}h2{font-size:18px}small,p{color:var(--ash)}
+a{color:var(--accent);text-decoration-color:#487369;text-underline-offset:4px}
+header,.row,.tools,.filters,.links,.route{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+header{padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1.3rem}
+.mono,time,.key{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header .mono,.key{font-size:13px;color:var(--accent);letter-spacing:1px}
+header a,.links a{font-size:14px}.push{margin-left:auto}
+button,input,select,.file{font:inherit;color:inherit;min-width:0}button,select,input[type=search],.file{padding:7px 12px;background:#15272d;border-radius:5px;border:1px solid #46585c}
+button,select,.file{cursor:pointer}button:hover,select:hover,.file:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--dark))}
+button:disabled{opacity:.45;cursor:default}.keyButton{background:var(--accent);color:#0f2525;font-weight:650;border-color:var(--accent)}
+.row{gap:8px}.tools{justify-content:space-between;margin:.5rem 0 1.2rem}
+.route{gap:7px}.route button{font-weight:500}.route b{font:700 16px var(--mono)}
+.hints{font-size:14px;color:var(--ash);max-width:44rem}
+main{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(370px,1fr);gap:22px;align-items:start}
+main>*,aside,section{min-width:0}.deck{background:#121f25;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.upper{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 22px;background:#182c32;gap:6px}
+#bigTime{font:550 clamp(25px,2.7vw,41px)/1.2 var(--mono);letter-spacing:-.035em}
+#reel{font-size:13px;letter-spacing:.09em;color:var(--accent)}
+.read{display:flex;flex-direction:column;justify-content:center;min-height:285px;padding:2rem clamp(22px,3.2vw,44px);background:linear-gradient(106deg,#192d33,#122026)}
+#name{font-size:16px;color:var(--accent)}#voice{font-family:var(--serif);font-weight:600;font-size:clamp(26px,2.7vw,42px);line-height:1.47;margin:1rem 0 1.3rem;letter-spacing:.05em}
+#detail{font-size:14px;min-height:2em}#status{color:var(--paper);font-size:13px;margin-left:auto}#subtitle{font-size:13px;color:var(--ash)}
+.foot{padding:14px 20px 19px}.plot{position:relative;height:90px;margin-bottom:12px;border-radius:3px;overflow:hidden;background:#0d191e}
+#strip{display:block;width:100%;height:90px}#locate{position:absolute;inset:0;width:100%;height:100%;appearance:none;opacity:0;margin:0;cursor:crosshair}
+.plot:focus-within{outline:2px solid var(--accent)}input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+#full{width:100%;margin:8px 0;display:block;cursor:pointer}
+#bedLevel{width:80px;vertical-align:middle}#master, #solo{display:none}.controls{margin-bottom:12px}.controls button{font-size:14px}
+.volume{padding-top:10px;border-top:1px solid var(--line);font-size:13px;justify-content:space-between}.volume label{display:inline-flex;gap:3px;align-items:center}
+.after{padding:1rem .1rem}.after h2{font-size:14px;color:var(--ash)}
+#stops{display:flex;flex-wrap:wrap;gap:7px;margin-top:.6rem}#stops button{font-size:13px;text-align:left}
+#stops time{color:var(--accent);margin-right:7px}#warning{font-size:13px;color:var(--warm);margin-top:.6rem}
+aside{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#132227}
+.filter{padding:15px 17px;background:var(--card);border-bottom:1px solid var(--line)}
+.filters{margin-top:.65rem;gap:7px;flex-wrap:nowrap}.filters>*{font-size:14px}#search{width:0;flex:1}
+#queue{height:clamp(435px,61vh,800px);overflow:auto;scrollbar-color:#527174 var(--card)}
+#queue button{background:none;border:none;border-bottom:1px solid #2a3f44;text-align:left;display:grid;width:100%;grid-template-columns:64px 1fr;gap:6px 12px;padding:15px 18px;border-radius:0;line-height:1.52}
+#queue button:hover{background:#203237}#queue time{color:var(--ash);font-size:15px;padding-top:2px}#queue b{font-weight:550;color:var(--ink)}
+#queue span{grid-column:2;overflow-wrap:anywhere;color:var(--stone)}#queue small{color:var(--ash);font-size:12px;float:right;margin-top:1px}
+#queue button[data-active=true]{box-shadow:inset 4px 0 var(--accent);background:color-mix(in srgb,var(--accent) 9%,#122329)}
+#queue button[data-active=true] time,.ready{color:var(--accent)!important}#queue button:focus-visible{outline-offset:-3px}.issue{color:var(--warm)!important}
+summary{cursor:pointer;padding:16px 0;font-weight:550;font-size:17px}details,footer{margin-top:1.4rem;padding:.3rem 0 1rem;border-top:1px solid var(--line)}
+details summary small{font-size:14px;margin-left:1em}.file{display:inline-block;font-size:14px}details button{font-size:14px}
+details p{font-size:14px;margin:.7rem 0;max-width:66rem}#result{color:var(--paper);font-size:14px}#errors{white-space:pre-line;color:var(--warm);max-height:175px;overflow:auto;font-size:14px}
+.links{padding-top:1rem}.legend{padding:9px 0 0;color:#a6b8b8;font-size:13px}#imports{max-width:100%;font-size:14px}
+#volumeMessage{font-size:13px;color:var(--paper)}code{color:var(--paper)}#follow{vertical-align:middle}
+@media(max-width:920px){main{grid-template-columns:1fr;gap:9px}#queue{height:450px}.tools{gap:.8rem}.read{min-height:198px}.after{padding:.8rem 0}header{gap:9px 16px}.hints{font-size:13px}}
+@media(max-width:620px){body{width:92%;padding-top:1.1rem}header .mono{width:100%}header .push{margin-left:0}h1{width:100%}header a{font-size:13px}.route button{padding:7px 10px}
+.upper,.foot{padding:13px}.upper a{font-size:13px}.read{padding:19px 15px}#voice{font-size:25px;margin:.75rem 0}#status{margin:0}.volume{justify-content:start}
+#queue button{padding:12px 14px;grid-template-columns:58px 1fr;gap:3px 8px}.controls button{padding:7px 9px}#bedLevel{width:74px}.filters>*{padding:6px 8px}details summary small{display:block;margin:5px 0}#stops time{margin-right:4px}#stops button{padding:6px 8px}}
+</style>
+</head><body>
+<header><span class="mono">12　 /　 AUDIO</span><h1>分线听排</h1><a href="全场联排.html" class="push" id="goDesk">同秒联排</a><a href="并轨排练本.html" id="goScore">分秒台本</a><a href="../index.html">总览</a></header>
+<div class="tools"><div class="route"><button id="a" data-route="A"><b>A</b>　调度室</button><button id="b" data-route="B"><b>B</b>　病房</button>
+<label><select id="group" aria-label="学生人数"><option>4</option><option>5</option><option>6</option><option selected>7</option></select> 人</label></div>
+<span class="hints">换组保留时钟。已配音乐和拟音，人物原声等演员录制。台词只供排练。</span></div>
+<main><section>
+<div class="deck">
+<div class="upper"><div><div id="reel"></div><time id="bigTime">29:35.0</time></div><div id="subtitle"></div></div>
+<div class="read"><div class="row"><b id="name"></b><span class="key" id="ref"></span><span id="status"></span></div><div id="voice"></div><p id="detail"></p></div>
+<div class="foot">
+<div class="plot"><canvas id="strip"></canvas><input id="locate" aria-label="近景 50 秒" type="range" min="0" max="500" value="250"></div>
+<div class="row controls"><button id="play" class="keyButton">▶　开始听排</button><button id="back">上一句</button><button id="next">下一句</button><button id="repeat">前奏 3 秒</button><button id="export" disabled>试听原条</button></div>
+<input type="range" id="full" min="0" max="4200" step=".1" value="1775" aria-label="全程时钟">
+<div class="row volume"><label><input type="checkbox" id="bedOn" checked>场内声<input id="bedLevel" type="range" min="0" max="100" value="60" aria-label="演出垫底声量"></label><label><input type="checkbox" id="speechOn" checked>本地试音</label><label><input type="checkbox" id="hideText">隐去台词</label><span>70:00</span></div>
+<p id="warning" role="status"></p>
+</div></div>
+<div class="after"><h2>停表位置</h2><div id="stops"></div></div>
+</section><aside>
+<div class="filter"><div class="row"><h2 id="count"></h2><label class="push"><small><input type="checkbox" id="follow" checked> 跟随</small></label></div>
+<div class="filters"><select id="who" aria-label="筛选声源"><option value="">全部人声</option><option value="VO">预录</option><option value="P">马拉特</option><option value="F">阿妮娅</option><option value="V">维克托</option><option value="radio">听见对侧</option><option value="ready">已就绪</option></select><input id="search" type="search" placeholder="搜词或编号" aria-label="检索台词"></div></div>
+<div id="queue"></div></aside></main>
+<details id="load"><summary>装入本地试音　<small id="number">只在本页使用，不上传</small></summary>
+<p>选择一个或多个录音文件。底名按<a href="分线听排.csv">录音清单</a>，例如 <code>VO09.wav</code>、<code>F-2939-X.wav</code>。两处点名要带人数，例如 <code>P-0046-N7.wav</code> 和 <code>V-6720-N7.wav</code>。换人数时只使用对应版本。优先用 WAV。文件只在本页内存中使用，关闭或刷新后丢弃。</p>
+<div class="row"><input type="file" id="imports" multiple accept="audio/*,.wav,.aiff,.mp3,.m4a,.flac"><button id="report">导出核对表</button><button id="clear">清空试音</button></div>
+<p id="result" role="status"></p><div id="errors"></div>
+<p>试音长度不超过该句的排练窗口。超出 0.03 秒的文件不会加入播放。约 1 秒的气笑另存为 <code>F-2939-X</code>，不带字。29:39 两边都听到气声，29:40 台词只在病房。33:57 “病区齐”进警察单耳，A 组玩家听不到。没有装入的录音保留空白。</p>
+<p>录音条是工作副本。现场角色的语速由表演和接话决定。此页不带无线电处理，不接话筒、控制设备或现场系统。波形只显示下方分场声床的相对强弱。</p>
+</details>
+<footer><div class="links"><a href="A_听排.vtt">A 路全时字幕</a><a href="B_听排.vtt">B 路全时字幕</a><a href="两侧人声切换.csv">两侧人声切换</a><a href="../01_剧本/画外音录制本.csv">录制本</a><a href="戏内话路.csv">全部话路</a></div></footer>
+<audio id="master" preload="auto"></audio><audio id="solo" preload="auto"></audio>
+<script>
+const book=__SPEECH__, $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+const calls=new Map(book.calls.map(q=>[q.id,q]));
+const groups={};for(const r of ['A','B'])groups[r]=book.paths[r].map(x=>Object.assign({},calls.get(x.id),x));
+const reels={R1:'接风站',R2:'下行罐笼',R3:'调度室',A:'调度室 · A',B:'病房 · B',R5:'回升舱',R6:'北闸站'};
+for(const x of book.beds){x.tags=atob(x.wave);x.code=x.clip.split('/').pop().split('.')[0]}
+const fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(Math.floor(x+1e-6)%60).padStart(2,'0');
+const clips=new Map(),bad=new Map(),master=$('master'),solo=$('solo');
+const hash=location.hash.slice(1).split('/'),clamp=t=>Math.min(4200,Math.max(0,t));
+let path=hash[1]==='B'?'B':'A',t=clamp(hash[0]&&isFinite(+hash[0])?+hash[0]:1775),cast=groups[path],sheet=[],playing=false,raf=0,zero=0,lastSec=-1,lastLine='',track=null,line=null,head=null,lowAt=0,ask='',started='',loading=false;
+if(['4','5','6','7'].includes(hash[2]))$('group').value=hash[2];
+const visits=[[1038,'歪轮'],[1319,'停步'],[1517,'同秒异声'],[1775,'补雷'],[1779,'半口笑'],[1896,'数到一'],[2037,'单耳回报'],[2953,'失联'],[4040,'点人']];
+const fileFor=m=>m.id+(m.group?'-N'+$('group').value:'');
+const dialogue=m=>m.text.replace('〔N〕','四五六七'[+$('group').value-4]);
+const source=m=>m.via==='对讲'?m.origin:m.via;
+function share(){try{history.replaceState(null,'','#'+Math.floor(t*10)/10+'/'+path+'/'+$('group').value)}catch(e){}}
+function course(){
+ sheet=book.beds.filter(z=>z.track==='ALL'||z.track===path);
+ cast=groups[path];document.body.classList.toggle('trackB',path==='B');
+ all('[data-route]').forEach(b=>b.setAttribute('aria-pressed',path===b.dataset.route));lastLine='';list()
+}
+function list(){
+ const v=$('who').value,query=$('search').value.trim().toLowerCase();
+ const sel=cast.filter(m=>(!v||m.role===v||v==='radio'&&m.via==='对讲'||v==='ready'&&clips.has(fileFor(m)))&&[m.id,m.text,m.name,m.cue,m.clock,m.note].join(' ').toLowerCase().includes(query));
+ $('count').textContent='本线　'+sel.length+' / '+cast.length;
+ $('queue').replaceChildren(...sel.map(m=>{
+    const btn=document.createElement('button'),at=document.createElement('time'),note=document.createElement('small'),tx=document.createElement('b'),desc=document.createElement('span');
+    btn.dataset.id=m.id;btn.type='button';btn.onclick=()=>seek(m.a);
+    at.textContent=fmt(m.a);note.textContent=source(m)+'　'+(clips.has(fileFor(m))?'已装入':m.kind);
+    if(clips.has(fileFor(m)))note.className='ready';
+    tx.append(note,document.createTextNode($('hideText').checked?m.role:m.name));
+    desc.textContent=$('hideText').checked?m.id:dialogue(m);
+    btn.append(at,tx,desc);return btn
+ }));
+ if(!sel.length)$('queue').textContent='　没有符合条件的条目。';
+ lastLine='';highlight()
+}
+function highlight(){
+ let key=head?head.id:'';
+ if(key===lastLine)return;
+ lastLine=key;
+ for(const b of all('#queue button')){
+   const match=b.dataset.id===key;b.dataset.active=String(match);
+   if(match&&$('follow').checked){
+     const par=$('queue'),top=b.getBoundingClientRect().top-par.getBoundingClientRect().top;
+     if(top<0||top+b.offsetHeight>par.clientHeight)par.scrollTop+=top-par.clientHeight*.28;
+   }
+ }
+}
+function trackAt(x){return sheet.find(z=>z.from_s<=x&&x<z.to_s)||sheet.at(-1)}
+let lastLock=-1000;
+function syncTrack(force){
+ const q=trackAt(t),swap=track!==q;
+ if(swap){
+    track=q;master.pause();master.src='../'+q.clip;master.load()
+ }
+ const elapsed=t-q.from_s;
+ const delta=Math.abs(master.currentTime-elapsed),stamp=performance.now();
+ if(force||swap||(!master.seeking&&(delta>.52||delta>.115&&stamp-lastLock>430))){
+    master.currentTime=elapsed;lastLock=stamp
+ }
+ master.volume=+$('bedLevel').value*.01;
+ if(playing&&$('bedOn').checked&&master.paused)master.play().catch(e=>{if(e.name!=='AbortError')$('warning').textContent='场内声未能播放，请从素材目录单独检查。'});
+ else if(!playing||!$('bedOn').checked)master.pause()
+}
+function syncTake(){
+ const id=line?fileFor(line):'',clip=clips.get(id);
+ if(!playing||!clip||!$('speechOn').checked){if(started)solo.pause();started='';return}
+ if(started===id)return;
+ started=id;solo.src=clip.url;solo.currentTime=Math.max(0,t-line.a);
+ solo.play().catch(e=>{if(e.name!=='AbortError')$('warning').textContent='请检查试音文件格式。'})
+}
+function draw(){
+ const c=$('strip'),w=c.clientWidth,h=c.clientHeight,r=Math.max(1,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+ const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);
+ const left=t-25,center=w*.5,accent=path==='A'?'#80ddc1':'#ffaf79',toX=s=>(s-left)*w/50;
+ for(const q of sheet){
+   const lo=Math.max(0,Math.floor((left-q.from_s)*10)),hi=Math.min(q.tags.length,Math.ceil((left+50-q.from_s)*10));
+   x.fillStyle='#44646a';
+   for(let i=lo;i<hi;i++){const a=q.tags.charCodeAt(i)*.076;x.fillRect(toX(q.from_s+i/10),44-a,Math.max(.8,w/500*.74),a*2)}
+ }
+ x.font='11px monospace';x.textAlign='center';
+ for(let a=Math.ceil(left/10)*10;a<left+50;a+=10){
+   if(a<0||a>4200)continue;x.fillStyle='#415258';x.fillRect(toX(a),0,1,68);x.fillStyle='#95a8ae';x.fillText(fmt(a),toX(a),83)
+ }
+ for(const m of cast){
+    if(m.b<left||m.a>left+50)continue;
+    x.fillStyle=m.via==='对讲'?'#ffdd95':m.kind==='录音'?'#95adce':accent;
+    x.fillRect(toX(m.a),8,m.duration*w/50,6)
+ }
+ x.fillStyle='#f5efe6';x.fillRect(center-.8,0,1.6,69);
+}
+function update(force=false){
+ line=cast.find(m=>m.a<=t&&t<m.b);
+ head=line||cast.find(m=>m.a>t)||null;
+ syncTrack(force);syncTake();
+ const available=head&&clips.get(fileFor(head));
+ $('bigTime').textContent=fmt(t)+'.'+Math.min(9,Math.floor(t*10+1e-5)%10);
+ $('reel').textContent=track.code+'　/　'+reels[track.code]+'　·　'+fmt(t-track.from_s);
+ $('subtitle').textContent=path+' 路　/　'+$('group').value+' 人　/　'+(line?'开口':head?'距下一句 '+(head.a-t).toFixed(1)+' 秒':'听尾音');
+ $('full').value=t;
+ if(!head){
+    $('name').textContent='收尾';$('voice').textContent='只剩环境声。';$('detail').textContent='让最后一人先走过门。';
+    $('ref').textContent=$('status').textContent='';
+ }else{
+    $('name').textContent=(line?'':'下一句　')+($('hideText').checked?head.role:head.name);
+    $('ref').textContent=source(head)+'　/　'+fileFor(head);
+    $('voice').textContent=$('hideText').checked?'···':dialogue(head);
+    $('detail').textContent=$('hideText').checked?'只听已装入的试音和现有声场。':head.via==='对讲'?(book.cuts.find(x=>x[2]===head.id)?.[5]||head.note):head.note;
+    $('status').textContent=(available?'已装入':'待试音')+'　'+head.duration.toFixed(2)+' 秒';
+ }
+ $('export').disabled=!available||loading;
+ $('goDesk').href='全场联排.html#'+Math.floor(t)+'/'+$('group').value;
+ $('goScore').href='并轨排练本.html#'+(head?head.cue:'Q6920');
+ highlight();draw()
+}
+function stop(){
+ playing=false;cancelAnimationFrame(raf);master.pause();solo.pause();started='';$('play').textContent='▶　开始听排';share()
+}
+function seek(x){stop();t=clamp(x);$('locate').value=250;lastSec=-1;update(true);share()}
+function step(now){
+ if(!playing)return;
+ t=clamp((now-zero)*.001);const k=Math.floor(t*20);
+ if(lastSec!==k){lastSec=k;update()}
+ if(t>=4200){stop();update(true);return}
+ raf=requestAnimationFrame(step)
+}
+function toggle(){
+ if(playing){stop();return}
+ if(t>=4200)t=0;solo.pause();playing=true;$('warning').textContent='';$('play').textContent='Ⅱ　暂停听排';
+ zero=performance.now()-t*1000;update(true);raf=requestAnimationFrame(step)
+}
+const expected=new Map();
+for(const m of book.calls){
+ if(m.group){for(let n=4;n<=7;n++)expected.set(m.id+'-N'+n,m)}
+ else expected.set(m.id,m)
+}
+function resetReport(){
+ $('number').textContent='当前人数 '+book.calls.filter(m=>clips.has(fileFor(m))).length+' / 175　·　仅保存在本页内存';
+ $('errors').textContent=[...bad].map(([name,why])=>name+'　'+why).join('\n')
+}
+async function receive(files){
+ if(loading)return;
+ stop();loading=true;$('clear').disabled=$('imports').disabled=$('play').disabled=$('report').disabled=true;
+ let added=0;bad.clear();
+ try{
+  const context=new OfflineAudioContext(1,1,48000);
+  const queue=Array.from(files);
+  for(let index=0;index<queue.length;index++){
+   const f=queue[index],id=f.name.replace(/\.[^.]+$/,'').toUpperCase(),m=expected.get(id);
+   $('result').textContent='检查 '+(index+1)+' / '+queue.length;
+   if(!m){bad.set(f.name,'找不到该底名，请核对编号和人数。');continue}
+   if(f.size>32*1024*1024){bad.set(f.name,'单条超过 32 MB。请导出短录音。');continue}
+   try{
+    const snd=await context.decodeAudioData(await f.arrayBuffer());
+    if(snd.duration>m.duration+.03){bad.set(f.name,'实长 '+snd.duration.toFixed(2)+' 秒，窗口 '+m.duration.toFixed(2)+' 秒，跳过。');continue}
+    let peak=0,first=snd.length;
+    for(let c=0;c<snd.numberOfChannels;c++){
+      const v=snd.getChannelData(c);
+      for(let i=0;i<v.length;i++){const a=Math.abs(v[i]);if(a>.003&&i<first)first=i;if(a>peak)peak=a}
+    }
+    if(peak<=.003){bad.set(f.name,'没有测到有效声段。请听原条。');continue}
+    const url=URL.createObjectURL(f);
+    if(clips.has(id))URL.revokeObjectURL(clips.get(id).url);
+    const notes=[];
+    if(peak>.998)notes.push('峰值靠近满刻度');
+    if(first/snd.sampleRate>.34)notes.push('开头弱声超过 0.34 秒');
+    clips.set(id,{url,d:snd.duration,note:notes.join('，'),peak:20*Math.log10(peak),delay:first/snd.sampleRate});
+    if(notes.length)bad.set(f.name,notes.join('，')+'，已装入，请试听。');
+    added++;
+   }catch(e){bad.set(f.name,'此浏览器无法读入该录音，请换用短版 PCM WAV。')}
+  }
+  $('result').textContent='本批装入 '+added+' 条。重复的底名取最后一条有效文件。';
+ }finally{
+  loading=false;$('clear').disabled=$('imports').disabled=$('play').disabled=$('report').disabled=false;
+  $('imports').value='';resetReport();list();update()
+ }
+}
+$('imports').onchange=e=>receive(e.target.files);
+$('clear').onclick=()=>{
+ stop();solo.removeAttribute('src');solo.load();for(const c of clips.values())URL.revokeObjectURL(c.url);
+ clips.clear();bad.clear();resetReport();$('result').textContent='试音已从本页清空，原文件保留。';list();update()
+};
+$('report').onclick=()=>{
+ const rows=[['底名','角色','开口','窗口秒','侧','角色原句','本页状态','实长秒','峰值 dBFS','前段弱声秒','提示']];
+ for(const [id,m] of expected){
+  const c=clips.get(id),n=+id.slice(-1);
+  rows.push([id,m.name,m.clock,m.duration,m.track,m.group?m.text.replace('〔N〕','四五六七'[n-4]):m.text,c?'已装入':'空缺',c?.d.toFixed(3)||'',c?.peak.toFixed(2)||'',c?.delay.toFixed(3)||'',c?.note||''])
+ }
+ const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+ const uri=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
+ const a=document.createElement('a');a.download='ST12_试音核对.csv';a.href=uri;a.click();setTimeout(()=>URL.revokeObjectURL(uri),1200)
+};
+$('play').onclick=toggle;
+$('group').onchange=()=>{stop();resetReport();list();update(true);share()};
+$('bedOn').onchange=$('speechOn').onchange=()=>update();
+$('hideText').onchange=()=>{list();update()};
+$('export').onclick=()=>{stop();const q=clips.get(fileFor(head));if(q){solo.src=q.url;solo.play().catch(()=>$('warning').textContent='浏览器未能播放这条试音。')}};
+$('follow').onchange=()=>{lastLine='';highlight()};
+$('who').onchange=$('search').oninput=()=>list();
+$('bedLevel').oninput=()=>master.volume=+$('bedLevel').value/100;
+$('back').onclick=()=>seek(cast.findLast(m=>m.a<t-.03)?.a||0);
+$('next').onclick=()=>seek(cast.find(m=>m.a>t+.03)?.a||4200);
+$('repeat').onclick=()=>{if(head){seek(head.a-3);if(!loading)toggle()}};
+$('full').oninput=e=>seek(+e.target.value);
+let center=t;
+$('locate').onpointerdown=()=>{stop();center=t};
+$('locate').oninput=e=>{stop();t=clamp(center+(+e.target.value-250)/10);update(true)};
+$('locate').onchange=()=>{center=t;$('locate').value=250;share()};
+$('locate').onfocus=()=>center=t;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+addEventListener('resize',draw);
+for(const b of all('[data-route]'))b.onclick=()=>{
+ const was=playing;stop();path=b.dataset.route;course();seek(t);if(was)toggle()
+}
+for(const [time,name] of visits){
+ const b=document.createElement('button');b.innerHTML='<time>'+fmt(time)+'</time>'+name;b.dataset.jump=time;b.onclick=()=>seek(time);$('stops').append(b)
+}
+addEventListener('keydown',e=>{
+ if(e.code!=='Space'||e.target.closest('input,select,button,summary,a')||e.metaKey||e.ctrlKey||e.altKey||loading)return;
+ e.preventDefault();toggle()
+})
+course();resetReport();seek(t)
+</script></body></html>
