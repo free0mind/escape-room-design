@@ -1,0 +1,1799 @@
+{
+  "nature": "桌面推演，禁作设备数据",
+  "windows": [
+    {
+      "window": "J1-0024",
+      "unit": "J1",
+      "start": 24,
+      "end": 31,
+      "action": "移一小格",
+      "require": [
+        "衣库无人，S0 工作口完好",
+        "末衣路径、吊挂与双手回收位有效",
+        "横架预置，双手收好"
+      ],
+      "static": "柜内藏手，只用影和窄光"
+    },
+    {
+      "window": "J1-0107",
+      "unit": "J1",
+      "start": 67,
+      "end": 77,
+      "action": "翻掌及末衣回收",
+      "require": [
+        "衣库无人，S0 工作口完好",
+        "末衣路径、吊挂与双手回收位有效",
+        "末衣在内，保留离窗余量"
+      ],
+      "static": "柜内藏手，只用影和窄光"
+    },
+    {
+      "window": "J1-0119",
+      "unit": "J1",
+      "start": 79,
+      "end": 93,
+      "action": "遮光复位",
+      "require": [
+        "衣库无人，S0 工作口完好",
+        "末衣路径、吊挂与双手回收位有效",
+        "场内无接近，掌已回藏"
+      ],
+      "static": "柜内藏手，只用影和窄光"
+    },
+    {
+      "window": "J5-0800",
+      "unit": "J5",
+      "start": 480,
+      "end": 626,
+      "action": "向上卷景",
+      "require": [
+        "暗室 P 无人，罩内张力正常",
+        "端边与基准有效，无跑偏",
+        "上行基准，09:12 星门入画"
+      ],
+      "static": "静止星门叠暗影，风与井铃接力"
+    },
+    {
+      "window": "T1-0839",
+      "unit": "T1",
+      "start": 519,
+      "end": 526,
+      "action": "下井试感",
+      "require": [
+        "整排转移结束，甲乙静止保持",
+        "现场逐人就座及可动资格都确认",
+        "两联独立位置、左右差及保持装置合格",
+        "先核静坐，幅度小于主动作"
+      ],
+      "static": "固定演，卷景与井铃给方向"
+    },
+    {
+      "window": "T1-0912",
+      "unit": "T1",
+      "start": 552,
+      "end": 562,
+      "action": "下井主动作",
+      "require": [
+        "整排转移结束，甲乙静止保持",
+        "现场逐人就座及可动资格都确认",
+        "两联独立位置、左右差及保持装置合格",
+        "两联同相，+19 至 -19 mm，归零"
+      ],
+      "static": "固定演，卷景与井铃给方向"
+    },
+    {
+      "window": "J6-2201",
+      "unit": "J6",
+      "start": 1321,
+      "end": 1331,
+      "action": "投影位",
+      "require": [
+        "窗后人员在隔离外",
+        "升降前验片角，合片前验双边下停",
+        "先降后合，不穿越托框"
+      ],
+      "static": "Q1 留剪影，M 隔景不靠片"
+    },
+    {
+      "window": "J6-2402",
+      "unit": "J6",
+      "start": 1442,
+      "end": 1448,
+      "action": "留底片缝",
+      "require": [
+        "窗后人员在隔离外",
+        "升降前验片角，合片前验双边下停",
+        "下停确认，角度略开"
+      ],
+      "static": "Q1 留剪影，M 隔景不靠片"
+    },
+    {
+      "window": "J6-2638",
+      "unit": "J6",
+      "start": 1598,
+      "end": 1608,
+      "action": "显形及合片",
+      "require": [
+        "窗后人员在隔离外",
+        "升降前验片角，合片前验双边下停",
+        "翻平再上提，双边下停才合片"
+      ],
+      "static": "Q1 留剪影，M 隔景不靠片"
+    },
+    {
+      "window": "J3-2638",
+      "unit": "J3",
+      "start": 1598,
+      "end": 1608,
+      "action": "压痕与枕",
+      "require": [
+        "床体无人，软牵线与手影隔离",
+        "浮板无阻、枕头行程有效",
+        "先压后退，牵引回位"
+      ],
+      "static": "压痕影像和帘后手影"
+    },
+    {
+      "window": "J6-2721",
+      "unit": "J6",
+      "start": 1641,
+      "end": 1647,
+      "action": "留开",
+      "require": [
+        "窗后人员在隔离外",
+        "升降前验片角，合片前验双边下停",
+        "片保持打开，沿下停透视"
+      ],
+      "static": "Q1 留剪影，M 隔景不靠片"
+    },
+    {
+      "window": "J4-3427",
+      "unit": "J4",
+      "start": 2067,
+      "end": 2076,
+      "action": "软网与道具布",
+      "require": [
+        "网后封边完好，V 和 L 已离开运动区",
+        "网前后均无真衣、手、头与头罩贴近",
+        "演员退出运动态前只给阴影"
+      ],
+      "static": "固定露一角灰布，声移左下"
+    },
+    {
+      "window": "J2-4657",
+      "unit": "J2",
+      "start": 2817,
+      "end": 2828,
+      "action": "白卷收起",
+      "require": [
+        "两侧固定透板与工作口完好",
+        "卷边无物，双侧确认且两卷互斥",
+        "闸卷已收，白卷在下缘"
+      ],
+      "static": "Q5 遮幅，留近手再断远景"
+    },
+    {
+      "window": "T2-4700",
+      "unit": "T2",
+      "start": 2820,
+      "end": 2829,
+      "action": "俯仰 A",
+      "require": [
+        "整排转移结束，甲乙静止保持",
+        "现场逐人就座及可动资格都确认",
+        "两端角与相邻组差、独立制动合格",
+        "小角度，前倾后回平"
+      ],
+      "static": "固定演，幕光过椅，保留快门"
+    },
+    {
+      "window": "T2-5112",
+      "unit": "T2",
+      "start": 3072,
+      "end": 3082,
+      "action": "俯仰 B",
+      "require": [
+        "整排转移结束，甲乙静止保持",
+        "现场逐人就座及可动资格都确认",
+        "两端角与相邻组差、独立制动合格",
+        "名义 -1.3° 再回平"
+      ],
+      "static": "固定演，幕光过椅，保留快门"
+    },
+    {
+      "window": "J2-5912",
+      "unit": "J2",
+      "start": 3552,
+      "end": 3560,
+      "action": "闸卷落下",
+      "require": [
+        "两侧固定透板与工作口完好",
+        "卷边无物，双侧确认且两卷互斥",
+        "白卷已收，闸卷在上缘"
+      ],
+      "static": "Q5 遮幅，留近手再断远景"
+    },
+    {
+      "window": "J5-6257",
+      "unit": "J5",
+      "start": 3777,
+      "end": 3829,
+      "action": "反向卷景",
+      "require": [
+        "暗室 P 无人，罩内张力正常",
+        "端边与基准有效，无跑偏",
+        "下行基准，回看星门"
+      ],
+      "static": "静止星门叠暗影，风与井铃接力"
+    },
+    {
+      "window": "T1-6301",
+      "unit": "T1",
+      "start": 3781,
+      "end": 3792,
+      "action": "回程上井",
+      "require": [
+        "整排转移结束，甲乙静止保持",
+        "现场逐人就座及可动资格都确认",
+        "两联独立位置、左右差及保持装置合格",
+        "回程席次复核，无固定需求才申请"
+      ],
+      "static": "固定演，卷景与井铃给方向"
+    }
+  ],
+  "signals": [
+    {
+      "target": "CENTRE",
+      "edge": "SC→本地",
+      "layer": "演出",
+      "label": "STORY_TOKEN",
+      "meaning": "本轮场次、场记、动作名与申请窗口",
+      "lost": "只取当次，漏发按静演，不补送"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "本地→SC",
+      "layer": "回报",
+      "label": "OBSERVE",
+      "meaning": "观察、静演、运行、停稳或故障",
+      "lost": "没有回报视为状态未知，停演核实"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "场监→本地",
+      "layer": "现场",
+      "label": "SUPERVISE",
+      "meaning": "现场观察者有效，当前一轮重新确认",
+      "lost": "缺人不授予动作，离位按保护预案"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "LOCAL_MODE",
+      "meaning": "固定演、演出、检修状态选择",
+      "lost": "模式冲突时保持禁止"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "场地→保护",
+      "layer": "保护",
+      "label": "VENUE_CLEAR",
+      "meaning": "场地中止与紧急状态，独立于演出网",
+      "lost": "场地处置优先，停演转应急"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "操作点→保护",
+      "layer": "保护",
+      "label": "STOP_A/B",
+      "meaning": "独立停止输入及一致性监视",
+      "lost": "按风险确定停止功能并锁存"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "RESET_SEPARATE",
+      "meaning": "现场复位请求，操作者在可见范围",
+      "lost": "复位无动作，必须重新确认"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "保护→现场",
+      "layer": "保护",
+      "label": "FAULT_LATCH",
+      "meaning": "必要状态失效或不一致",
+      "lost": "保持禁止及现场故障标示"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "电源→保护",
+      "layer": "保护",
+      "label": "ENERGY_OK",
+      "meaning": "控制电源与动能可用状态",
+      "lost": "失能保持独立，不自动回中"
+    },
+    {
+      "target": "CENTRE",
+      "edge": "场监→SC",
+      "layer": "演出",
+      "label": "PAUSE",
+      "meaning": "演出中止、切到工作灯及场地优先",
+      "lost": "不能靠暂停时间轴决定运动停启"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J1.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J1.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J1.RACK",
+      "meaning": "挂件、双掌收回和短臂不干涉",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J1.STORE",
+      "meaning": "衣库无人，侧检修口受控",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J1.SLIDE.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J1",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J1.SLIDE.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J1.SLIDE.MONITOR",
+      "meaning": "独立核对，横移、末衣与掌的独立停位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J1",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J1.SLIDE.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J1",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J1.SLIDE.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J1.SLIDE.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J1",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J1.SLIDE.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J1.SLIDE.LIMIT_STOW",
+      "meaning": "逻辑端位 STOW",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J1.SLIDE.LIMIT_PARK",
+      "meaning": "逻辑端位 PARK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J1.FOLD.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J1",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J1.FOLD.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J1.FOLD.MONITOR",
+      "meaning": "独立核对，横移、末衣与掌的独立停位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J1",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J1.FOLD.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J1",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J1.FOLD.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J1.FOLD.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J1",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J1.FOLD.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J1.FOLD.LIMIT_STOW",
+      "meaning": "逻辑端位 STOW",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J1.FOLD.LIMIT_PARK",
+      "meaning": "逻辑端位 PARK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J1",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J1.HAND.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J1",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J1.HAND.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J1.HAND.MONITOR",
+      "meaning": "独立核对，横移、末衣与掌的独立停位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J1",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J1.HAND.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J1",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J1.HAND.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J1.HAND.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J1",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J1.HAND.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J1.HAND.LIMIT_STOW",
+      "meaning": "逻辑端位 STOW",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J1.HAND.LIMIT_PARK",
+      "meaning": "逻辑端位 PARK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "T1.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "T1.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "T1.SIT",
+      "meaning": "每席、随身物和脚位现场复核",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "T1.STATIC",
+      "meaning": "固定席需求、旁路与退演约定",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "T1.GROUP_MATCH",
+      "meaning": "相邻三联状态、两组相位及两端差",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T1",
+      "edge": "保护→场监",
+      "layer": "保护",
+      "label": "T1.TRANSFER",
+      "meaning": "各组回中、静止且保持有效，待人员放行",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "T1.A.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "T1",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "T1.A.READ_Z",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "T1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T1.A.MONITOR",
+      "meaning": "独立核对，侧高与推筒实际位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "T1",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "T1.A.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "T1",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "T1.A.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "T1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T1.A.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "T1",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "T1.A.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "T1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T1.A.LIMIT_UP",
+      "meaning": "逻辑端位 UP",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T1.A.LIMIT_DOWN",
+      "meaning": "逻辑端位 DOWN",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T1.A.LIMIT_MID",
+      "meaning": "逻辑端位 MID",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T1",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "T1.B.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "T1",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "T1.B.READ_Z",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "T1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T1.B.MONITOR",
+      "meaning": "独立核对，侧高与推筒实际位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "T1",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "T1.B.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "T1",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "T1.B.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "T1",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T1.B.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "T1",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "T1.B.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "T1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T1.B.LIMIT_UP",
+      "meaning": "逻辑端位 UP",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T1.B.LIMIT_DOWN",
+      "meaning": "逻辑端位 DOWN",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T1",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T1.B.LIMIT_MID",
+      "meaning": "逻辑端位 MID",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J5",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J5.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J5",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J5.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J5",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J5.P_EMPTY",
+      "meaning": "暗室无人、罩体完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J5",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J5.TRACK",
+      "meaning": "带边与张紧正常",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J5",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J5.BELT.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J5",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J5.BELT.READ_ROLL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J5",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J5.BELT.MONITOR",
+      "meaning": "独立核对，带边、张紧及圈位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J5",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J5.BELT.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J5",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J5.BELT.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J5",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J5.BELT.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J5",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J5.BELT.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J5",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J5.BELT.LIMIT_REFERENCE",
+      "meaning": "逻辑端位 REFERENCE",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J6",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J6.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J6",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J6.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J6",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J6.CROSS",
+      "meaning": "升降许可需验角度，合叶另验双边下停",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J6",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J6.LIFT_PAIR",
+      "meaning": "双侧同步及独立防坠状态",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J6",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J6.HOIST.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J6",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J6.HOIST.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J6",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J6.HOIST.MONITOR",
+      "meaning": "独立核对，提带两侧与片角",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J6",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J6.HOIST.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J6",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J6.HOIST.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J6",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J6.HOIST.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J6",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J6.HOIST.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J6",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J6.HOIST.LIMIT_DOWN",
+      "meaning": "逻辑端位 DOWN",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J6",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J6.HOIST.LIMIT_UP",
+      "meaning": "逻辑端位 UP",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J6",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J6.ANGLE.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J6",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J6.ANGLE.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J6",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J6.ANGLE.MONITOR",
+      "meaning": "独立核对，提带两侧与片角",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J6",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J6.ANGLE.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J6",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J6.ANGLE.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J6",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J6.ANGLE.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J6",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J6.ANGLE.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J6",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J6.ANGLE.LIMIT_DOWN",
+      "meaning": "逻辑端位 DOWN",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J6",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J6.ANGLE.LIMIT_UP",
+      "meaning": "逻辑端位 UP",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J3",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J3.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J3",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J3.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J3",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J3.EMPTY",
+      "meaning": "独立空床、无人进入",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J3",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J3.TETHER",
+      "meaning": "枕牵无缠绕，浮板不顶死",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J3",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J3.TRAY.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J3",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J3.TRAY.READ_STROKE",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J3",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J3.TRAY.MONITOR",
+      "meaning": "独立核对，浮板行程、枕牵回位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J3",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J3.TRAY.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J3",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J3.TRAY.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J3",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J3.TRAY.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J3",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J3.TRAY.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J3",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J3.TRAY.LIMIT_HIGH",
+      "meaning": "逻辑端位 HIGH",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J3",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J3.TRAY.LIMIT_LOW",
+      "meaning": "逻辑端位 LOW",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J3",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J3.PILLOW.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J3",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J3.PILLOW.READ_STROKE",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J3",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J3.PILLOW.MONITOR",
+      "meaning": "独立核对，浮板行程、枕牵回位",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J3",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J3.PILLOW.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J3",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J3.PILLOW.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J3",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J3.PILLOW.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J3",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J3.PILLOW.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J3",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J3.PILLOW.LIMIT_HIGH",
+      "meaning": "逻辑端位 HIGH",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J3",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J3.PILLOW.LIMIT_LOW",
+      "meaning": "逻辑端位 LOW",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J4",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J4.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J4",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J4.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J4",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J4.FIELD",
+      "meaning": "活动区与前后分层完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J4",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J4.CAST_AWAY",
+      "meaning": "演员已退出，替布独立于服装",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J4",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J4.MESH.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J4",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J4.MESH.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J4",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J4.MESH.MONITOR",
+      "meaning": "独立核对，网片零位与替布已放",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J4",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J4.MESH.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J4",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J4.MESH.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J4",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J4.MESH.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J4",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J4.MESH.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J4",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J4.MESH.LIMIT_PARK",
+      "meaning": "逻辑端位 PARK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J4",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J4.MESH.LIMIT_OUT",
+      "meaning": "逻辑端位 OUT",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J4",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J4.TAB.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J4",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J4.TAB.READ_LOCAL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J4",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J4.TAB.MONITOR",
+      "meaning": "独立核对，网片零位与替布已放",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J4",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J4.TAB.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J4",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J4.TAB.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J4",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J4.TAB.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J4",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J4.TAB.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J4",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J4.TAB.LIMIT_PARK",
+      "meaning": "逻辑端位 PARK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J4",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J4.TAB.LIMIT_OUT",
+      "meaning": "逻辑端位 OUT",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "T2.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "T2.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "T2.SIT",
+      "meaning": "每席、随身物和脚位现场复核",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "T2.STATIC",
+      "meaning": "固定席需求、旁路与退演约定",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "T2.GROUP_MATCH",
+      "meaning": "相邻三联状态、两组相位及两端差",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T2",
+      "edge": "保护→场监",
+      "layer": "保护",
+      "label": "T2.TRANSFER",
+      "meaning": "各组回中、静止且保持有效，待人员放行",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "T2.A.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "T2",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "T2.A.READ_RX",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "T2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T2.A.MONITOR",
+      "meaning": "独立核对，通轴两端实际角",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "T2",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "T2.A.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "T2",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "T2.A.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "T2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T2.A.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "T2",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "T2.A.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "T2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T2.A.LIMIT_FORE",
+      "meaning": "逻辑端位 FORE",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T2.A.LIMIT_BACK",
+      "meaning": "逻辑端位 BACK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T2.A.LIMIT_LEVEL",
+      "meaning": "逻辑端位 LEVEL",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T2",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "T2.B.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "T2",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "T2.B.READ_RX",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "T2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T2.B.MONITOR",
+      "meaning": "独立核对，通轴两端实际角",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "T2",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "T2.B.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "T2",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "T2.B.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "T2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "T2.B.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "T2",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "T2.B.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "T2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T2.B.LIMIT_FORE",
+      "meaning": "逻辑端位 FORE",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T2.B.LIMIT_BACK",
+      "meaning": "逻辑端位 BACK",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "T2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "T2.B.LIMIT_LEVEL",
+      "meaning": "逻辑端位 LEVEL",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J2.ENCLOSURE",
+      "meaning": "防护、工作口或封套完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→保护",
+      "layer": "现场",
+      "label": "J2.CLEAR",
+      "meaning": "该区人工视认与本地检测相符",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J2.FRONT_REAR",
+      "meaning": "两块固定透板与侧检修口完整",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J2.ONE_REEL",
+      "meaning": "另卷上停确认及互斥",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→保护",
+      "layer": "保护",
+      "label": "J2.SEL_EDGE",
+      "meaning": "张紧、边导和卷侧无卡滞",
+      "lost": "看不清或无证据按未确认，不授予运行或放行"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J2.WHITE.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J2",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J2.WHITE.READ_REEL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J2.WHITE.MONITOR",
+      "meaning": "独立核对，两卷边导位置与张紧",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J2",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J2.WHITE.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J2",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J2.WHITE.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J2.WHITE.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J2",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J2.WHITE.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J2.WHITE.LIMIT_WOUND",
+      "meaning": "逻辑端位 WOUND",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J2.WHITE.LIMIT_UNROLLED",
+      "meaning": "逻辑端位 UNROLLED",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J2",
+      "edge": "本地→轴控",
+      "layer": "请求",
+      "label": "J2.GATE.MOTIF",
+      "meaning": "获准后的本地动作代号",
+      "lost": "无获准动作不得起动"
+    },
+    {
+      "target": "J2",
+      "edge": "测量→轴控",
+      "layer": "反馈",
+      "label": "J2.GATE.READ_REEL",
+      "meaning": "工作位置或相位监视",
+      "lost": "不可信时停用，独立保护另判"
+    },
+    {
+      "target": "J2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J2.GATE.MONITOR",
+      "meaning": "独立核对，两卷边导位置与张紧",
+      "lost": "超出允许包络交保护功能"
+    },
+    {
+      "target": "J2",
+      "edge": "保护→轴端",
+      "layer": "保护",
+      "label": "J2.GATE.INHIBIT",
+      "meaning": "独立制止运动，制动与去扭矩顺序由专项确定",
+      "lost": "演出侧不可强制释放"
+    },
+    {
+      "target": "J2",
+      "edge": "保持→保护",
+      "layer": "反馈",
+      "label": "J2.GATE.RETAINED",
+      "meaning": "保持、制动或防坠结果",
+      "lost": "未保持不转移，转现场处置"
+    },
+    {
+      "target": "J2",
+      "edge": "独立测量→保护",
+      "layer": "保护",
+      "label": "J2.GATE.AT_REST",
+      "meaning": "独立静止判定",
+      "lost": "不明不许复位或转移"
+    },
+    {
+      "target": "J2",
+      "edge": "驱动→本地",
+      "layer": "反馈",
+      "label": "J2.GATE.DIAG",
+      "meaning": "本地故障、状态矛盾和超时",
+      "lost": "锁存，本场禁补动作"
+    },
+    {
+      "target": "J2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J2.GATE.LIMIT_WOUND",
+      "meaning": "逻辑端位 WOUND",
+      "lost": "越界、矛盾或无效按故障"
+    },
+    {
+      "target": "J2",
+      "edge": "位置→保护",
+      "layer": "保护",
+      "label": "J2.GATE.LIMIT_UNROLLED",
+      "meaning": "逻辑端位 UNROLLED",
+      "lost": "越界、矛盾或无效按故障"
+    }
+  ],
+  "checks": 344
+}

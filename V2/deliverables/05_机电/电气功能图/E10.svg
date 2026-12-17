@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 420 297" role="img"><title>E10 J2    隔离闸的信号与顺序</title><rect width="420" height="297" fill="white"/><g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="420" height="2.3" rx="0" fill="#B83E27" stroke="none" stroke-width="0.3"/>
+<text x="14" y="12" text-anchor="start"  font-size="3.3" fill="#266C78" font-weight="400">STATION    /   12     ·     MOTION INTERFACES     /    J2</text>
+<text x="13.7" y="24.6" text-anchor="start"  font-size="8.065" fill="#142F33" font-weight="600">J2    隔离闸的信号与顺序</text>
+<text x="406" y="23.92" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="7.4" fill="#B83E27" font-weight="600">E10</text>
+<polyline points="14,31 406,31" fill="none" stroke="#142F33" stroke-width="0.472" />
+<polyline points="14,278 406,278" fill="none" stroke="#9DAEAA" stroke-width="0.266" />
+<text x="14" y="286.2" text-anchor="start"  font-size="3.493" fill="#142F33" font-weight="600">十二号站    /    02     电控原理</text>
+<text x="92" y="286.2" text-anchor="start"  font-size="3.135" fill="#B83E27" font-weight="400">离线创作与专项会审使用。禁止直接接线、施工或据此载人。</text>
+<text x="405" y="286.2" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="3.64" fill="#142F33" font-weight="600">A3     /    E10</text>
+<rect x="14" y="38" width="392" height="15" rx="0" fill="#142F33" stroke="none" stroke-width="0.3"/>
+<text x="18" y="47.5" text-anchor="start"  font-size="4.042" fill="#FFFFFF" font-weight="600">白卷和闸卷互斥，两个外侧手势都不接触卷材</text>
+<text x="401" y="47.39" text-anchor="end"  font-size="3.65" fill="#AFE0D2" font-weight="600">T / V4      ·      失去动作时用 Q5 遮幅，留近手再断远景</text>
+<rect x="14.0" y="70" width="84" height="18.65" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="56.0" y="78.392" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">SC   /   场记</text>
+<text x="56.0" y="84.529" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">只传窗口和动作名</text>
+<polyline points="98.25,79.46 116,79.46" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="116,79.46 112.83,80.7185 112.83,78.2015" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="116.535" y="70" width="84" height="18.65" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="158.535" y="78.392" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">现场 + 本地</text>
+<text x="158.535" y="84.529" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">复核、受理或固定演</text>
+<polyline points="200.785,79.46 218.535,79.46" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="218.535,79.46 215.365,80.7185 215.365,78.2015" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="219.07" y="70" width="84" height="18.65" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="261.07" y="78.392" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">轴侧动作</text>
+<text x="261.07" y="84.529" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">由独立许可约束</text>
+<polyline points="303.32,79.46 321.07,79.46" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="321.07,79.46 317.9,80.7185 317.9,78.2015" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="321.605" y="70" width="84" height="18.65" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="363.605" y="78.392" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">实际结果</text>
+<text x="363.605" y="84.529" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">两卷位置与张紧</text>
+<polyline points="360,69.41 360,61.46 53,61.46 53,69.51" fill="none" stroke="#266C78" stroke-width="0.433" stroke-dasharray="1.85 1.42"/>
+<polygon points="53,69.51 51.7415,66.34 54.2585,66.34" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="14" y="108" width="84" height="20" rx="1.276" fill="#FAE8E5" stroke="#B83E27" stroke-width="0.386"/>
+<text x="56.0" y="117.067" text-anchor="middle"  font-size="3.983" fill="#B83E27" font-weight="600">保护边界</text>
+<text x="56.0" y="123.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">侧槽与双透板完整</text>
+<rect x="116.53" y="108" width="84" height="20" rx="1.276" fill="#FAE8E5" stroke="#B83E27" stroke-width="0.386"/>
+<text x="158.53" y="117.067" text-anchor="middle"  font-size="3.983" fill="#B83E27" font-weight="600">独立保护单元</text>
+<text x="158.53" y="123.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">保护许可、制止、锁存</text>
+<polyline points="98.32,118 116,118" fill="none" stroke="#B83E27" stroke-width="0.583" />
+<polygon points="116,118 112.83,119.258 112.83,116.742" fill="#B83E27" stroke="#B83E27" stroke-width="0.167" />
+<polyline points="158.5,107.6 158.5,97.42 260,97.42 260,89.05" fill="none" stroke="#B83E27" stroke-width="0.583" />
+<polygon points="260,89.05 261.258,92.22 258.742,92.22" fill="#B83E27" stroke="#B83E27" stroke-width="0.167" />
+<rect x="219.06" y="108" width="84" height="20" rx="1.276" fill="#DAECE6" stroke="#32695F" stroke-width="0.386"/>
+<text x="261.06" y="117.067" text-anchor="middle"  font-size="3.983" fill="#32695F" font-weight="600">WHITE   /   投影白卷</text>
+<text x="261.06" y="123.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">J2.WHITE.LIMIT_WOUND</text>
+<rect x="321.59" y="108" width="84" height="20" rx="1.276" fill="#DAECE6" stroke="#32695F" stroke-width="0.386"/>
+<text x="363.59" y="117.067" text-anchor="middle"  font-size="3.983" fill="#32695F" font-weight="600">GATE   /   轻质闸卷</text>
+<text x="363.59" y="123.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">J2.GATE.AT_REST</text>
+<polyline points="286,89.04 286,107.66" fill="none" stroke="#32695F" stroke-width="0.583" />
+<polygon points="286,107.66 284.742,104.49 287.258,104.49" fill="#32695F" stroke="#32695F" stroke-width="0.167" />
+<polyline points="298,89.04 298,98.97 337.48,98.97 337.48,107.51" fill="none" stroke="#32695F" stroke-width="0.583" />
+<polygon points="337.48,107.51 336.222,104.34 338.738,104.34" fill="#32695F" stroke="#32695F" stroke-width="0.167" />
+<polyline points="261,128.45 261,137 178,137 178,128.48" fill="none" stroke="#B83E27" stroke-width="0.41" stroke-dasharray="1.85 1.42"/>
+<polygon points="178,128.48 179.258,131.65 176.742,131.65" fill="#B83E27" stroke="#B83E27" stroke-width="0.167" />
+<polyline points="363,128.45 363,137 262,137" fill="none" stroke="#B83E27" stroke-width="0.41" stroke-dasharray="1.85 1.42"/>
+<polygon points="262,137 265.17,135.742 265.17,138.258" fill="#B83E27" stroke="#B83E27" stroke-width="0.167" />
+<polyline points="392.1,107.64 392.1,89.05" fill="none" stroke="#32695F" stroke-width="0.371" stroke-dasharray="1.85 1.42"/>
+<polygon points="392.1,89.05 393.358,92.22 390.842,92.22" fill="#32695F" stroke="#32695F" stroke-width="0.167" />
+<text x="14" y="148.51" text-anchor="start"  font-size="3.947" fill="#B83E27" font-weight="600">启动前    另一卷在上停且两侧完整，卷帘区不作人物出入口</text>
+<text x="405" y="148.51" text-anchor="end"  font-size="3.281" fill="#456268" font-weight="400">箭头为功能关系，两路均需实际回报</text>
+<rect x="14" y="157" width="392" height="10.32" rx="0" fill="#142F33" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="163.269" text-anchor="start"  font-size="3.625" fill="#FFFFFF" font-weight="600">本轮代号</text>
+<text x="61.064" y="163.269" text-anchor="start"  font-size="3.625" fill="#FFFFFF" font-weight="600">申请</text>
+<text x="99.064" y="163.269" text-anchor="start"  font-size="3.625" fill="#FFFFFF" font-weight="600">段落终点</text>
+<text x="138.064" y="163.269" text-anchor="start"  font-size="3.625" fill="#FFFFFF" font-weight="600">画面</text>
+<text x="223.064" y="163.269" text-anchor="start"  font-size="3.625" fill="#FFFFFF" font-weight="600">本地复核项</text>
+<polyline points="14,167.32 406,167.32" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="167.32" width="392" height="10.32" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="173.589" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.625" fill="#266C78" font-weight="400">J2-4657</text>
+<text x="61.064" y="173.589" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.625" fill="#142F33" font-weight="400">46:57</text>
+<text x="99.064" y="173.589" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.625" fill="#142F33" font-weight="400">47:08</text>
+<text x="138.064" y="173.589" text-anchor="start"  font-size="3.625" fill="#142F33" font-weight="400">白卷收起</text>
+<text x="223.064" y="173.589" text-anchor="start"  font-size="3.625" fill="#142F33" font-weight="400">闸卷已收，白卷在下缘</text>
+<polyline points="14,177.64 406,177.64" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="177.64" width="392" height="10.32" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="183.909" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.625" fill="#266C78" font-weight="400">J2-5912</text>
+<text x="61.064" y="183.909" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.625" fill="#142F33" font-weight="400">59:12</text>
+<text x="99.064" y="183.909" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.625" fill="#142F33" font-weight="400">59:20</text>
+<text x="138.064" y="183.909" text-anchor="start"  font-size="3.625" fill="#142F33" font-weight="400">闸卷落下</text>
+<text x="223.064" y="183.909" text-anchor="start"  font-size="3.625" fill="#142F33" font-weight="400">白卷已收，闸卷在上缘</text>
+<polyline points="14,187.96 406,187.96" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<polyline points="14,216 199,216" fill="none" stroke="#9DAEAA" stroke-width="0.188" />
+<text x="14" y="223" text-anchor="start"  font-size="4.51" fill="#B83E27" font-weight="600">独立测量与制止</text>
+<text x="14" y="231.0" text-anchor="start"  font-size="3.827" fill="#142F33" font-weight="400">白卷从投影位收起前，闸卷须在上停。闸卷放下前白卷须在上停。工作限位与独立保护分别核实。任一透板或</text>
+<text x="14" y="237.094" text-anchor="start"  font-size="3.827" fill="#142F33" font-weight="400">侧盖异常，整组禁动。</text>
+<polyline points="217,216 406,216" fill="none" stroke="#9DAEAA" stroke-width="0.188" />
+<text x="217" y="223" text-anchor="start"  font-size="4.51" fill="#32695F" font-weight="600">在戏中怎么处置</text>
+<text x="217" y="231.0" text-anchor="start"  font-size="3.827" fill="#142F33" font-weight="400">46:49、58:48 和 59:08 都是不同层次的预备。59:12 才能送动作意图。画面先落影。59:20 独立核停，不让闸卷</text>
+<text x="217" y="237.094" text-anchor="start"  font-size="3.827" fill="#142F33" font-weight="400">像门一样自动打开。</text>
+</g></svg>

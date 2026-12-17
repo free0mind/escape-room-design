@@ -9,3 +9,6 @@ node_modules/
 .npm-cache/
 /十二号站_完整交付.zip
 /十二号站_无剧透物料.zip
+# Second edition archives and the unabridged local review master.
+/V2/*.zip
+/V2/合作演示/十二号站_合作伙伴介绍.mp4

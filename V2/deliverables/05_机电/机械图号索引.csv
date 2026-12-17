@@ -1,0 +1,15 @@
+﻿图号,名称,比例,文件
+M01,T1 井舱三联席 · 外形与组距,1 : 7,M01_lift_bench_elevations.dxf
+M02,T1 井舱三联席 · 分层装配,1 : 7,M02_lift_exploded.dxf
+M03,T1 中线推筒与导向,1 : 2,M03_linear_drive.dxf
+M04,T2 放映三联席 · 外形与组距,1 : 7,M04_tilt_bench_elevations.dxf
+M05,T2 放映三联席 · 分层装配,1 : 7,M05_tilt_exploded.dxf
+M06,T2 偏置输入与通轴,1 : 2,M06_tilt_transmission.dxf
+M07,两种随动裙边的截面与行程,1 : 2,M07_moving_skirts.dxf
+M08,J1 第四件棉衣与藏掌,1 : 12,M08_wardrobe.dxf
+M09,J5 井窗与双向卷景,1 : 12,M09_shaft_belt.dxf
+M10,J6 提片百叶与投影切换,1 : 11,M10_blind_sequence.dxf
+M11,J3 留痕病床与滑枕,1 : 7,M11_cot_recess.dxf
+M12,J4 软网、替袖与灰围巾,1 : 10,M12_return_grille.dxf
+M13,J2 双卷与透板隔离,1 : 12,M13_screen_cassette.dxf
+M14,双掌错位与两层卷材的侧剖,1 : 3,M14_shutter_section.dxf

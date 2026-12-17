@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 420 297" role="img"><title>E02 从一个动作到下一次转移</title><rect width="420" height="297" fill="white"/><g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="420" height="2.3" rx="0" fill="#B83E27" stroke="none" stroke-width="0.3"/>
+<text x="14" y="12" text-anchor="start"  font-size="3.3" fill="#266C78" font-weight="400">STATION    /   12     ·     STATE AND TRANSFER</text>
+<text x="13.7" y="24.6" text-anchor="start"  font-size="8.065" fill="#142F33" font-weight="600">从一个动作到下一次转移</text>
+<text x="406" y="23.92" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="7.4" fill="#B83E27" font-weight="600">E02</text>
+<polyline points="14,31 406,31" fill="none" stroke="#142F33" stroke-width="0.472" />
+<polyline points="14,278 406,278" fill="none" stroke="#9DAEAA" stroke-width="0.266" />
+<text x="14" y="286.2" text-anchor="start"  font-size="3.493" fill="#142F33" font-weight="600">十二号站    /    02     电控原理</text>
+<text x="92" y="286.2" text-anchor="start"  font-size="3.135" fill="#B83E27" font-weight="400">离线创作与专项会审使用。禁止直接接线、施工或据此载人。</text>
+<text x="405" y="286.2" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="3.64" fill="#142F33" font-weight="600">A3     /    E02</text>
+<rect x="14" y="38" width="392" height="15" rx="0" fill="#142F33" stroke="none" stroke-width="0.3"/>
+<text x="18" y="47.5" text-anchor="start"  font-size="4.042" fill="#FFFFFF" font-weight="600">桌面模型   /   每个窗口只能消费一次，过期或迟到都按放弃处理</text>
+<text x="401" y="47.39" text-anchor="end"  font-size="3.65" fill="#AFE0D2" font-weight="600">示例用 09:12 的井舱动作</text>
+<rect x="14" y="84" width="67.3" height="20" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="47.65" y="93.067" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">未核</text>
+<text x="47.65" y="99.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">上电不自动运动</text>
+<polyline points="81.6,94 94.45,94" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="94.45,94 91.28,95.2585 91.28,92.7415" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="95" y="84" width="67.3" height="20" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="128.65" y="93.067" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">已核</text>
+<text x="128.65" y="99.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">一轮一签，仅当次</text>
+<polyline points="162.6,94 175.45,94" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="175.45,94 172.28,95.2585 172.28,92.7415" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="176" y="84" width="67.3" height="20" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="209.65" y="93.067" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">演示动作</text>
+<text x="209.65" y="99.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">进入一段本地序列</text>
+<polyline points="243.6,94 256.45,94" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="256.45,94 253.28,95.2585 253.28,92.7415" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="257" y="84" width="67.3" height="20" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="290.65" y="93.067" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">待停稳</text>
+<text x="290.65" y="99.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">计时到点只提出检查</text>
+<polyline points="324.6,94 337.45,94" fill="none" stroke="#266C78" stroke-width="0.583" />
+<polygon points="337.45,94 334.28,95.2585 334.28,92.7415" fill="#266C78" stroke="#266C78" stroke-width="0.167" />
+<rect x="338" y="84" width="67.3" height="20" rx="1.276" fill="#E5F0F3" stroke="#266C78" stroke-width="0.386"/>
+<text x="371.65" y="93.067" text-anchor="middle"  font-size="3.983" fill="#266C78" font-weight="600">已保持</text>
+<text x="371.65" y="99.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">静止、终位和保持有效</text>
+<text x="88" y="79.1" text-anchor="middle"  font-size="3.8" fill="#266C78" font-weight="600">现场复核</text>
+<text x="169" y="79.1" text-anchor="middle"  font-size="3.8" fill="#266C78" font-weight="600">准许且到拍</text>
+<text x="250" y="79.1" text-anchor="middle"  font-size="3.8" fill="#266C78" font-weight="600">09:22 到点</text>
+<text x="331" y="79.1" text-anchor="middle"  font-size="3.8" fill="#266C78" font-weight="600">独立确认</text>
+<rect x="95" y="133" width="67.3" height="20" rx="1.276" fill="#EAEEE9" stroke="#142F33" stroke-width="0.386"/>
+<text x="128.65" y="142.067" text-anchor="middle"  font-size="3.983" fill="#142F33" font-weight="600">静演</text>
+<text x="128.65" y="148.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">缺许可或主动选固定</text>
+<rect x="257" y="133" width="67.3" height="20" rx="1.276" fill="#DAECE6" stroke="#32695F" stroke-width="0.386"/>
+<text x="290.65" y="142.067" text-anchor="middle"  font-size="3.983" fill="#32695F" font-weight="600">待核转移</text>
+<text x="290.65" y="148.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">有疑问重新核实</text>
+<rect x="338" y="133" width="67.3" height="20" rx="1.276" fill="#DAECE6" stroke="#32695F" stroke-width="0.386"/>
+<text x="371.65" y="142.067" text-anchor="middle"  font-size="3.983" fill="#32695F" font-weight="600">人工转移</text>
+<text x="371.65" y="148.204" text-anchor="middle"  font-size="3.24" fill="#142F33" font-weight="400">场监逐席组织</text>
+<polyline points="126,104.3 126,132.6" fill="none" stroke="#142F33" stroke-width="0.583" />
+<polygon points="126,132.6 124.742,129.43 127.258,129.43" fill="#142F33" stroke="#142F33" stroke-width="0.167" />
+<polyline points="162.7,143 256.4,143" fill="none" stroke="#32695F" stroke-width="0.583" />
+<polygon points="256.4,143 253.23,144.258 253.23,141.742" fill="#32695F" stroke="#32695F" stroke-width="0.167" />
+<polyline points="292,132.6 292,122 355,122 355,104.45" fill="none" stroke="#32695F" stroke-width="0.583" />
+<polygon points="355,104.45 356.258,107.62 353.742,107.62" fill="#32695F" stroke="#32695F" stroke-width="0.167" />
+<polyline points="373,104.4 373,132.5" fill="none" stroke="#32695F" stroke-width="0.583" />
+<polygon points="373,132.5 371.742,129.33 374.258,129.33" fill="#32695F" stroke="#32695F" stroke-width="0.167" />
+<text x="211" y="138" text-anchor="middle"  font-size="3.566" fill="#32695F" font-weight="600">固定席也要确认</text>
+<text x="400" y="120" text-anchor="end"  font-size="3.26" fill="#32695F" font-weight="600">人工核完</text>
+<rect x="14" y="166" width="391.4" height="29" rx="1.5" fill="#FAE8E5" stroke="#B83E27" stroke-width="0.35"/>
+<text x="20" y="178" text-anchor="start"  font-size="4.733" fill="#B83E27" font-weight="600">任一状态    /    故障锁存</text>
+<text x="20" y="187" text-anchor="start"  font-size="3.616" fill="#142F33" font-weight="400">中止、失电、联锁矛盾、途中断联、未能可靠保持、有人进入运动区</text>
+<text x="401" y="178" text-anchor="end"  font-size="3.796" fill="#B83E27" font-weight="600">原因查明，环境状态已知，人员清空，本地独立复位</text>
+<text x="401" y="187" text-anchor="end"  font-size="3.571" fill="#142F33" font-weight="400">只回到未核，不重放该窗口。故障时优先现场救援预案。</text>
+<polyline points="44,165.45 44,104.55" fill="none" stroke="#B83E27" stroke-width="0.623" stroke-dasharray="1.85 1.42"/>
+<polygon points="44,104.55 45.2585,107.72 42.7415,107.72" fill="#B83E27" stroke="#B83E27" stroke-width="0.167" />
+<polyline points="14,209 135,209" fill="none" stroke="#9DAEAA" stroke-width="0.188" />
+<text x="14" y="216" text-anchor="start"  font-size="4.51" fill="#266C78" font-weight="600">演出侧能看见什么</text>
+<text x="14" y="224.0" text-anchor="start"  font-size="3.588" fill="#142F33" font-weight="400">申请前看场记和窗口。动作中看反馈。落点未回报时不能用后续台词、下一</text>
+<text x="14" y="230.094" text-anchor="start"  font-size="3.588" fill="#142F33" font-weight="400">段亮灯、开帘或播放结束当作放人依据。</text>
+<polyline points="149,209 270,209" fill="none" stroke="#9DAEAA" stroke-width="0.188" />
+<text x="149" y="216" text-anchor="start"  font-size="4.51" fill="#B83E27" font-weight="600">缺许可与故障</text>
+<text x="149" y="224.0" text-anchor="start"  font-size="3.588" fill="#142F33" font-weight="400">尚未动作且已经确认静态安全，可按静演。动作中失常，或是否停稳未知，</text>
+<text x="149" y="230.094" text-anchor="start"  font-size="3.588" fill="#142F33" font-weight="400">立即转现场处置，不做自动归中，不要求演员盲演。</text>
+<polyline points="284,209 406,209" fill="none" stroke="#9DAEAA" stroke-width="0.188" />
+<text x="284" y="216" text-anchor="start"  font-size="4.51" fill="#32695F" font-weight="600">节目跳时</text>
+<text x="284" y="224.0" text-anchor="start"  font-size="3.588" fill="#142F33" font-weight="400">网页联排允许 60 倍和任意拖动。离线演示与设备彻底分开。场内演出钟若发</text>
+<text x="284" y="230.094" text-anchor="start"  font-size="3.588" fill="#142F33" font-weight="400">生跳变，应结束当前授权，核实真实状态，不追赶漏掉的动作。</text>
+</g></svg>

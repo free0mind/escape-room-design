@@ -1,0 +1,34 @@
+﻿图号,名称,打印比例,页,文件
+A01,分区轴网与基准平面,1 : 40,2,A01_grid_and_primary_plan.dxf
+A02,门位、开启扇与透景窗,1 : 50,3,A02_door_and_window_key.dxf
+A03,总装定位与固定陈设,1 : 40,4,A03_equipment_footprints.dxf
+A04,玩家路径、绕行和折返点,1 : 40,5,A04_audience_directions.dxf
+A05,满场站位与独立观演,1 : 40,6,A05_holding_positions.dxf
+A06,中止、带离与外口接口,1 : 50,7,A06_exit_connections.dxf
+A07,常规调度与外部工作带,1 : 50,8,A07_cast_transfer_base.dxf
+A08,东侧不贯通时的替代调度,1 : 50,9,A08_cast_transfer_north.dxf
+A09,顶面、独立通风与表演风,1 : 40,10,A09_ceiling_and_air_distribution.dxf
+A10,焦点灯和影像的交接,1 : 40,11,A10_focus_plot_and_projection.dxf
+A11,候车室、衣库与风斗,1 : 20,12,A11_platform_and_wind_lobby.dxf
+A12,两次经过的井舱与景带,1 : 25,13,A12_lift_and_return_duct.dxf
+A13,西折廊、洗印室与第一窗口,1 : 25,14,A13_west_dogleg_and_print_room.dxf
+A14,值班厅与贯通演区,1 : 25,15,A14_telephone_hall_and_wings.dxf
+A15,东岔廊、病房与床后暗面,1 : 25,16,A15_east_junction_and_ward.dxf
+A16,放映厅、双层幕和照相台,1 : 20,17,A16_screen_and_portrait_stage.dxf
+A17,同一横廊的三扇景窗,1 : 30,18,A17_shared_stage_elevations.dxf
+A18,衣柜立面与井口回看,1 : 30,19,A18_coat_aperture_and_shaft.dxf
+A19,照相台与值班台双立面,1 : 30,20,A19_portrait_and_telephone.dxf
+A20,升沉、俯仰与视线标高,1 : 30,21,A20_ride_sections.dxf
+A21,七人观演与窗口视线,1 : 40,22,A21_sightline_review.dxf
+A22,视线截断与转角换向,1 : 40,23,A22_turns_and_occlusion.dxf
+A23,分区声场、近场声源与隔音,1 : 40,24,A23_point_sound_and_isolation.dxf
+A24,低照监看与人员确认位置,1 : 40,25,A24_observation_points.dxf
+A25,内循环版 Ⅰ　把空房让给演员,1 : 40,26,A25_internal_route_one.dxf
+A26,内循环版 Ⅱ　四人错开经过同一扇门,1 : 40,27,A26_internal_route_two.dxf
+A27,地面收口、墙面与光泽调度,1 : 40,28,A27_surface_strategy.dxf
+A28,固定吊点、侧抽检修与通风暗口,1 : 15,29,A28_service_clearances.dxf
+A29,近景物件的轮廓与识别特征,1 : 5,30,A29_object_index.dxf
+A30,人物比例与延长轮廓,1 : 20,31,A30_performer_scale.dxf
+A31,全站深化平面与可见轮廓,1 : 40,32,A31_detailed_master_plan.dxf
+A32,掀顶轴测与立体图块索引,1 : 50,33,A32_cutaway_axonometric.dxf
+AX3,三维图块总装,1 : 1,,AX3_native_mesh.dxf

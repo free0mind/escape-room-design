@@ -9,3 +9,16 @@ WORK-ADOPTION.md text eol=lf
 *.pdf binary
 *.mp4 binary
 *.m4a binary
+# Preserve the second edition's portable checksums on all workstations.
+V2/deliverables/** -text
+V2/output/** -text
+V2/合作演示/** -text
+V2/**/*.glb binary
+V2/**/*.xlsx binary
+V2/**/*.wav binary
+V2/**/*.flac binary
+V2/**/*.mid binary
+V2/deliverables/04_Blender/交互/*.js binary
+V2/deliverables/02_时间轴/production.js binary
+V2/**/*.dxf -diff -text
+V2/deliverables/04_Blender/玩家眼位全景.html -diff -text

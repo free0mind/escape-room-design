@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 420 297" role="img"><title>E13 双卷端点和独立回报</title><rect width="420" height="297" fill="white"/><g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="420" height="2.3" rx="0" fill="#B83E27" stroke="none" stroke-width="0.3"/>
+<text x="14" y="12" text-anchor="start"  font-size="3.3" fill="#266C78" font-weight="400">STATION    /   12     ·     SELECTED SIGNALS</text>
+<text x="13.7" y="24.6" text-anchor="start"  font-size="8.065" fill="#142F33" font-weight="600">双卷端点和独立回报</text>
+<text x="406" y="23.92" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="7.4" fill="#B83E27" font-weight="600">E13</text>
+<polyline points="14,31 406,31" fill="none" stroke="#142F33" stroke-width="0.472" />
+<polyline points="14,278 406,278" fill="none" stroke="#9DAEAA" stroke-width="0.266" />
+<text x="14" y="286.2" text-anchor="start"  font-size="3.493" fill="#142F33" font-weight="600">十二号站    /    02     电控原理</text>
+<text x="92" y="286.2" text-anchor="start"  font-size="3.135" fill="#B83E27" font-weight="400">离线创作与专项会审使用。禁止直接接线、施工或据此载人。</text>
+<text x="405" y="286.2" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="3.64" fill="#142F33" font-weight="600">A3     /    E13</text>
+<rect x="14" y="38" width="392" height="15" rx="0" fill="#142F33" stroke="none" stroke-width="0.3"/>
+<text x="18" y="47.5" text-anchor="start"  font-size="4.042" fill="#FFFFFF" font-weight="600">从功能信号表抽取    /    每处边界单独回报</text>
+<text x="401" y="47.39" text-anchor="end"  font-size="3.65" fill="#AFE0D2" font-weight="600">A、B 表示两组三联，剧情分线用西、东区分</text>
+<rect x="14" y="60" width="392" height="10.441" rx="0" fill="#142F33" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="66.3295" text-anchor="start"  font-size="3.367" fill="#FFFFFF" font-weight="600">逻辑名称</text>
+<text x="88.064" y="66.3295" text-anchor="start"  font-size="3.367" fill="#FFFFFF" font-weight="600">方向</text>
+<text x="131.064" y="66.3295" text-anchor="start"  font-size="3.367" fill="#FFFFFF" font-weight="600">性质</text>
+<text x="155.064" y="66.3295" text-anchor="start"  font-size="3.367" fill="#FFFFFF" font-weight="600">含义</text>
+<text x="280.064" y="66.3295" text-anchor="start"  font-size="3.367" fill="#FFFFFF" font-weight="600">失效情形下的主要考虑</text>
+<polyline points="14,70.441 406,70.441" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="70.441" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="76.7705" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.FRONT_REAR</text>
+<text x="88.064" y="76.7705" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">本地→保护</text>
+<text x="131.064" y="76.7705" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="76.7705" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">两块固定透板与侧检修口完整</text>
+<text x="280.064" y="76.7705" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">看不清或无证据按未确认，不授予运行或放行</text>
+<polyline points="14,80.882 406,80.882" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="80.882" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="87.2115" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.ONE_REEL</text>
+<text x="88.064" y="87.2115" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">本地→保护</text>
+<text x="131.064" y="87.2115" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="87.2115" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">另卷上停确认及互斥</text>
+<text x="280.064" y="87.2115" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">看不清或无证据按未确认，不授予运行或放行</text>
+<polyline points="14,91.323 406,91.323" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="91.32300000000001" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="97.6525" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.SEL_EDGE</text>
+<text x="88.064" y="97.6525" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">本地→保护</text>
+<text x="131.064" y="97.6525" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="97.6525" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">张紧、边导和卷侧无卡滞</text>
+<text x="280.064" y="97.6525" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">看不清或无证据按未确认，不授予运行或放行</text>
+<polyline points="14,101.764 406,101.764" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="101.76400000000001" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="108.0935" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.MOTIF</text>
+<text x="88.064" y="108.0935" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">本地→轴控</text>
+<text x="131.064" y="108.0935" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">请求</text>
+<text x="155.064" y="108.0935" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">获准后的本地动作代号</text>
+<text x="280.064" y="108.0935" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">无获准动作不得起动</text>
+<polyline points="14,112.205 406,112.205" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="112.20500000000001" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="118.53450000000001" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.READ_REEL</text>
+<text x="88.064" y="118.53450000000001" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">测量→轴控</text>
+<text x="131.064" y="118.53450000000001" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">反馈</text>
+<text x="155.064" y="118.53450000000001" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">工作位置或相位监视</text>
+<text x="280.064" y="118.53450000000001" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">不可信时停用，独立保护另判</text>
+<polyline points="14,122.646 406,122.646" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="122.64600000000002" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="128.9755" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.MONITOR</text>
+<text x="88.064" y="128.9755" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立测量→保护</text>
+<text x="131.064" y="128.9755" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="128.9755" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立核对，两卷边导位置与张紧</text>
+<text x="280.064" y="128.9755" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">超出允许包络交保护功能</text>
+<polyline points="14,133.087 406,133.087" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="133.08700000000002" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="139.4165" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.INHIBIT</text>
+<text x="88.064" y="139.4165" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护→轴端</text>
+<text x="131.064" y="139.4165" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="139.4165" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立制止运动，制动与去扭矩顺序由专项确定</text>
+<text x="280.064" y="139.4165" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">演出侧不可强制释放</text>
+<polyline points="14,143.528 406,143.528" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="143.52800000000002" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="149.85750000000002" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.RETAINED</text>
+<text x="88.064" y="149.85750000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保持→保护</text>
+<text x="131.064" y="149.85750000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">反馈</text>
+<text x="155.064" y="149.85750000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保持、制动或防坠结果</text>
+<text x="280.064" y="149.85750000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">未保持不转移，转现场处置</text>
+<polyline points="14,153.969 406,153.969" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="153.96900000000002" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="160.29850000000002" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.AT_REST</text>
+<text x="88.064" y="160.29850000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立测量→保护</text>
+<text x="131.064" y="160.29850000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="160.29850000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立静止判定</text>
+<text x="280.064" y="160.29850000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">不明不许复位或转移</text>
+<polyline points="14,164.41 406,164.41" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="164.41000000000003" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="170.73950000000002" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.DIAG</text>
+<text x="88.064" y="170.73950000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">驱动→本地</text>
+<text x="131.064" y="170.73950000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">反馈</text>
+<text x="155.064" y="170.73950000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">本地故障、状态矛盾和超时</text>
+<text x="280.064" y="170.73950000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">锁存，本场禁补动作</text>
+<polyline points="14,174.851 406,174.851" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="174.85100000000003" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="181.18050000000002" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.LIMIT_WOUND</text>
+<text x="88.064" y="181.18050000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">位置→保护</text>
+<text x="131.064" y="181.18050000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="181.18050000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">逻辑端位 WOUND</text>
+<text x="280.064" y="181.18050000000002" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">越界、矛盾或无效按故障</text>
+<polyline points="14,185.292 406,185.292" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="185.29200000000003" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="191.62150000000003" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.WHITE.LIMIT_UNROLLED</text>
+<text x="88.064" y="191.62150000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">位置→保护</text>
+<text x="131.064" y="191.62150000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="191.62150000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">逻辑端位 UNROLLED</text>
+<text x="280.064" y="191.62150000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">越界、矛盾或无效按故障</text>
+<polyline points="14,195.733 406,195.733" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="195.73300000000003" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="202.06250000000003" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.GATE.MOTIF</text>
+<text x="88.064" y="202.06250000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">本地→轴控</text>
+<text x="131.064" y="202.06250000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">请求</text>
+<text x="155.064" y="202.06250000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">获准后的本地动作代号</text>
+<text x="280.064" y="202.06250000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">无获准动作不得起动</text>
+<polyline points="14,206.174 406,206.174" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="206.17400000000004" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="212.50350000000003" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.GATE.READ_REEL</text>
+<text x="88.064" y="212.50350000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">测量→轴控</text>
+<text x="131.064" y="212.50350000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">反馈</text>
+<text x="155.064" y="212.50350000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">工作位置或相位监视</text>
+<text x="280.064" y="212.50350000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">不可信时停用，独立保护另判</text>
+<polyline points="14,216.615 406,216.615" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="216.61500000000004" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="222.94450000000003" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.GATE.MONITOR</text>
+<text x="88.064" y="222.94450000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立测量→保护</text>
+<text x="131.064" y="222.94450000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="222.94450000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立核对，两卷边导位置与张紧</text>
+<text x="280.064" y="222.94450000000003" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">超出允许包络交保护功能</text>
+<polyline points="14,227.056 406,227.056" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="227.05600000000004" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="233.38550000000004" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.GATE.INHIBIT</text>
+<text x="88.064" y="233.38550000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护→轴端</text>
+<text x="131.064" y="233.38550000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="233.38550000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立制止运动，制动与去扭矩顺序由专项确定</text>
+<text x="280.064" y="233.38550000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">演出侧不可强制释放</text>
+<polyline points="14,237.497 406,237.497" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="237.49700000000004" width="392" height="10.441" rx="0" fill="#F1F3EE" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="243.82650000000004" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.GATE.RETAINED</text>
+<text x="88.064" y="243.82650000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保持→保护</text>
+<text x="131.064" y="243.82650000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">反馈</text>
+<text x="155.064" y="243.82650000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保持、制动或防坠结果</text>
+<text x="280.064" y="243.82650000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">未保持不转移，转现场处置</text>
+<polyline points="14,247.938 406,247.938" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<rect x="14" y="247.93800000000005" width="392" height="10.441" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.3"/>
+<text x="16.064" y="254.26750000000004" text-anchor="start" font-family="Menlo,Consolas,monospace" font-size="3.367" fill="#266C78" font-weight="400">J2.GATE.AT_REST</text>
+<text x="88.064" y="254.26750000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立测量→保护</text>
+<text x="131.064" y="254.26750000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">保护</text>
+<text x="155.064" y="254.26750000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">独立静止判定</text>
+<text x="280.064" y="254.26750000000004" text-anchor="start"  font-size="3.367" fill="#142F33" font-weight="400">不明不许复位或转移</text>
+<polyline points="14,258.379 406,258.379" fill="none" stroke="#9DAEAA" stroke-width="0.123" />
+<text x="14" y="270" text-anchor="start"  font-size="3.433" fill="#B83E27" font-weight="600">实际硬接线、诊断覆盖、通道冗余、停止类别和安全功能的性能要求由专业团队确定。</text>
+</g></svg>
