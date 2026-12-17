@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111918">
+<title>三维图鉴  ·  十二号站  /  02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/atlas.css">
+</head><body class="atlas" data-view="三维图鉴">
+<header class="mast stationHead" id="head"></header>
+<main class="page folio">
+<div class="folioTitle"><div><div class="eyebrow">04 &nbsp; / &nbsp; Production assets</div><h1>从一枚戒指，到整座站</h1><p>232 件独立模型。旋转看接缝，切到素模看体块。五位角色可以单独检查骨架和动作。</p></div>
+<div class="tools"><a class="btn" href="空场踏勘.html">自由走场 <i data-ic="arrow"></i></a><a href="十二号站_制作总工程.blend" class="btn" download>总工程 <i data-ic="download"></i></a><a class="btn printLink" href="十二号站_模型摄影集.pdf" target="_blank" rel="noopener">模型图录</a><button class="btn" data-movie="gallery"><i data-ic="play"></i> 模型摄影</button></div></div>
+<div id="inspector">
+<section id="studio">
+<div class="displayBar pair"><div class="seg" id="layers"><button data-value="beauty">材质</button><button data-value="clay">素模</button><button data-value="wire">三角网格</button></div>
+<div class="tools"><button id="skeleton" class="btn compact" hidden>骨架</button><button class="btn compact" id="spin"><i data-ic="repeat"></i> 自转</button><button class="icon minor" data-src-full="#studio" aria-label="全屏查看"><i data-ic="frame"></i></button></div></div>
+<div class="vista gridBg" id="lightRoom"><canvas class="orbit" id="asset" aria-label="鼠标旋转的模型"></canvas>
+<canvas id="bones"></canvas><div class="loader">读取网格与贴图</div><div class="insetTL hud" id="objectLabel"></div>
+<div class="pins"></div><div class="insetBL hud" id="zoomTips">拖动旋转　/　双击回正</div></div>
+<div class="toolbox" id="visuals">
+<div class="seg sm" id="angles"><button data-value="face">正面</button><button data-value="three">斜看</button><button data-value="back">背面</button><button data-value="top">顶部</button></div>
+<div class="tools" id="actBar"><button id="actPlay" class="icon primary" aria-label="播放动作"></button><select aria-label="动作" id="pose"></select><input type="range" aria-label="动作位置" id="actPos" min="0" max="1" step=".002" value="0"></div>
+<div class="tools" id="exploder" hidden><small>分解</small><input id="explode" type="range" min="0" max="1" step=".01" value="0" aria-label="切开度"></div>
+<div class="tools" id="detailBar" hidden><button class="btn compact" id="cutGlass">显示玻璃</button></div>
+</div>
+</section>
+<aside class="assetInfo">
+<div class="pair"><div class="eyebrow" id="classId"></div><div class="tools"><button class="icon" title="前一件" id="previous"><i data-ic="left"></i></button><button class="icon" title="后一件" id="forward"><i data-ic="right"></i></button></div></div>
+<h2 id="itemName"></h2><p id="itemNote" class="text"></p>
+<dl id="properties"></dl>
+<div id="swatches"></div>
+<div class="actions" id="related"></div>
+<div class="takeaway"><a id="sourceFile" class="btn primary" download>单件 .blend <i data-ic="download"></i></a><a id="renderFile" class="tx" target="_blank" rel="noopener">静帧 <i data-ic="arrow"></i></a></div>
+</aside></div>
+<div class="extra"><div class="pathline"><div class="pair"><b id="entryLabel">关联演出</b><span class="micro" id="origin"></span></div><div class="pulls" id="relatedCues"></div></div>
+<div id="stagePoint"><canvas class="map" id="map" aria-label="物件的场地位置"></canvas></div></div>
+<details id="exchange">
+<summary><span>下载通用模型</span><small>GLB　/　内嵌贴图　/　五个文件</small></summary>
+<div class="market">
+<a download href="通用模型/ST12_全站与八段演出.glb"><b>ST12</b>全站与八段演出<small>8 个机位　·　顶层可分</small><i data-ic="download"></i></a>
+<a download href="通用模型/CAST_体态和动作.glb"><b>CAST</b>人物体态与动作<small>六副骨架　·　九组动作</small><i data-ic="download"></i></a>
+<a download href="通用模型/DESK_替件和片场道具.glb"><b>DESK</b>手持、替件与片场<small>52 组　·　分件索引</small><i data-ic="download"></i></a>
+<a download href="通用模型/T1_井舱升沉.glb"><b>T1</b>井舱升沉<small>导向与丝杠　·　21 组</small><i data-ic="download"></i></a>
+<a download href="通用模型/T2_放映俯仰.glb"><b>T2</b>放映席俯仰<small>齿轮与通轴　·　19 组</small><i data-ic="download"></i></a>
+</div>
+<p>单位米。导入全站后，选动作和同号相机。DESK 的父级有陈列倍率，取实物尺寸请保留子网格的局部坐标。</p>
+<div class="tools"><a download href="通用模型/使用说明.md">使用说明</a><a download href="通用模型/陈列比例.csv">陈列比例</a><a download href="通用模型/交换模型索引.csv">模型索引</a><a download href="通用模型/交换回读.csv">采样复核</a></div>
+</details>
+<div class="quickPicks"><span class="eyebrow">近看</span><div id="featured"></div></div>
+<section id="shelf"><div class="pair"><div class="pack"><h2>逐件索引</h2><span class="micro" id="total"></span></div><div class="tools" id="finders">
+<input type="search" id="terms" aria-label="检索模型" placeholder="名称或编号"><select id="category" aria-label="类型"></select><select id="room" aria-label="场地"></select><button class="ghost" id="all">全部</button>
+</div></div><div class="tools inventoryPrint"><a class="tx" href="美术点件册_A3.pdf" target="_blank" rel="noopener">打印美术点件册　A3 <i data-ic="arrow"></i></a><a class="tx" href="单体总索引.csv" download>查尺寸与路径　CSV <i data-ic="download"></i></a></div><div id="picks"></div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="../02_时间轴/production.js"></script>
+<script src="../界面/media.js"></script>
+<script src="../04_Blender/交互/volume.js"></script>
+<script src="../界面/station.js"></script>
+<script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script>
+<script src="../界面/../04_Blender/交互/关节.js"></script>
+<script src="../界面/atlas.js"></script>
+</body></html>

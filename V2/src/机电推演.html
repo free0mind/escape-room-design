@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111918">
+<title>机电推演  ·  十二号站  /  02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/rigview.css">
+<link rel="stylesheet" href="../界面/benchui.css">
+</head><body class="benchui" data-view="机电推演">
+<header class="mast stationHead" id="head"></header>
+<main class="page folio">
+<div class="folioTitle"><div><div class="eyebrow">05　 /　 Mechanical studies</div><h1>从座椅下面看一遍</h1>
+<p>两种三联席，40 组部件。拖动看传动，逐帧对照十秒动作，再沿演出时刻查看信号和静演方案。</p></div>
+<div class="tools"><a href="#logic" class="btn">信号推演 ↓</a><a href="机械原理与分解_A2.pdf" target="_blank" class="btn">机械图册 <i data-ic="arrow"></i></a></div></div>
+<section id="mainBench">
+<div class="topStrip row"><div class="seg" id="units"><button data-value="T1">T1　升降井</button><button data-value="T2">T2　放映厅</button></div>
+<a class="tx end" id="native" download>详模 .blend <i data-ic="download"></i></a>
+<button class="btn compact" id="movie"><i data-ic="play"></i> 20 秒演示</button>
+<button class="icon minor" data-src-full="#mainBench" aria-label="全屏看详模"><i data-ic="frame"></i></button></div>
+<div class="assembly">
+<div class="rig" id="motor"></div>
+<div class="rightSide">
+<div class="partIntro"><div class="pair"><div class="micro" id="count">组件清单</div><button id="recover" class="tx"><i data-ic="repeat"></i> 恢复显示</button></div>
+<h2 id="partName"></h2><p id="spec" class="note"></p>
+<div class="row"><button class="btn compact light" id="single">单独看</button><button id="mask" class="btn compact">隐去此件</button><button id="identify" class="tx end">标号</button></div></div>
+<div id="items"></div>
+</div></div>
+<div class="waveLine">
+ <div id="support"><div class="eyebrow" id="callTime"></div><h3 id="principle"></h3><p class="note" id="principleNotes"></p><div class="row"><a class="tx" id="onstage">玩家预演 <i data-ic="arrow"></i></a><a class="tx" id="toLogic" href="#logic">查看动作条件 ↓</a></div></div>
+ <div class="chart"><div id="values"></div><canvas id="trace" aria-label="用曲线查看十秒内位置的变化" tabindex="0"></canvas>
+ <div class="pair micro"><span>00 s</span><span id="valueUnit"></span><span>10 s</span></div></div>
+</div>
+</section>
+<p class="note policy">拆分、合拢与撤罩仅供讲解。曲线表示镜头内的名义动作，不能用作控制曲线。交叠与侧隙按罩件在位的模型计算，不代表人身防护距离。</p>
+<div class="chapter" id="logic"><div><div class="eyebrow">Table read　/　18 windows</div><h2>这个时候，动作会发生吗？</h2></div><a class="btn" href="电气控制原理与信号_A3.pdf" target="_blank">电气图册 <i data-ic="arrow"></i></a></div>
+<div class="logicBox">
+<div class="row strip"><select aria-label="演出机构" id="which"></select><select aria-label="演出窗口" id="scene"></select>
+<a class="tx end" id="replay">联排定位 <i data-ic="arrow"></i></a></div>
+<div class="exercise"><div id="slot"></div>
+<div class="ledger"><div class="row">
+<label for="case" class="micro">桌面试题</label><select class="grow" id="case"></select><button class="icon" id="next" aria-label="下一题"><i data-ic="right"></i></button></div>
+<div id="decisions"></div><p id="result"></p></div></div></div>
+<p class="note policy">344 个预先计算的例子，用来核对演出申请、静演与人工复核。网页离线，不接入任何设备。演出系统没有运动许可权。</p>
+<div class="diagrams" id="diagram">
+<div class="plate"><div class="row topStrip"><select id="diagramNum" aria-label="信号图"></select>
+<a id="zoomFigure" class="tx end" target="_blank">矢量原图 <i data-ic="arrow"></i></a></div>
+<button id="showPlate" aria-label="放大功能图"><img id="electric" alt="单机电气功能图" width="1680" height="1188"></button></div>
+<div id="signals">
+ <div class="row topStrip"><select id="group" aria-label="信号分组"></select><input type="search" id="symbol" placeholder="筛选信号或失效处置" aria-label="筛选信号"><span class="micro" id="qty"></span></div>
+ <div id="signalList"></div>
+</div>
+</div>
+<div class="chapter"><div><div class="eyebrow">Mechanical drawing index</div><h2>机械图纸</h2></div><a href="十秒刚体取样.csv" class="tx" download>刚体取样 <i data-ic="download"></i></a></div>
+<div id="plateList"></div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="../02_时间轴/production.js"></script>
+<script src="../界面/media.js"></script>
+<script src="../04_Blender/交互/volume.js"></script>
+<script src="../界面/station.js"></script>
+<script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script>
+<script src="../界面/rigview.js"></script>
+<script src="../界面/benchui.js"></script>
+</body></html>

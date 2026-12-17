@@ -1,0 +1,96 @@
+
+.audiodesk{--sea:#182320}.audiodesk h2,.audiodesk h3{font:650 clamp(23px,2.31vw,35px)/1.41 var(--serif);margin-top:6px;letter-spacing:.024em}
+.chapter,.cuebar{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+.chapter{align-items:flex-end;margin:65px 0 24px}
+#mix,#bank,#dubs{border:1px solid var(--hair);background:var(--plate)}
+.cuebar{padding:12px 17px;border-bottom:1px solid var(--hair);min-height:59px}
+.cuebar .tools{gap:16px}
+.panes{display:grid;grid-template-columns:1.22fr 1.27fr minmax(252px,.91fr);min-height:326px}
+.heard,.body{padding:24px}
+#thisID{letter-spacing:.072em}.heard h2{margin:8px 0 10px}
+.heard{display:flex;flex-direction:column}
+#sceneDesc,.body p{color:var(--weak);font-size:14px;line-height:1.8}
+.spoken{padding-top:18px;border-top:1px solid var(--hair);margin-top:19px}
+#actor{color:var(--amber);letter-spacing:.025em}#dialogue{font-size:14px;color:var(--weak);padding:6px 0;line-height:1.69}
+#dialogue.words{font:610 19px/1.6 var(--serif);color:var(--cream)}
+#score{margin-top:auto;padding-top:14px}#score .tx{color:var(--ice)}#score .note{font:12px var(--mono)}
+.aFloor{min-height:265px;position:relative;border-inline:1px solid var(--hair);background:#111918}
+#floor{position:absolute;inset:0;touch-action:pan-y}
+#listening{display:flex;flex-direction:column;gap:0}
+.following{padding:21px 18px 11px}
+#listening{margin-top:12px}#listening button,#scores button,#takes button{display:grid;align-items:center;width:100%;padding:13px 10px;gap:9px;text-align:left;font-size:13.5px;border-top:1px solid var(--edge);color:var(--weak)}
+#listening button{grid-template-columns:43px 1fr 62px;padding-inline:5px;font-size:13px;min-height:44px}
+#listening b{font-weight:510}#listening code,#listening time{font-size:12px}#listening code{color:var(--fade);text-align:right}
+#listening .hit,#scores .active,#takes .active{color:var(--cream);background:#263d37;box-shadow:inset 2px 0 var(--ice)}
+#listening button:hover,#scores button:hover,#takes button:hover{background:#2a3934}
+#listening .hit time,#listening .hit code{color:var(--ice)}
+.wave{border-top:1px solid var(--hair);background:#131a19;padding:15px 15px 17px}
+#graph,#strip,#sound{display:block;width:100%;cursor:ew-resize;touch-action:none}
+#graph{height:88px;margin-bottom:14px}#mixGain input,#gain{flex:0 1 auto;width:108px}
+#jump{width:68px;padding:7px;text-align:center;font-size:15px;background:transparent}
+.cues{margin-top:15px;gap:8px 20px}.cues button{font-size:13px}.cues time{color:var(--amber);font-size:12px}
+#bank{display:grid;grid-template-columns:1fr 1fr}
+.playback,#inputRack{border-right:1px solid var(--hair)}
+.playback .cuebar{border-bottom:0;padding:19px 24px 0;min-height:0}
+.playback h2{margin:0 0 10px}#alternatives{margin:17px 0 13px}#alternatives .micro{letter-spacing:.06em;color:var(--amber)}
+#strip{height:88px}#singlePlay{margin-top:9px;gap:11px}
+#past,.trims small{font:14px var(--mono)}#total{color:var(--fade);font:13px var(--mono)}
+#places{border-top:1px solid var(--hair);padding:18px 24px}
+#placeHelp{margin:5px 0}
+#atPoints{display:flex;gap:6px;flex-wrap:wrap;max-height:122px;overflow:auto;margin-top:10px}
+#atPoints button{font:12px var(--mono);color:var(--weak);padding:6px 8px;border:1px solid var(--hair)}
+#atPoints button.chosen{color:var(--amber)}#atPoints b{font-weight:550;color:var(--ice)}
+#atPoints [data-l=B] b{color:var(--alert)}
+#atPoints button:hover{background:var(--bright)}
+.rack,#inputRack,.editor{display:flex;flex-direction:column}
+#search{flex:auto;max-width:220px;min-width:112px;font-size:13px}
+#scores,#takes{flex:1 1 0;min-height:336px;position:relative;overflow:auto;background:#141b1a}
+#scores button,#takes button{padding:15px 18px;grid-template-columns:52px 1fr 76px 68px 18px;font-size:14px;gap:8px}
+#scores code,#takes time{color:var(--amber);font-size:13px}#scores small,#takes small{color:var(--fade);font-size:12px}
+#scores time{font-size:13px}#scores>.note{padding:20px}
+:is(#scores,#takes,#atPoints){scrollbar-width:thin;scrollbar-color:#516b60 #14211e}
+#dubs{display:grid;grid-template-columns:minmax(338px,.73fr) 1.35fr}
+#inputRack{padding-top:16px}
+#drop{display:flex;flex-direction:column;cursor:pointer;padding:21px;margin-inline:16px;border:1px dashed #b0c2b68c;background:#202c29}
+#drop b{font-weight:550;font-size:17px;margin-block:7px}
+#drop :last-child{font-size:13px;color:var(--weak)}#drop:hover,#drop.dropping{background:#344638}
+#drop input,#assign input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+#drop:focus-within,#assign:focus-within{outline:1px solid var(--ice)}
+#loaded{font-weight:530;font-size:14px}#errorMsg p{margin:6px 16px;color:var(--alert);font-size:12px;overflow-wrap:anywhere}
+#takes button{grid-template-columns:40px 47px 1fr 61px;padding-block:12px;font-size:13px}
+#takes code{color:var(--fade)}
+#takes button.has code{color:var(--ice)}#takes button.has code:before{content:'•';margin-right:3px;color:var(--ice)}
+#speak{margin-block:11px;font-size:clamp(21px,2.2vw,31px)}#direction{margin-bottom:16px}
+#assign{cursor:pointer}#uses{margin-left:auto}#uses .tx{color:var(--ice)}#filename{color:var(--fade);overflow-wrap:anywhere;max-width:60%}
+#loLine{margin:12px 0;color:var(--weak);font-size:12.5px}
+.editor .body{flex:1}
+#sound{height:104px;background:#0c1716}
+.trims{gap:15px;margin-top:16px}
+.trims label{font-size:13px;color:var(--weak)}.trims small{color:var(--amber);font-size:12.5px}
+.editor input[type=number]{width:87px;font:13px var(--mono);padding:6px;margin-left:4px;min-height:33px}
+#alignment{width:73px}
+.auditions{margin-top:20px}#handoff{border-top:1px solid var(--hair);border-bottom:none;padding:18px 25px}
+.guide{margin:24px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.guide h4{font-size:14px;color:var(--cream);font-weight:560}
+.guide p{font-size:13px;color:var(--fade);margin-top:6px}
+@media(max-width:1150px){.heard,.body{padding:19px}.following{padding:15px 13px}.panes{grid-template-columns:1.1fr 1.08fr 250px}.cuebar{padding:12px}.rack .cuebar{gap:8px}#scores button{grid-template-columns:37px 1fr 56px 43px 16px;gap:6px;font-size:13px}
+#search{max-width:none}.aFloor .hud{font-size:11px;left:6px}.aFloor .insetBL{bottom:7px}.aFloor .insetTL{top:6px}}
+@media(max-width:950px){.panes{grid-template-columns:1fr 1fr}.following{grid-column:1/-1;border-top:1px solid var(--hair)}#listening{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
+#mixGain{margin-left:auto}#mixGain input{width:67px}
+#dubs{grid-template-columns:1fr}.editor{grid-row:1}#inputRack{border:0;border-top:1px solid var(--hair)}#takes{min-height:222px}
+#bank{grid-template-columns:1fr minmax(310px,.85fr)}#gain{width:69px}
+#scores button{grid-template-columns:37px 1fr 49px 41px;padding-inline:13px}#scores svg{display:none}#scores button time{font-size:11px}.guide{gap:3%}}
+@media(max-width:740px){#bank{grid-template-columns:1fr}.playback{border-right:0;border-bottom:1px solid var(--hair)}#scores{min-height:242px}#scores button{grid-template-columns:42px 1fr 65px 54px}#scores button time{font-size:13px}
+#mixGain{margin-left:0}#playPage{margin-left:auto}.chapter{margin-top:40px}#checkDB{display:none}}
+@media(max-width:620px){.panes,.guide{grid-template-columns:1fr;gap:0}.guide{gap:18px}#listening{grid-template-columns:1fr 1fr;gap:4px}
+#listening button{display:flex;flex-direction:column;gap:5px;padding:8px 5px}
+#listening button > *{align-self:flex-start}#listening code{display:none}
+.following{padding:11px 14px}.aFloor{border:0;min-height:220px}.wave{padding:12px}
+#monitor{width:76px}.wave>.tools{gap:6px}.wave .micro{display:none}#cycle{font-size:12px;padding:8px}
+#graph{height:70px}.cues{gap:6px 12px}
+#bank .body,.editor .body,#places{padding:16px}#atPoints{max-height:77px}#past{font-size:12px}#total{font-size:11px}
+#gain{width:55px}#singlePlay{gap:6px}.trims label{font-size:12.5px}.trims{gap:11px}
+#speak{font-size:21px}#uses{margin:0}#takes button{padding-inline:11px;font-size:12px}.editor input[type=number]{width:77px}
+#loLine label{margin-left:0}#filename{max-width:100%}.editor .auditions{gap:7px}
+#handoff{padding:16px}#token{letter-spacing:0}.editor .cuebar .tools{gap:4px}
+#drop{padding:14px}.audiodesk #sides{flex:1;justify-content:center}}

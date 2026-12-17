@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111918">
+<title>走位检查  ·  十二号站  /  02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/routes.css">
+</head><body class="routes" data-view="走位检查">
+<header class="mast stationHead" id="head"></header>
+<main class="page folio">
+<div class="folioTitle"><div><div class="eyebrow">03　 /　 Sightlines &amp; blocking</div><h1>坐到最边上，还看得见吗？</h1><p>分别坐到七个位置，看同一秒的动作。可以调眼高，转头，或暂时隐去前排同伴。</p></div>
+<div class="tools"><a class="btn" href="../01_剧本/边座复排.pdf" target="_blank">边座复排 <i data-ic="arrow"></i></a><a class="btn" href="十二号站_空间图册_A2.pdf" target="_blank">空间图册 <i data-ic="arrow"></i></a></div></div>
+<div id="sequences"></div>
+<div class="lens" id="sight">
+<section class="stageHouse">
+<div class="tools row topbar"><div class="seg" id="seats"></div>
+<button class="btn compact end" id="company">隐去同伴</button>
+<button class="icon" id="target" aria-label="标出主焦点" title="显示主焦点投影">◎</button>
+<button class="icon minor" data-src-full=".stageHouse" aria-label="全屏"><i data-ic="frame"></i></button></div>
+<div class="vista" id="see"><canvas class="orbit" id="look" aria-label="座位上的三维视野"></canvas>
+<div class="loader">正在读取场景</div>
+<div class="insetTL hud" id="shot"></div><div class="insetBL hud">工作光　/　按住拖动转头</div>
+<div id="point" hidden></div><div class="pins"></div></div>
+<div class="toolbox"><label for="height">眼高</label><b id="readout" class="mono"></b><input id="height" type="range" min="883" max="1938" value="1578" step="1"><button id="zero" class="tx">复原</button>
+<span class="vr"></span><button id="method" class="tx">图册眼高</button><a id="toRel" class="btn compact primary end">从这里联排 <i data-ic="arrow"></i></a></div>
+</section>
+<aside><div class="topbar row"><div id="number" class="seg sm"></div><span class="micro end" id="window"></span></div>
+<div class="mapBox"><canvas id="detail" class="map" aria-label="落点与窗边穿越位置"></canvas><button id="wider" class="insetBR btn compact">看全站</button></div>
+<div class="metrics"></div></aside>
+</div>
+<div class="row lineInfo"><span class="note" id="hint"></span><a id="duet" class="tx end">逐人跟场 <i data-ic="arrow"></i></a><a id="twin" class="tx">看两版预演 <i data-ic="arrow"></i></a></div>
+<section class="prompt"></section>
+<details id="xCheck"><summary>七人场图册读数与当前视点</summary><div class="cScroll"><table><thead><tr><th>位置</th><th>窗边水平</th><th>窗沿竖向</th><th>最近同伴</th><th>至视线</th><th>当前竖向</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">单位为毫米。图册按站姿 1540、坐姿 1195 计算，联排人偶对应 1578、1153。当前竖向按滑块眼高重算。白线终点是设计焦点，图中标记即使被实体遮挡也会出现。平面距离取同伴站位中心到有限视线的最短距离，未扣除体宽、发型、服装与移动误差。可对照<a href="七人眼位复排_A3.pdf" target="_blank" rel="noopener">《七人眼位复排》</a>查看逐人的实体遮挡。此表只供复排。</p></details>
+<div class="chapter" id="transfer"><div><div class="eyebrow">Cast　/　Three routes</div><h2>演员怎么赶到下一扇窗</h2></div><div class="seg" id="scheme"></div></div>
+<div class="move">
+<div id="mapWrap">
+<div class="row topbar"><div class="tools" id="members"></div>
+<select id="length" aria-label="显示路线"><option value="0">全程</option><option value="1">前后 60 秒</option><option value="2">仅此人</option></select></div>
+<canvas id="work" class="map" aria-label="全场走位，场外通道另计"></canvas>
+<div class="toolbox"><button id="run" class="icon primary" aria-label="播放走位"></button><b id="min" class="mono"></b>
+<input id="scroll" type="range" min="0" max="4200" value="1598" step=".1" aria-label="全场复排时间">
+<select id="rate" aria-label="播放倍率"><option>1×</option><option>5×</option><option>15×</option><option selected>60×</option></select></div></div>
+<aside id="walk"><div id="walkhead"></div>
+<div class="nearest"><div class="micro">REVIEW　 /　 最近的三个交会点</div><div id="near"></div>
+<p class="note">按两人所有落脚点分段，求同一秒的最短平面中心距。点行跳到对应时刻，核查身体和手持物。</p></div>
+<div id="backstage" class="note"></div><a class="tx" id="walkRel">打开该走法的完整联排 <i data-ic="arrow"></i></a>
+</aside>
+</div>
+<div class="row lineInfo"><span class="note">实线为已走过的路，虚线为剩余路线。台口以外只标演员通道。图上选人也能切换。</span><a class="tx end" href="../02_时间轴/走位/落脚点.csv" download>落脚点 <i data-ic="download"></i></a></div>
+<div class="chapter"><div><div class="eyebrow">Plan register</div><h2>空间图纸</h2></div><a class="btn" href="AX3_native_mesh.dxf" download>下载立体图块 DXF <i data-ic="download"></i></a></div>
+<div id="drawings"></div></main>
+<footer class="foot" id="foot"></footer>
+<script src="../02_时间轴/production.js"></script>
+<script src="../界面/media.js"></script>
+<script src="../04_Blender/交互/volume.js"></script>
+<script src="../界面/station.js"></script>
+<script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script>
+<script src="../界面/routes.js"></script>
+</body></html>
