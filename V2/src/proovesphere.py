@@ -29,11 +29,26 @@ def compare(root,k,final=False):
     x,y=blur(view).astype('f'),blur(origin).astype('f')
     err=np.mean(np.abs(x-y));corr=float(np.corrcoef(x.flat,y.flat)[0,1])
     point=cv.phaseCorrelate(x,y)[0]
+    # A good global correlation can conceal a bad material on just a hand
+    # or some hair. Compare overlapping windows in the two *original* images.
+    def patches(image):
+        gray=cv.cvtColor(image,cv.COLOR_BGR2GRAY).astype('f')
+        small=cv.resize(cv.GaussianBlur(gray,(11,11),2),None,fx=.25,fy=.25)
+        return cv.boxFilter(small,-1,(6,6))
+    u,v=patches(origin),patches(view)
+    light=np.maximum(u,v)
+    mask=light>8.
+    rel=(np.minimum(u,v)[mask]+4.)/(light[mask]+4.)
+    assert len(rel),k
+    low=float(np.min(rel))
+    mismatch=int(np.sum(rel<.75))
     triple=np.hstack((origin,view))
     cv.imwrite(str(TEMP/'check'/('sph-'+k+'.jpg')),triple,[cv.IMWRITE_JPEG_QUALITY,94])
-    print(k,round(corr,5),round(err,4),np.round(point,3).tolist(),flush=True)
-    if final:assert corr>.94 and err<8.
-    return [k,meta['frame'],im.shape[1],im.shape[0],round(corr,6),round(float(err),5)]
+    print(k,round(corr,5),round(err,4),np.round(point,3).tolist(),len(rel),round(low,4),mismatch,flush=True)
+    if final:
+        assert corr>.94 and err<8.,(k,corr,err)
+        assert mismatch==0,(k,low,mismatch)
+    return [k,meta['frame'],im.shape[1],im.shape[0],round(corr,6),round(float(err),5),len(rel),round(low,5),mismatch]
 if __name__=='__main__':
     final='final'in sys.argv
     root=TEMP/('sphere'if final else'spinproof')
@@ -44,4 +59,4 @@ if __name__=='__main__':
     if final:
         assert len(stats)==16
         with (P/'全景同帧复核.csv').open('w',newline='',encoding='utf-8-sig')as f:
-            step=csv.writer(f);step.writerow(['场景','源帧 1','宽','高','下采样亮度相关系数','平均亮度绝对差 / 255']);step.writerows(stats)
+            step=csv.writer(f);step.writerow(['场景','源帧 1','宽','高','下采样亮度相关系数','平均亮度绝对差 / 255','局部检查窗数','最小相对亮度比','比值低于 0.75 的窗数']);step.writerows(stats)

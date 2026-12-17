@@ -1,7 +1,9 @@
 const {run,check,assert,out,wait}=require('./proofsites.cjs');
 const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');
 const user=path.resolve(out,'../合作演示'),staged=process.argv.includes('test');
-const home=staged?path.resolve(check,'demo/合作演示'):user;
+const detached=process.argv.includes('archive');
+const home=detached?path.resolve(check,'合作放映_第二版'):staged?path.resolve(check,'demo/合作演示'):user;
+const needsShare=detached||staged||!fs.existsSync(path.join(home,'十二号站_合作伙伴介绍.mp4'));
 if(staged)for(let file of ['index.html','放映封面.jpg'])fs.copyFileSync(path.join(user,file),path.join(home,file));
 const starts=[0,24,204,216,235,240,252,258,264,274,280,291,307,320,324,326,328,330,332];
 async function watch(b,w,h,share=false){
@@ -12,7 +14,8 @@ async function watch(b,w,h,share=false){
     if(!err.includes('ERR_ABORTED')&&!(share&&decodeURI(r.url()).endsWith('介绍.mp4')))issues.push(err+' '+decodeURI(r.url()).split('/').pop())});
  const url=pathToFileURL(path.join(home,'index.html')).href;
  const click=s=>page.locator(s).click({timeout:8000});
- const load=()=>page.waitForFunction(()=>document.querySelector('video').duration>=359.95&&document.body.hasAttribute('data-found'));
+ const load=()=>page.waitForFunction(solo=>document.querySelector('video').duration>=359.95&&
+    (solo?!document.body.hasAttribute('data-found'):document.body.hasAttribute('data-found')),detached);
  await page.goto(url);await load();
  const snap=q=>page.screenshot({path:path.join(check,'watch'+w+'_'+q+'.jpg'),type:'jpeg',quality:90});
  await snap('first');
@@ -31,7 +34,8 @@ async function watch(b,w,h,share=false){
     const [n,s,paused,x,z]=await read();
     assert.equal(n,j+1);assert(z<=x+1);
     const target=await page.locator('#ref').getAttribute('href');
-    if(!staged)assert(fs.existsSync(path.resolve(user,target.split('#')[0])),target);
+    if(detached)assert(!await page.locator('#ref').isVisible());
+    else if(!staged)assert(fs.existsSync(path.resolve(user,target.split('#')[0])),target);
     if(j===6)await snap('middle')
  }
  await click('#prev');await click('#repeat');await wait(2290);
@@ -43,4 +47,4 @@ async function watch(b,w,h,share=false){
  assert.equal((await read())[0],9);assert.equal(issues.length,0,JSON.stringify(issues));
  console.log('Screening',w,file,issues.length,staged?'test':'actual','PASS');await page.close()
 }
-run(async b=>{for(let [w,h]of [[1440,916],[390,844],[320,710]])await watch(b,w,h,staged)}).catch(e=>{console.log(e.stack);process.exitCode=1})
+run(async b=>{for(let [w,h]of [[1440,916],[390,844],[320,710]])await watch(b,w,h,needsShare)}).catch(e=>{console.log(e.stack);process.exitCode=1})

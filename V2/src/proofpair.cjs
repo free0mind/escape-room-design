@@ -5,13 +5,20 @@ for(let w of [1440,390]){
  const {p,snap,input,press,finish}=await checkPage(b,'pair',w,w<500?844:952,'#id=7','mirror'+w);
  await p.waitForFunction(()=>window.Pair&&day.readyState>=2&&night.readyState>=2);
  await press('#proof');await snap('main','#theatre');
- await press('#play');await wait(570);
+ // Check media time rather than counting wall time spent buffering a seek.
+ // Start sampling only after BOTH decoders have advanced through the cue.
+ const advance=async(seconds,minimum)=>{
+    await p.waitForFunction(()=>[day,night].every(x=>!x.seeking&&x.readyState>=2),null,{timeout:8000});
+    await press('#play');await wait(minimum);
+    await p.waitForFunction(t=>[day,night].every(x=>!x.paused&&x.currentTime>t),seconds,{timeout:5000})
+ };
+ await advance(7.04,570);
  const codes=()=>p.evaluate(()=>[day.currentTime,night.currentTime,day.muted,night.muted,Pair.get()]);
  let [u,z]=await codes();console.log('CLOCK',u,z);assert(Math.abs(u-z)<.19&&u>7);
  await press('#play');await press('#minus');await press('#plus');
  await press('#formats [data-value=shadow]');await snap('dark','#theatre');
  await press('#fork');await press('#ear button:last-child');await input('#slider',145);await snap('pair','#theatre');
- await press('#play');await wait(775);let [a,d,e,f]=await codes();
+ await advance(6.58,775);let [a,d,e,f]=await codes();
  console.log('CROSS',a,d,e,f);assert(e&&!f&&Math.abs(a-d)<.19&&a>6.12);
  await press('#play');
  await press('#strip button');await snap('note','.caption',190);

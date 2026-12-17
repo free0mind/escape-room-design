@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111918">
+<title>听排与录制  ·  十二号站  /  02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/audiodesk.css">
+</head><body class="audiodesk" data-view="听排与录制">
+<header class="mast stationHead" id="head"></header>
+<main class="page folio">
+<div class="folioTitle"><div><div class="eyebrow">06　 /　 Sound department</div><h1>戴上耳机，坐到窗前</h1>
+<p>A 路跟随 P1，B 路跟随 P4。两路声场独立，切换时保持场内时间。配乐、底噪和拟音已混入，演员对白看提示，录音可本地补入。</p></div>
+<div class="tools"><a class="btn" href="#fx">声音库 ↓</a><a class="btn" href="#studio">主条录制 ↓</a></div></div>
+<section id="mix">
+<div class="cuebar"><div class="seg" id="sides"><button data-value="A">A　洗印室</button><button data-value="B">B　病房</button></div>
+<div class="tools"><span class="micro" id="checkDB"></span><a id="download" class="tx" download>整轨 M4A <i data-ic="download"></i></a>
+<a id="captions" class="tx" download>对白 VTT <i data-ic="download"></i></a></div></div>
+<div class="panes">
+<div class="heard">
+ <div class="eyebrow" id="thisID"></div><h2 id="now"></h2>
+ <p id="sceneDesc"></p>
+ <div class="spoken"><div class="micro" id="actor"></div><p id="dialogue"></p></div>
+ <div id="score" class="row"></div>
+</div>
+<div class="aFloor"><canvas class="map" id="floor" aria-label="主声点与听者位置"></canvas><div class="hud insetTL" id="where"></div><div class="hud insetBL" id="headset"></div></div>
+<div class="following"><div class="micro">FOLEY　 /　 临近拟音</div><div id="listening"></div></div>
+</div>
+<div class="wave"><canvas id="graph" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="4200" aria-label="听排进度"></canvas>
+<div class="tools">
+<button class="icon primary" id="go" aria-label="播放听排"></button>
+<button class="icon minor" id="back" aria-label="前一场"><i data-ic="left"></i></button>
+<input aria-label="定位 分秒" type="text" id="jump" value="26:38" class="mono" inputmode="text"><small class="micro">/　70:00</small>
+<button class="icon minor" id="next" aria-label="后一场"><i data-ic="right"></i></button>
+<button class="btn compact" id="cycle" title="循环这一段"><i data-ic="repeat"></i> 本段</button>
+<span class="end tools" id="mixGain"><label for="monitor" aria-label="声音"><i data-ic="volume"></i></label><input type="range" min="0" max="1" step=".01" value=".52" id="monitor" aria-label="听排音量"></span>
+<a class="btn compact" id="playPage">全场联排 <i data-ic="arrow"></i></a>
+</div>
+</div>
+</section>
+<div class="row cues" id="chapters"></div>
+<div class="chapter" id="fx"><div><div class="eyebrow">Sound library　 /　 48 kHz</div><h2>从一声衣扣，到完整配乐</h2></div>
+<div class="tools"><a href="配乐/曲目表.csv" class="tx" download>曲目与速度 <i data-ic="download"></i></a><a href="声场/录音与声库.json" download class="tx">声库数据 <i data-ic="download"></i></a></div></div>
+<section id="bank">
+<article class="playback">
+<div class="cuebar"><div class="eyebrow" id="cueName"></div><a id="sourceFile" class="tx" download>下载原音 <i data-ic="download"></i></a></div>
+<div class="body"><h2 id="effect"></h2><p id="fxDesc"></p><div id="alternatives" class="row"></div>
+<canvas id="strip" tabindex="0" role="slider" aria-label="单条进度" aria-valuemin="0"></canvas>
+<div class="tools" id="singlePlay"><button class="icon primary" id="solo"></button><time id="past"></time><small id="total"></small>
+<input type="range" max="1" min="0" step=".01" value=".58" id="gain" aria-label="单条音量" class="end"><button class="icon minor" id="repeat" aria-label="单条循环"><i data-ic="repeat"></i></button></div>
+</div>
+<div id="places"><h4>放回现场听</h4><div class="note" id="placeHelp"></div><div id="atPoints"></div></div>
+</article>
+<div class="rack"><div class="cuebar">
+<div id="catalog" class="seg sm"><button data-value="F">拟音 40</button><button data-value="M">配乐 9</button><button data-value="S">影片 3</button></div>
+<input type="search" id="search" placeholder="名称或编号" aria-label="搜索音色">
+</div><div id="scores"></div></div>
+</section>
+<div class="chapter" id="studio"><div><div class="eyebrow">Voice booth　/　14 originals　 ·　 18 cues</div><h2>给旧录音补上人声</h2></div>
+<div class="tools"><a href="../01_剧本/画外音录制本.pdf" class="btn" target="_blank">录制本 <i data-ic="arrow"></i></a><a href="声场/人声回填.csv" class="tx" download>声音落点 <i data-ic="download"></i></a></div></div>
+<section id="dubs">
+<div id="inputRack">
+<label id="drop"><input type="file" accept="audio/*,.json" multiple id="upload"><span class="eyebrow">只在本机试听</span>
+<b>点选或拖入主录音</b><span>以 R01 等主条编号开头，支持多选。也可以带上 cuts.json。</span></label>
+<div class="cuebar"><b id="loaded"></b><button id="clear" class="tx">清空</button></div>
+<div id="errorMsg"></div><div id="takes"></div>
+</div>
+<article class="editor">
+<div class="cuebar"><div class="eyebrow" id="token"></div><div class="tools"><button id="earlier" class="icon minor" aria-label="前一条"><i data-ic="left"></i></button><button id="later" class="icon minor" aria-label="下一条"><i data-ic="right"></i></button></div></div>
+<div class="body"><div id="lineID" class="note"></div>
+<h3 id="speak"></h3><p id="direction"></p>
+<div class="row"><label class="btn compact" id="assign"><input id="file" accept="audio/*" type="file"><span></span><i data-ic="plus"></i></label>
+<button id="delete" class="tx">移除原条</button><span id="uses" class="tools"></span></div>
+<div class="row" id="loLine"><span id="filename"></span><label class="end" for="alignment">去掉片头空白 <input type="number" id="alignment" step=".01" min="0" value="0"> 秒</label></div>
+<canvas id="sound" aria-label="主条录音，拖动两端选择所需片段"></canvas>
+<div class="row trims"><label for="start">起点 <input id="start" type="number" min="0" step=".001"></label>
+<label for="end">止点 <input type="number" id="end" step=".001"></label><small id="timing"></small><button id="default" class="tx end">还原剪点</button></div>
+<div class="row auditions"><button class="btn compact light" id="sample"><i data-ic="play"></i> 单听</button>
+<button class="btn compact" id="mixplay"><i data-ic="play"></i> 放进场景</button><button id="reset" class="btn compact">停止</button><span id="air" class="note"></span></div>
+</div>
+<div class="cuebar" id="handoff"><button class="btn primary" id="bundle">导出录音包 <i data-ic="download"></i></button><button class="tx" id="cuts">只存剪点 <i data-ic="download"></i></button></div>
+</article>
+</section>
+<div class="guide">
+<div><h4>先对齐主条</h4><p>14 条原音对应 18 个声点。把一条原音载入后，相关复用段随之可听。用片头空白把第一句对齐。左右拖动剪点只改选段，不改母带。短录音以实际长度为限。</p></div>
+<div><h4>再放回现场</h4><p>“放进场景”从台词前两秒播到结束后两秒。仅试听未处理人声的节奏。正式录音需要另做音色、方位和真实现场的响度复核。</p></div>
+<div><h4>离开前先导出</h4><p>网页不会上传或留存录音。录音包包含去掉片头空白、按主条时长截取的单声道 WAV 和剪点。解压后全选这两类文件，拖入联排页或本页即可复用。</p></div>
+</div></main>
+<footer class="foot" id="foot"></footer>
+<script src="../02_时间轴/production.js"></script>
+<script src="../界面/media.js"></script>
+<script src="../04_Blender/交互/volume.js"></script>
+<script src="../界面/station.js"></script>
+<script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script>
+<script src="../界面/transport.js"></script>
+<script src="../界面/takepack.js"></script>
+<script src="../界面/audiodesk.js"></script>
+</body></html>

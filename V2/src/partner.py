@@ -472,9 +472,22 @@ def splice():
     manifest.write_text('ffconcat version 1.0\n'+''.join("file '"+p.as_posix()+"'\nduration "+str(d)+"\n"for p,d in [(E1,24),(FILM,180),(E2,156)]))
     meta=infofile('agency','十二号站 · 合作伙伴演示','完整三分钟介绍与离线总览导览。视频包含完整剧情，所有演出均为数字预演。',[(t,s)for t,s,v in PICKS],360)
     tmp=ED/'360.mp4'
-    sp.run(command(['-y','-f','concat','-safe','0','-i',str(manifest),'-i',str(wave),'-i',str(meta),'-map','0:v','-map','1:a','-map_metadata','2','-map_chapters','2','-c:v','copy','-ar','48000','-c:a','aac','-b:a','192k','-movflags','faststart',str(tmp)]),check=True)
+    # The discarded source AAC has a 1024-sample priming packet. Concat
+    # reports a negative container start time, although video starts at 0.
+    # Preserve the native video PTS and align it with the new PCM mix.
+    sp.run(command(['-y','-copyts','-f','concat','-safe','0','-i',str(manifest),'-i',str(wave),'-i',str(meta),'-map','0:v','-map','1:a','-map_metadata','2','-map_chapters','2','-c:v','copy','-ar','48000','-c:a','aac','-b:a','192k','-movflags','faststart',str(tmp)]),check=True)
     test(tmp,8640)
+    check_origin(tmp)
     tmp.replace(HD)
+def check_origin(p):
+    from fractions import Fraction
+    s=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']
+    av={f['codec_type']:f for f in s if f['codec_type']in ('audio','video')}
+    assert len(av)==2 and all(int(f['start_pts'])==0 for f in av.values()),p
+    base=Fraction(av['video']['time_base'])
+    raw=sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','packet=pts','-of','csv=p=0',str(p)])
+    pts=sorted(int(line.split(b',')[0])for line in raw.splitlines()if line)
+    assert len(pts)==8640 and all(t*base==Fraction(j,24)for j,t in enumerate(pts)),p
 def packet_hash(p,at,d):
     # compare decoded pictures, independent of container headers and B-frame order
     lines=sp.check_output(command(['-ss',str(at),'-i',str(p),'-t',str(d),'-an','-pix_fmt','yuv420p','-threads','2','-f','framemd5','-'])).decode().splitlines()
@@ -486,6 +499,7 @@ def verify():
     notes=[['项目','实测'],['介绍片 4320 帧在高清版里逐帧相同','是']]
     for p in [HD,SEND]:
         size=test(p,8640)
+        check_origin(p)
         st=json.loads(sp.check_output(['ffprobe','-v','error','-show_chapters','-of','json',str(p)]))
         assert [(round(float(x['start_time'])),x['tags']['title'])for x in st['chapters']]==[(t,s)for t,s,v in PICKS]
         q=read_audio(p,231,14)
@@ -493,7 +507,7 @@ def verify():
         assert q.shape==ref.shape
         corr=np.corrcoef(q.reshape(-1),ref.reshape(-1))[0,1]
         assert corr>.91,corr
-        notes+=[[p.name+' · 章节',len(st['chapters'])],[p.name+' · 帧数',8640],[p.name+' · A 路相关系数',round(corr,5)],[p.name+' · 字节',size]]
+        notes+=[[p.name+' · 章节',len(st['chapters'])],[p.name+' · 帧数',8640],[p.name+' · 音画起点与逐帧时标','均从零开始，24 帧/秒'],[p.name+' · A 路相关系数',round(corr,5)],[p.name+' · 字节',size]]
     totalrows=ledgerboard()[1];display=defaultdict(int)
     for i in range(484):
         y,j,n=scroll_y(totalrows,i)

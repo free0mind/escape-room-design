@@ -5,6 +5,10 @@ const href=(s,params='')=>pathToFileURL(path.join(out,names[s])).toString()+para
 const wait=n=>new Promise(res=>setTimeout(res,n));
 const options={headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--disable-background-networking','--disable-sync','--no-first-run','--enable-unsafe-swiftshader','--allow-file-access-from-files']};
 options.args.pop(); // same file permissions as the desktop reader
+// Let the headless browser advance its media clock without opening an
+// output device. A sleeping Mac may have no active audio endpoint. Video
+// playback, seeking, muting and the full audio decode are still tested.
+options.args.push('--disable-audio-output');
 async function checkPage(b,s,width=1440,height=910,params='',mark=s){
  let errors=[],reports=[],p=await b.newPage({viewport:{width,height},offline:true,reducedMotion:'reduce'});
  const capture=m=>{errors.push(m);console.log('ERROR',m)};

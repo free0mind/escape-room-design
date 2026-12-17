@@ -267,11 +267,39 @@ def video():
         totals[p.relative_to(OUT).parts[0]]+=dt*fps;counts[p.relative_to(OUT).parts[0]]+=1
     for poster in ('A_铝罐.png','B_镜头里的人.png'):
         with Image.open(D['07']/poster)as im:assert im.size==(1024,1536)
+    cert={}
     if release:
-        assert len(rows(P/'全景同帧复核.csv'))==16
-        assert len(rows(D['08']/'逐帧复核.csv'))==16
+        pair=rows(P/'全景同帧复核.csv',16)
+        frames=rows(D['08']/'逐帧复核.csv',16)
+        tables=rows(D['08']/'镜头表.csv',8)
+        views=rows(P/'全景相机.csv',8)
+        keys={x+str(i)for i in range(1,9)for x in 'BD'}
+        assert {row['场景']for row in pair}==keys
+        assert {row['版本']+row['编号']for row in frames}==keys
+        for f in frames:
+            idx=int(f['编号'])-1
+            film=D['08']/tables[idx]['检视'if f['版本']=='B'else'压光']
+            assert int(f['帧数'])==240 and int(f['字节'])==film.stat().st_size
+        for f in pair:
+            idx=int(f['场景'][1:])-1
+            assert f['源帧 1']==views[idx]['源帧 1']
+            assert (int(f['宽']),int(f['高']))==(4096,2048)
+            assert int(f['局部检查窗数'])>0 and int(f['比值低于 0.75 的窗数'])==0
+        vertical=rows(D['09']/'竖屏取景复核.csv',480)
+        shots=rows(D['07']/'先导片摄影表.csv',7)
+        assert len({int(f['先导片帧 0'])for f in vertical})==480
+        for shot in shots:
+            take=[f for f in vertical if f['机位']==shot['机位']]
+            assert len(take)==int(shot['帧数'])
+            for i,f in enumerate(take):
+                assert int(f['原工程帧 1'])==int(shot['镜头首帧 1'])+i
+                assert int(f['先导片帧 0'])==int(shot['成片入帧 0'])+i
+                assert int(f['共视采样点'])>50000 and float(f['平均灰度差'])<5
         assert len(PdfReader(P/'十二号站_模型摄影集.pdf').pages)==28
-    emit('影片',dict(片数=len(files),整片解码=decode,逐区片数=dict(counts),逐区总帧=dict(totals),已制海报=2))
+        cert=dict(玩家影片帧数=sum(int(x['帧数'])for x in frames),
+                  全景与原片对照=len(pair),全景局部检查窗数=sum(int(x['局部检查窗数'])for x in pair),
+                  竖屏机位=len(shots),竖屏与原片对照帧数=len(vertical))
+    emit('影片',dict(片数=len(files),整片解码=decode,逐区片数=dict(counts),逐区总帧=dict(totals),已制海报=2,**cert))
 def check():
     todo=[k for k in ('textplot','geometry','cad','equipment','sound','video')if k in sys.argv]
     STATS['范围']='校对交付文件与数字模型。桌面试走、图形和信号检查不能替代真人试排、工程审查或场地验收。'

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#101a19">
+<title>逐人跟场　/　十二号站 · 02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/walkthrough.css">
+</head><body class="watchhouse" data-view="逐人跟场">
+<header class="mast"><div class="page navrow">
+<div data-logo></div><b class="barTitle">逐人跟场</b><span class="eyebrow">Two seats　 /　 02</span>
+<div class="tools end"><a class="tx min" href="../03_CAD/走位检查.html">站位检查</a><a class="tx min" href="玩家眼位全景.html">眼位全景</a>
+<a class="btn compact" id="desk" href="../02_时间轴/全场联排.html">同秒联排 <i data-ic="arrow"></i></a></div>
+</div></header>
+<main class="page eyes">
+<div class="row toplens"><div><h1>同一秒，两双眼睛</h1>
+<p class="note" id="prompt">选择两个位置，或交换左右视角。拖动画面转头，双击回正。</p></div>
+<div class="tools">
+<select id="castSize" aria-label="观众人数"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option></select>
+<select id="path" aria-label="演员后台路线"><option>贯通</option><option>北侧</option><option>内循环</option></select>
+<button id="crowd" class="btn compact">隐去同伴</button><button id="swap" class="btn compact">左右交换</button></div></div>
+<div class="set" id="deck"></div>
+<section class="pin">
+<div class="railLine">
+<form id="jump" class="row"><input id="num" inputmode="decimal" aria-label="场内时钟，输入分秒后按回车" value="26:44.5" spellcheck="false"><button class="icon" title="跳转" aria-label="跳转"><i data-ic="next"></i></button></form>
+<div class="bigBar">
+<div id="cueStrip"><span>入场</span><span class="f2">19:30　分队</span><span class="f3">31:30　合流</span><span class="f4">65:30　尾声</span><span>70:00</span></div>
+<div id="shell"><div id="splitZone"></div><div id="ticks"></div><input type="range" id="whole" min="0" max="4200" step="0.005" aria-label="整场时间轴"></div>
+</div>
+<div class="vernier"><div class="pair"><span>本段</span><span id="tempo"></span></div>
+<input id="fine" type="range" min="0" max="10" step="0.01" aria-label="本段时间微调"></div>
+</div>
+<div class="row leading">
+<div class="tools"><button class="btn compact primary" id="run" aria-label="播放或暂停">播放</button>
+<button class="icon" id="prev" aria-label="上段" title="上段"><i data-ic="back"></i></button><button class="icon" id="after" aria-label="下段" title="下段"><i data-ic="jump"></i></button>
+<select id="rate" aria-label="速度"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="8">8×</option><option value="30">30×</option><option value="60">60×</option></select>
+<button id="repeat" class="btn compact">循环本段</button></div>
+<div class="tools">
+<div class="seg" id="listen"><button data-value="off">静音</button><button data-value="A">听 A 路</button><button data-value="B">听 B 路</button></div>
+<span class="small" id="state" role="status"></span></div></div>
+</section>
+<section class="tools caller"><span class="eyebrow">定位</span>
+<button data-go="1155">分开前</button><button data-go="1315">两间屋</button><button data-go="1598">同时亮相</button><button data-go="1875">走向合流</button>
+<button data-go="2066">回风窗</button><button data-go="2079">半截灰巾</button><button data-go="2469">背对着我们</button><button data-go="3072">认人</button><button data-go="3550">隔窗</button><button data-go="3930">无声尾声</button></section>
+<div class="refs">
+<section><div class="pair"><b>七人路径</b><span class="small">点学生换入左画面，单人看时换入当前画面</span></div><canvas id="plan" aria-label="俯视位置，点学生圆标选择跟随的座位"></canvas></section>
+<div id="content"></div>
+</div>
+<details id="tip"><summary>跟场怎么看</summary>
+<p>默认停在 26:44，西边是洗印室，东边是隔离病房。两边一直共用一个时钟。拖动时间条能同时看见两边走向哪里。双击某一边的画面可回到默认视线。单独跟人可点画面上方的放大键。</p>
+<p>分路段为 19:30 至 31:30。A 路从 P1 至 P3 选，B 路从 P4 至 P7 选。调整人数后，两边都保留至少两个位置。两个镜头也可选同一人，一边看工作光，一边看压光。要听音乐和环境声，请切回 1×。换页后声音不会自动打开。</p>
+<p>预演用眼位、落脚点、八段骨骼动作和录像小样拼成。两边始终按所选站位取景，同伴有可能遮住表演。原生摄影、工作光和游戏压光的差别可在<a class="tx" href="../08_预演/两版对照.html">两版对照</a>中查看。65:30 后观众都看同一段无声回望。</p>
+</details>
+</main><footer id="foot" class="foot"></footer>
+<script src="../02_时间轴/production.js"></script><script src="../界面/media.js"></script>
+<script src="交互/volume.js"></script><script src="交互/灰巾.js"></script><script src="../界面/station.js"></script><script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script><script src="../界面/transport.js"></script><script src="../界面/optics.js"></script>
+<script src="../界面/walkthrough.js"></script>
+</body></html>

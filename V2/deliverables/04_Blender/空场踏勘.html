@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>空场踏勘　/　十二号站 · 02</title>
+<link rel="icon" href="../界面/sign.svg">
+<link rel="stylesheet" href="../界面/common.css"><link rel="stylesheet" href="../界面/scout.css">
+</head><body>
+<main id="hall">
+<header class="scoutTop">
+<a href="../index.html#stage" class="seal" title="返回总览"><img src="../界面/sign.svg" alt=""><span>十二号站</span></a>
+<h1>空场踏勘</h1><span class="code">SET SURVEY &nbsp; / &nbsp; 02</span>
+<nav><a href="三维图鉴.html">三维图鉴</a><a href="玩家眼位全景.html">眼位全景</a><a href="逐人跟场.html">逐人跟场</a><a href="../index.html">总览 ↗</a></nav>
+</header>
+<section id="look" role="region" aria-label="三维空场观察窗">
+<div id="frame" tabindex="0" aria-label="拖动观察，点地移动，WASD 行走，方向键转头。"></div>
+<div id="status"><img src="场景图/01_候车室_检视.jpg" alt=""><div><b id="loadmsg">正在装入空场模型</b><a href="空场摄影_60秒.mp4">直接看空场影片　↗</a></div></div>
+<div class="toolsTop">
+<button id="place" title="看地图"><span class="lozenge" id="wing">H</span><span id="placeName">候车室</span><span class="wedge">⌄</span></button>
+<div class="lights" aria-label="看景照明"><button data-light="0" aria-pressed="true">置景光</button><button data-light="1">手电</button><button data-light="2">素模</button></div>
+<button id="full" title="沉浸查看 F" aria-label="切换沉浸查看"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div class="reticle"></div>
+<div id="tip" role="status" hidden></div>
+<div id="joy" aria-label="前后左右移动" title="前后左右移动"><b></b><i></i></div>
+<button id="pauseWalk" hidden>停下</button>
+<div id="found" hidden>
+<div><small id="code"></small><strong id="identity"></strong></div>
+<a id="objectCard" href="三维图鉴.html" target="_blank" rel="noopener">单独看 ↗</a>
+<button id="closeCard" aria-label="关闭物件卡">×</button>
+</div>
+<div class="lens"><button id="magnify" title="局部放大 Z">1×</button><button id="height" title="切换俯身与站姿 C">俯身</button><button id="centre" title="回到最近看景点 R">回位</button></div>
+<div id="railInfo"><span id="coord"></span><span id="bearing"></span><span id="eye"></span></div>
+</section>
+<button id="curtain" hidden aria-label="收起地图"></button>
+<aside id="side">
+<div class="sectionHead"><b>空场地图</b><span>15 × 10 m　↑ 北</span><button class="closeMap" aria-label="收起地图">×</button></div>
+<div class="mapbox">
+<canvas id="map" width="750" height="500" aria-label="点击地面位置寻路"></canvas></div>
+<div class="mapNote"><span>点地行走</span><span>点击下方地名换位</span></div>
+<section id="spots" aria-label="九个看景点"></section>
+<div class="mapActions"><button id="back" aria-label="上一个看景点">←</button><button id="follow">沿路走到下一处</button><button id="next" aria-label="下一个看景点">→</button></div>
+<p class="caution">看景时收起井帘，机关停在初位。此处的手电与置景光只用于看模型，演出压光见<a href="../08_预演/两版对照.html#grade=dark">玩家预演 ↗</a></p>
+</aside>
+<footer>
+<span class="deskKeys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动　 <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 转头　 <kbd>L</kbd> 灯光</span>
+<span class="directions">拖动画面转头　·　点地行走　·　点物件查编号</span>
+<button id="help">操作说明 <b>?</b></button>
+</footer>
+</main>
+<dialog id="manual"><div>
+<div class="sectionHead"><b>怎么走一遍空场</b><button id="closeHelp" aria-label="关闭操作说明">×</button></div>
+<p>按住左下圆盘移动。另一只手拖动画面调整视线。用鼠标时可以点地面走过去，或按住 W、A、S、D 边走边看。方向键转头。</p>
+<p>点墙上的物件或桌面陈设，看看它的编号。带「单独看」的物件可以另开图鉴旋转检查。滚轮或 1× 可放大细节。按 C 降低眼位，按 L 依次切换照明与素模。</p>
+<p>点左上角地名打开地图。点地图上的地面或「沿路走」可顺着空场走到目标位置。走动中可随时用圆盘、停下键或 Esc 中断。点地名列表可直接换位。按 R 回最近的看景点，按 F 收起侧栏。</p>
+<p class="caution">模型中的转角与道具按实物比例布置。此页只模拟空场观察相机，行走范围与眼位不能用来计算现场通行能力或消防净宽。体验光请看单独的玩家预演。</p>
+</div></dialog>
+<script src="交互/踏勘.js"></script><script src="../界面/scoutlight.js"></script>
+<script src="交互/volume.js"></script><script src="../界面/scout.js"></script>
+</body></html>

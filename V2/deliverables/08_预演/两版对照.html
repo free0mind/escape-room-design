@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111918">
+<title>两版对照  ·  十二号站  /  02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/contrast.css">
+</head><body class="contrast" data-view="两版对照">
+<header class="mast stationHead" id="head"></header>
+<main class="page folio">
+<div class="folioTitle"><div><div class="eyebrow">08　/　 Player perspective</div><h1>灯收下去，留下哪个动作？</h1><p>同一条摄影机轨迹，分别用工作光和演出光渲染。拖动分界线，或一次只看一版。每段十秒，声音取自相应支线。</p></div><a class="btn" href="镜头表.csv" download>镜头表 <i data-ic="download"></i></a></div>
+<section id="theatre">
+<div class="pair upper"><div class="tools"><div class="seg" id="formats">
+<button data-value="wipe">划像</button><button data-value="light">工作光</button><button data-value="shadow">演出光</button><button data-value="sides">并排</button>
+</div><button id="fork" class="tx">26:38　A / B 同看</button></div>
+<span class="tools"><span id="wall" class="mono"></span><button class="icon minor" data-src-full="#theatre" aria-label="放映全屏"><i data-ic="frame"></i></button></span></div>
+<div class="projection">
+<div class="prosc"><div id="picture">
+<div class="screenA"><video playsinline preload="auto" id="day" aria-label="工作光版"></video><span class="edge" id="dayLabel">工作光</span></div>
+<div class="screenB"><video muted playsinline preload="auto" id="night" aria-label="演出光版"></video><span class="edge" id="nightLabel">演出光</span></div>
+<div id="blade" tabindex="0" role="slider" aria-label="明暗划像分界" aria-valuemin="0" aria-valuemax="100"><b>‹　›</b></div>
+<button id="central" aria-label="播放" class="icon round primary"><i data-ic="play"></i></button>
+<p id="warning" hidden></p>
+</div></div>
+<div class="rail" id="shuttle"><button id="play" class="icon primary"></button>
+<button id="minus" class="icon minor" aria-label="前一帧" title="后退 1 帧"><i data-ic="left"></i></button>
+<button id="plus" class="icon minor" aria-label="后一帧" title="前进 1 帧"><i data-ic="right"></i></button>
+<div class="flex"><input type="range" min="0" max="239" step="1" id="slider" aria-label="定位画面"><button id="proof" title="跳到视线检查帧" aria-label="跳到视线检查帧"></button></div>
+<output id="tc"></output>
+<button class="icon minor" id="loop" title="循环本段" aria-label="循环本段"><i data-ic="repeat"></i></button>
+<select id="rate" aria-label="播放速度"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select>
+<button class="icon minor" id="sound" aria-label="声音"></button></div>
+<div id="forkBar" hidden class="tools"><span class="note">同一秒的两扇窗</span><div class="seg sm" id="forkLight"><button data-value="bright">工作光</button><button data-value="dark">演出光</button></div><div class="seg sm" id="ear"><button data-value="3">听 A 路</button><button data-value="4">听 B 路</button></div></div>
+</div><div id="strip"></div>
+</section>
+<section class="caption"><div><div id="meta" class="eyebrow"></div><h2 id="name"></h2><p class="text" id="summary"></p><div id="downloads" class="row"></div></div>
+<div id="review"></div></section>
+<div class="note endnote">三维镜头用于排演。演出光的可读性受屏幕、环境光和编码影响，不能换算为现场照度。片中未灌录真人台词。左右箭头逐帧，空格播放。</div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="../02_时间轴/production.js"></script>
+<script src="../界面/media.js"></script>
+<script src="../04_Blender/交互/volume.js"></script>
+<script src="../界面/station.js"></script>
+<script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script>
+<script src="../界面/contrast.js"></script>
+</body></html>

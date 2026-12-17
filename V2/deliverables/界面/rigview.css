@@ -1,0 +1,6 @@
+.rig{border:1px solid var(--hair);background:#131b1a}.rig .spin{height:clamp(320px,34vw,580px)}.rig .insetTR{pointer-events:auto}
+.rkPanel{padding:0 16px 15px;border-top:1px solid var(--hair);background:#141d1b}
+.rkModes{display:grid;grid-template-columns:43fr 136fr 240fr 59fr 2fr;margin:0 46px 10px 48px}.rkModes button{color:var(--fade);display:block;font-size:12px;white-space:nowrap;text-align:left;position:relative;padding:10px 0 0 8px}
+.rkModes button:before{height:17px;width:1px;content:"";background:var(--hair);position:absolute;left:0;top:0}.rkModes .active{color:var(--alert)}.rkModes .active:before{background:var(--alert)}
+.rkFrame,.rkValue{font-size:12px}.rkFrame{color:var(--weak)}.rkValue{color:#c7ebe0;letter-spacing:0}.rkZoom.seg{background:#0f1716cb}.rkZoom.seg>*{padding:4px 9px}
+@media(max-width:780px){.rig .spin{height:clamp(258px,66vw,415px)}.rkPanel{padding:0 9px 10px}.rkModes{margin-left:44px;margin-right:33px;grid-template-columns:18% 27% 38% 17% 0}.rkFrame{font-size:10.5px}.rkZoom.seg>*{font-size:11.5px;padding:4px 7px}.rkModes button{font-size:11.5px}.rkModes button:before{height:11px}}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-book="sub"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111918">
+<title>全场联排  ·  十二号站  /  02</title>
+<link rel="icon" href="../界面/sign.svg"><link rel="stylesheet" href="../界面/common.css">
+<link rel="stylesheet" href="../界面/rehearse.css">
+</head><body class="rehearse" data-view="全场联排">
+<header class="mast stationHead" id="head"></header>
+<main class="page desk">
+<section id="rehearsal">
+<div class="cueHeader"><div class="chapter">
+<div class="lineA"><span id="sceneId" class="eyebrow"></span><span id="chapter" class="micro"></span><span id="clockWindow" class="micro"></span></div>
+<h1 id="cueTitle">一场七十分钟的演出</h1></div>
+<div class="tools switches">
+<label><small>走法</small><select id="edition" aria-label="后台方案"><option>贯通</option><option>北侧</option><option>内循环</option></select></label>
+<label><small>玩家</small><select id="party" aria-label="场内人数"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7" selected>7 人</option></select></label>
+<div class="seg" id="lanes" aria-label="随行路线"><button data-value="A">A 路</button><button data-value="B">B 路</button></div>
+<button class="icon" id="bookmark" title="复制当前时间的联排链接" aria-label="复制当前时间的联排链接"><i data-ic="link"></i></button>
+<button class="icon" id="hints" aria-label="操作说明"><i data-ic="list"></i></button>
+</div></div>
+<div id="controlRoom">
+<div class="showPane">
+<div class="watchTools pair"><div id="views" class="seg">
+<button data-value="plan">俯视走位</button><button data-value="world">三维全景</button><button data-value="player">玩家视角</button><button data-value="screen">画面</button>
+</div>
+<div class="tools" id="viewTools">
+<button class="mini active" id="actors" title="显示角色轨迹">轨迹</button>
+<button class="mini" id="light" title="显示灯组焦点">灯位</button>
+<button class="mini" id="edge" title="显示墙外工作带">外廊</button>
+<button class="mini" id="guest" hidden>同伴</button>
+<button class="mini" id="night" hidden>压光</button>
+<button class="icon minor" aria-label="全屏画面" data-src-full="#controlRoom"><i data-ic="frame"></i></button></div>
+</div>
+<div class="showStage" id="arena">
+<canvas id="floor" class="map" aria-label="实时走位平面"></canvas>
+<canvas id="camera" class="orbit" hidden aria-label="实时三维视角"></canvas>
+<div id="filmPanel" hidden><img id="holdFrame" alt="当前场景静帧"><video id="screenVideo" preload="metadata" playsinline muted></video><div id="take" class="hud insetTL"></div></div>
+<div class="loader" hidden>读取本地场景与人物骨架</div>
+<div class="hud insetTL" id="watchBadge"></div><div class="insetTR pack" id="seatSelect" hidden><select aria-label="玩家座位" id="seat"></select></div>
+<div class="pins" id="walkPins" hidden></div>
+<div id="legend" class="insetBL"></div>
+<div id="screenText" hidden></div>
+<div class="insetBL hud" id="instruction" hidden></div>
+</div>
+</div>
+<aside class="showNotes">
+<div id="infoBadge" class="pair"></div>
+<p id="playerCopy"></p>
+<div class="quick" id="brief"></div>
+<div id="callNow"></div>
+<div class="up" id="next"></div>
+</aside>
+</div>
+<div class="console">
+<div class="consoleInner">
+<div class="transport pack">
+<div class="pack keys"><button class="icon minor" id="back" title="上一段 [" aria-label="上一段"><i data-ic="back"></i></button><button id="start" class="icon primary round" aria-label="播放全场"></button><button class="icon minor" title="下一段 ]" aria-label="下一段" id="jump"><i data-ic="jump"></i></button></div>
+<form class="pack" id="jumpTo"><input id="now" value="00:00.0" spellcheck="false" aria-label="跳至分秒，按回车确认"><span class="mono">/ 70:00</span></form>
+<div class="seg sm" id="speeds" aria-label="联排倍速"><button data-value="1">1×</button><button data-value="4">4×</button><button data-value="15">15×</button><button data-value="60">60×</button></div>
+<button class="icon minor" id="again" aria-label="循环本段" title="循环本段"><i data-ic="repeat"></i></button>
+<div class="pack end" id="soundButtons"><button class="btn compact" id="enableSound"></button>
+<input type="range" aria-label="声音音量" id="gain" min="0" max="1" step=".01" value=".55"></div>
+</div>
+<canvas id="progress" aria-label="全场七十分钟，拖动到任意时刻"></canvas>
+</div>
+</div>
+<div class="statusRow"><span class="note" id="variantNote"></span><span id="mixState" class="note"></span></div>
+</section>
+<section id="score">
+<div class="pair scoreHead"><div class="pack"><h2>联排时间轴</h2><small id="scoreCount" class="micro"></small></div><div class="tools">
+<button id="follow" class="btn compact active">跟随</button>
+<div class="seg sm" id="scales"><button data-value="30">30 秒</button><button data-value="120">2 分</button><button data-value="600">10 分</button><button data-value="4200">全场</button></div>
+</div></div>
+<div id="scoreBox">
+<canvas id="timeline" aria-label="分轨时间轴，拖动定位"></canvas>
+<div id="preview"></div>
+<div class="rollTools pack"><button class="icon minor" id="slideBack" aria-label="向前翻半屏"><i data-ic="left"></i></button><time id="scoreFrom"></time><input type="range" min="0" max="4080" step=".5" value="0" id="scrollTime" aria-label="移动时间窗"><time id="scoreTo"></time><button class="icon minor" id="slideForward" aria-label="向后翻半屏"><i data-ic="right"></i></button></div>
+</div>
+<div class="statusRow"><p class="note" id="scoreText">拖动分轨可逐秒定位，滚轮配合 Ctrl 或 ⌘ 调整尺度。</p><a class="tx" href="联排工作簿.xlsx" download>七表工作簿 <i data-ic="download"></i></a></div>
+</section>
+<section id="log">
+<div class="tabstrip" id="tabs"><button data-value="paths">精彩走位</button><button data-value="scene">同段台本</button><button data-value="sides">演员分本</button><button data-value="order">场记检索</button><button data-value="vocals">回填录音</button></div>
+<div class="panel" id="paths">
+<div class="pathsWrap">
+<div class="pathList" id="favorites"></div>
+<div class="pathFocus">
+<div class="focusImage"><canvas class="map" id="focusMap" aria-label="指定片段走位"></canvas><div class="insetTL hud" id="fTime"></div></div><div id="pathText"></div></div>
+</div></div>
+<div class="panel" id="scene" hidden></div>
+<div class="panel" id="sides" hidden><div class="pair"><div class="seg" id="sideRole"></div><a class="tx" id="sidePDF" target="_blank">整册分本 <i data-ic="arrow"></i></a></div>
+<div class="pair sideBanner"><div><span class="eyebrow" id="sideStats"></span><h3 id="sideName"></h3></div><button class="btn compact" id="goCurrent">回到本段</button></div><div id="sidePage"></div></div>
+<div class="panel" id="order" hidden><div class="pack queryBar"><input type="search" id="filterText" placeholder="查台词、角色、机关或场次编号" aria-label="查台本"><select id="filterType" aria-label="筛选段落"><option value="">整条路线</option><option value="near">身旁有演员</option><option value="solo">自主 / 观演</option><option value="split">分线时段</option><option value="line">有台词</option><option value="film">关键预演</option></select><span class="note" id="filterTotal"></span></div><div id="orderList" class="tableWrap"></div></div>
+<div class="panel" id="vocals" hidden><div class="voiceWrap"><div class="vstack"><div class="eyebrow">Take 01 – 14</div><h3>把现场录音放回带子里</h3><p class="text">将以 R01、R02 等编号开头的文件拖进右侧。系统按主条编号匹配并复用四处片段。打开声音并用正常速度联排，就能对着演出钟听台词。</p><a class="tx" href="../06_素材/听排与录制.html">查看录本与逐条试听 <i data-ic="arrow"></i></a><div class="note">文件只在当前页内存中使用，刷新或离开时清空。可载入听排页导出的 WAV 和 cuts.json。原录音请先对齐开头。现场演员的对白仍用字幕提醒。</div></div><div><label id="drop" class="dropzone"><input type="file" id="vocalsIn" multiple accept="audio/*,.json"><i data-ic="wave"></i><b>选择或拖入主条音频</b><small id="howMany"></small></label><div id="takes"></div><button class="tx" id="clearVO">清空本页录音</button></div></div></div>
+</section>
+</main>
+<dialog id="helpDesk"><div class="movieBar"><b>使用联排</b><a href="../01_剧本/导演手册.pdf" target="_blank">导演手册 <i data-ic="arrow"></i></a><button class="icon" data-close aria-label="关闭"><i data-ic="close"></i></button></div>
+<article class="vstack">
+<p>空间键播放和暂停。左右方向键各移动一秒，按住 Shift 各移动十秒。方括号键按段切换。双击时间可直接改分秒。地图上的人可点选。</p>
+<p>正常速度下打开声音，播放所选路线的配乐、现场拟音和环境。加速时静音，恢复原速后从新位置续播。原始录音由演员提供，可在本页回填。墙外工作带和朝向是排练参考。</p>
+<p>玩家视角沿实际落脚点运动，鼠标可临时转头。八个片段用分镜里的骨骼表演，片段间以走位、等待和示意手势衔接。画面页优先显示关键预演，其次是实际放映带，其余为场景参考。双线时段可原地换路。</p>
+<p>贯通版使用北、东两侧后台。北侧版撤掉东侧工作带。内循环版将演员走位收进主题区。三版应单独使用。预演视频示范贯通版，替代走法以该版台本、时间轴和站位为准。</p>
+<p class="note">本页无法驱动实物。复制链接只记录当前时间、视角和路线，不携带本地声音。Ctrl 或 ⌘ 配合滚轮可缩放三维画面。</p></article></dialog>
+<footer class="foot" id="foot"></footer>
+<script src="../02_时间轴/production.js"></script>
+<script src="../界面/media.js"></script>
+<script src="../04_Blender/交互/volume.js"></script>
+<script src="../04_Blender/交互/灰巾.js"></script><script src="../界面/station.js"></script>
+<script src="../界面/目录.js"></script>
+<script src="../界面/linker.js"></script>
+<script src="../界面/transport.js"></script>
+<script src="../界面/optics.js"></script>
+<script src="../界面/tracks.js"></script>
+<script src="../界面/rehearse.js"></script>
+</body></html>

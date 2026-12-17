@@ -203,13 +203,16 @@ def validatepaths(paths):
             assert sha(d)==sha(D[k]/d.name),d.name
     print('catalogued',len(a),flush=True)
 if __name__=='__main__':
+    # The two manifests are linked from the guide. On a clean export create
+    # them before auditing links and inventory, and compare again at the end.
+    if 'write'in args:
+        for folder in [OUT,TEAM]:checksums(folder,True)
     paths=files(BASE);find(paths)
     if 'private'in args:private(paths)
     if 'docs'in args:audit_files(paths)
     if 'catalog'in args:validatepaths(paths)
-    for tag in ('write','digest'):
-        if tag in args:
-            for folder in [OUT,TEAM]:checksums(folder,tag=='write')
+    if 'digest'in args:
+        for folder in [OUT,TEAM]:checksums(folder)
     print(dict(counter))
     (TEMP/('scan-'+args[0]+'.json'if args else'scan.json')).write_text(json.dumps({'issues':report,'summary':dict(counter)},ensure_ascii=False,indent=1))
     assert not report,len(report)

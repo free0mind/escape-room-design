@@ -66,9 +66,18 @@ station12_blender() {
 "$V" V2/src/surfaces.py
 station12_blender -P V2/src/motionlab.py -- prep B 1 0 768
 
-# 玩家分镜，八场共 3840 帧。顺序一栏指定先后，不改变剪辑顺序
-station12_blender .build/v2/draft.blend -P V2/src/plates.py -- BD 71348256 1920 10 0 239
 station12_blender .build/v2/draft.blend -P V2/src/survey_renders.py -- rooms roof
+
+# 正式玩家镜头。每条单独读取交付工程，保留造型和局部追光。两版共 3840 帧。
+for n in 1 2 3 4 5 6 7 8
+do
+  station12_blender "$P/十二号站_02_总装.blend" -P V2/src/plates.py -- B "$n" 1920 12 0 239 render native
+  case "$n" in
+    2|6) samples=13 ;;
+    *) samples=12 ;;
+  esac
+  station12_blender "$P/十二号站_02_压光预演.blend" -P V2/src/plates.py -- D "$n" 1920 "$samples" 0 239 render native
+done
 "$V" V2/src/screening.py B12345678 D12345678 audit
 
 # 也可以跳过重建，直接从交付的检视版、压光版分场工程渲染。
@@ -82,9 +91,10 @@ station12_blender "$P/展示摄影_02.blend" -P V2/src/tour.py -- render
 "$V" V2/src/screening.py G
 station12_blender "$P/旧卷摄影_02.blend" -P V2/src/negrun.py -- render
 station12_blender "$P/空场摄影_02.blend" -P V2/src/travelling.py -- render 1 5 7 11 2 3 4 6 8 9 10 12
-station12_blender -P V2/src/sphere.py -- 4096 14 BD 73182465
+station12_blender -P V2/src/sphere.py -- 4096 36 BD 73182465
 station12_blender -P V2/src/rackplates.py -- T1 T2
 station12_blender -P V2/src/vertical.py -- run
+"$V" V2/src/proofvertical.py export
 "$V" V2/src/gaze.py
 "$V" V2/src/proovesphere.py final
 "$V" V2/src/inserts.py T1 T2 walk
@@ -94,8 +104,10 @@ station12_blender -P V2/src/portfolio_sets.py -- print A02 C03 E02 V N L M U Y01
 ```
 
 - 工作光 B、体验光 D 的场次从 1 起算。每个镜头的帧文件从 0 到 239，对应原生工程第 `(场次 − 1) × 240 + 1` 到 `场次 × 240` 帧。第七、八段的手指有单独一组追光曲线。全景取样点见 [全景相机表](../deliverables/04_Blender/全景相机.csv)。不要把压光镜头做自动提亮。
+- [全景同帧复核](../deliverables/04_Blender/全景同帧复核.csv) 还会检查局部材质的明暗差。例如井舱画面中教授的头发只占一小块，整幅相关系数仍高时，这块也可能发黑。遇到局部异常，先看 `.build/v2/check/sph-场次.jpg` 的左右对照，再单独从该场交付工程另起一次渲染。上面的 D 路参数传入后，`plates.py` 自动扣 2，故压光第 2、6 段实际各 11 采样，其他压光段各 10 采样。
 - 上面是分工序的调用示例。模型有改动时，先同步依赖它的原生工程、网页模型、影像、图册与清单。许多渲染器会跳过所指定路径下已有的完整帧。同一版本中断可续算。换版本先隔离旧缓存，避免一段里混入两个版本。传入相同的帧目录时只能有一个写入者。
 - `moviola.py` 汇合带原尺寸的镜头、图形和 48 kHz 声轨。`inserts.py` 取运动数据做读数。`featurette.py` 分别剪三分钟横片与三十秒竖片。三分钟片连同 `.build/v2/edit` 中的无损混音要一直保留到合作片合成完毕。
+- `vertical.py` 逐段加载 [先导摄影工程](../deliverables/04_Blender/先导摄影_02.blend)。竖屏相机和相机标记均保存在对应场景里。需改构图时，连同 `FRAMING`、`gate.py` 出的摄影工程和摄影表一起调整。只临时切换当前相机，在正式渲染时可能被时间轴的镜头标记覆盖。用 `proofvertical.py` 比较竖屏原片与同一帧横屏原片的共视区域。先导片素材齐全后加 `export` 导出逐帧表。
 
 ### 05　总览与合作影片
 
@@ -137,3 +149,5 @@ node V2/src/proofwatch.cjs
 ```
 
 打包需要根目录的两份配置记录及 `licenses/ai-context`，见 [本版配置](../../WORK-ADOPTION.md)。`release.py` 在 `V2` 下分别写入完整交付、合作放映、无剧透物料，包内再做逐文件校验。该脚本不推送、不修改授权记录。版本变动时应由维护人核对相应作品快照、目录对象与校验值。
+
+放映页有三种复查场合。运行 `node V2/src/proofwatch.cjs` 检查本机内容，有高清版就用高清版，只有仓库内的分享版时自动检查回退。若要单独检查离线放映包，将解压后的放映目录放到 `.build/v2/check/合作放映_第二版`，确保其下直接有 `index.html`，再运行 `node V2/src/proofwatch.cjs archive`。此时还会检查跳到正片和各演示章节、循环播放及完整档案入口的隐藏状态。浏览器测试在独立的无头浏览器里运行，播放时钟不使用本机音频输出设备。A 路声音、画面时间戳与高清版中段的 4,320 帧由 `partner.py check` 直接解码核对。

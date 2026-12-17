@@ -1,0 +1,71 @@
+
+.benchui :is(h2,h3){font:650 clamp(24px,2.15vw,32px)/1.43 var(--serif);letter-spacing:.035em}
+.benchui h3{font-size:clamp(20px,1.68vw,25px);margin-top:6px}
+#mainBench,.logicBox,.diagrams{background:var(--plate);border:1px solid var(--hair)}
+#mainBench:fullscreen{overflow:auto;width:100vw;height:100dvh}
+.topStrip,.strip{padding:12px 15px;border-bottom:1px solid var(--hair)}
+.assembly,.diagrams{display:grid;grid-template-columns:minmax(0,1.97fr) minmax(335px,1fr)}
+#motor{display:flex;flex-direction:column;border:0;border-right:1px solid var(--hair)}
+#motor .spin{flex:auto;min-height:374px;height:clamp(355px,31vw,534px)}#motor canvas.orbit{position:absolute;inset:0}
+#labels{position:absolute;inset:0;z-index:1;pointer-events:none}#labels button{pointer-events:auto;position:absolute;background:#122223eb;color:#f3dcb0;border:1px solid #c5c9bdaa;width:29px;height:22px;transform:translate(-50%,-50%);font:12px var(--mono)}
+#labels button.active,#labels button:hover{background:var(--amber);color:#1c2221;border-color:#fff}
+#labels i{position:absolute;width:1px;background:#fff4c4aa}
+.rightSide{display:flex;flex-direction:column;min-height:0;background:#16201e}
+.partIntro{padding:20px;border-bottom:1px solid var(--hair)}#count{letter-spacing:.06em}
+#partName{font-size:clamp(19px,1.56vw,25px);margin-top:15px}
+#spec{color:var(--amber);margin:4px 0 15px}
+#identify.lit{color:var(--ice)}
+#items{position:relative;flex:1 1 0;min-height:267px;overflow:auto;scrollbar-color:#546d62 #14201f;scrollbar-width:thin}
+#items button{display:grid;grid-template-columns:50px 1fr auto;gap:11px;padding:11px 16px;width:100%;border-bottom:1px solid var(--edge);text-align:left;font-size:13px}
+#items code{color:var(--amber);font-size:13px}#items em{font-size:11px;color:var(--fade);font-style:normal}
+#items button:hover,#items button.active{background:#243733;color:var(--ice)}
+#items button.active{box-shadow:inset 3px 0 var(--ice)}
+#items .off{opacity:.57}
+.waveLine{display:grid;grid-template-columns:.73fr 1.2fr;gap:6.5%;padding:22px 25px;border-top:1px solid var(--hair)}
+#support .note{margin:8px 0 13px}
+#trace{display:block;width:100%;height:92px;cursor:crosshair;touch-action:none}
+.chart{align-self:center}.chart .pair{margin-top:7px}#values{display:flex;gap:15px;justify-content:space-between;font-size:12px;color:var(--fade);margin-bottom:11px}
+#values b{margin-left:10px;color:var(--ink);font:14px var(--mono);white-space:nowrap}
+.policy{margin:13px 0;color:var(--weak)}
+.chapter{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:58px 0 21px}
+.chapter h2{margin-top:8px}
+.strip{padding:15px 23px}.exercise{display:grid;grid-template-columns:1fr 1.4fr}
+#slot,.ledger{padding:clamp(17px,2vw,30px)}#slot{border-right:1px solid var(--hair)}
+#slot ul{padding:0;list-style:none;font-size:14px;color:var(--weak);margin:17px 0 21px}
+#slot li{position:relative;padding:4px 0 4px 19px}
+#slot li:before{content:'';display:block;width:5px;height:5px;position:absolute;left:0;top:13px;background:var(--amber)}
+#slot p{border-top:1px solid var(--hair);padding-top:13px;font-size:14px}
+#slot p span{margin-right:11px;color:var(--amber)}
+.ledger{background:#131c1a}
+#decisions{padding-top:15px}
+#decisions>div{display:grid;grid-template-columns:28px 1fr 20px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--edge);align-items:center;color:var(--weak);font-size:14px}
+#decisions b{font-weight:500;color:var(--ink)}#decisions :is(code,svg){color:var(--fade);font-size:12.5px}
+#result{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-top:18px}#result b{color:var(--ice)}
+.diagrams{margin-top:30px;grid-template-columns:1.65fr minmax(357px,1fr)}
+#diagram select{font-size:13px}#diagramNum{max-width:100%}
+.plate{border-right:1px solid var(--hair);display:flex;flex-direction:column}
+#showPlate{display:block;width:100%;cursor:zoom-in;background:white;flex:1}
+#electric{width:100%;height:auto;object-fit:contain}
+#signals{display:flex;flex-direction:column}
+#signals .topStrip{gap:6px}#group{width:128px}#symbol{flex:1;min-width:100px;font-size:13px}
+#qty{letter-spacing:.03em}
+#signalList{flex:1 1 0;overflow:auto;min-height:310px;scrollbar-width:thin;scrollbar-color:#546d62 #14201f}
+#signalList article{padding:15px 18px;border-bottom:1px solid var(--hair)}
+#signalList .pair{flex-wrap:wrap;gap:3px 11px}
+#signalList b{font:14px var(--mono);color:var(--amber);overflow-wrap:anywhere}
+#signalList small{color:var(--weak)}#signalList p{font-size:14px;margin:5px 0 3px}
+#plateList{display:grid;grid-template-columns:1fr 1fr;gap:0px 47px}
+#plateList article{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--hair);font-size:14px}
+#plateList a:first-child{flex:1;padding:15px 0}
+#plateList code{font:13px var(--mono);color:var(--amber);margin-right:15px}
+#plateList .tx{font:12px var(--mono);color:var(--fade)}#plateList a:hover{color:var(--alert)}
+@media(max-width:1200px){#values b{display:block;margin:4px 0 0}.waveLine{gap:4%}.partIntro{padding:17px}}
+@media(max-width:950px){.assembly,.exercise,.diagrams{grid-template-columns:1fr}.rightSide{display:grid;grid-template-columns:.94fr 1.15fr;align-items:center;border-top:1px solid var(--hair)}#items,#signalList{display:block;max-height:300px}#motor,.partIntro,.plate{border:0}#motor .spin{min-height:320px;height:48vw}.waveLine{grid-template-columns:1fr;gap:24px}#slot{border-right:0;border-bottom:1px solid var(--hair)}.chapter{margin-top:41px}#plateList{grid-template-columns:1fr}.partIntro{align-self:start}}
+@media(max-width:660px){#motor .spin{min-height:254px;height:75vw}.rightSide{display:flex;align-items:stretch}#items{min-height:179px;max-height:223px}.partIntro{width:100%;padding:14px 12px;border-bottom:1px solid var(--hair)}
+#partName{margin-top:10px}#items button{grid-template-columns:42px 1fr auto;gap:8px;padding:10px 11px;font-size:12.5px}
+.topStrip,.strip{padding:10px;gap:9px}#units{order:-2;flex-basis:auto;margin-right:auto}#mainBench .topStrip .icon{order:-1}#native{margin-left:2px}#movie{margin-left:auto}
+.waveLine{padding:18px 12px}#values{gap:6px}#values b{font-size:12px}#trace{height:78px}
+#scene{max-width:100%;flex:1;min-width:150px}.strip select,#case{font-size:13px}#replay{margin:3px 0 4px}
+#next{height:33px;width:33px}.ledger .row{gap:5px}#decisions>div{gap:5px;font-size:13px}
+#group{width:112px}.plate{border-bottom:1px solid var(--hair)}#diagramNum{flex:auto;min-width:71%}#symbol{padding-inline:7px}
+#plateList article{font-size:13px}}

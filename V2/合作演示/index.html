@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1515"><title>合作放映　|　十二号站</title>
+<style>
+:root{color-scheme:dark;--ink:#f5efe0;--text:#c0ccc5;--d:rgba(224,238,228,.15);--brick:#f48061;--mint:#9cd7ca;--muted:#90a49f;--bg:#0e1515;--pad:clamp(16px,3.6vw,72px);--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:"Songti SC",SimSun,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;border:0;background:none;padding:0;font:inherit;cursor:pointer;text-decoration:none}button[disabled]{opacity:.3;cursor:auto}button:not(:disabled):hover,a:hover{color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+b,time,kbd,.meta,output{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums}time{white-space:nowrap}.frame{max-width:1850px;margin:auto;padding:0 var(--pad)}
+header,footer,.line,.rack,.head,.play,.index,.slots,.aids,.title,.brand{display:flex;align-items:center}header,footer,.line,.head{justify-content:space-between}
+header{border-bottom:1px solid var(--d);min-height:78px;gap:24px}
+.brand{gap:15px;font-weight:600;font-size:18px;letter-spacing:2px}.brand svg{width:41px;height:37px;fill:var(--brick)}
+.brand span{color:var(--muted);font-size:14px;font-weight:400;letter-spacing:2px;margin-left:7px}
+.rack,.slots,.aids{gap:20px}.meta{font-size:12px;letter-spacing:2px;color:var(--muted)}.filelink{font-size:13px;color:var(--text)}
+.filelink em{margin-left:5px;color:var(--brick);font-style:normal}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(314px,24vw,370px);gap:clamp(18px,2.1vw,52px);padding:clamp(18px,2.55vw,52px) 0}
+.left{min-width:0}.film{position:relative;isolation:isolate;background:#040706;box-shadow:0 10px 48px #0005}
+video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;max-height:none;background:linear-gradient(135deg,#0a0f10,#151e1e)}
+.screen{display:flex;align-items:center;justify-content:center;gap:13px;position:absolute;border:1px solid var(--brick);background:var(--brick);color:#1d1b18;left:4.25%;top:61%;font-size:14px;font-weight:650;padding:7px 17px;transform:translateY(-50%);letter-spacing:1.8px;line-height:1.25}
+.screen:before{content:'';border-left:9px solid;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.screen:not(:disabled):hover{background:var(--ink);border-color:var(--ink);color:#151b1b}
+.play{justify-content:space-between;gap:10px;border:1px solid var(--d);background:#141f1f;padding:9px 14px;font-size:13px;min-height:49px}
+.play output{color:var(--ink);font-size:14px;letter-spacing:1px}.play output span{color:var(--muted)}
+.slots{gap:1.3em}.bracket{color:var(--muted);font-size:14px;letter-spacing:2px}
+#repeat[aria-pressed=true]{color:var(--brick)}
+#repeat[aria-pressed=true]::before,#kind:before{display:inline-block;content:"";height:6px;width:6px;border-radius:6px;margin-right:9px;background:currentColor;vertical-align:2px}
+.title{margin-top:23px;gap:14px}.title b{color:var(--brick);font-size:20px;border-right:1px solid var(--d);padding-right:14px}
+h1{font:600 clamp(21px,1.75vw,34px)/1.4 var(--serif);letter-spacing:1.6px;margin:0}
+#body{color:var(--text);margin:8px 0 0;max-width:48em}.note{color:var(--muted);font-size:12px;margin:0}
+#ref{flex:0 0 auto;color:var(--mint);font-size:13px;font-weight:500}.faint{color:var(--muted)}
+aside{position:relative;min-height:0}
+.in{inset:0;position:absolute;display:flex;flex-direction:column;gap:7px;background:#111b1b;border:1px solid var(--d)}
+.head{padding:18px 19px 10px;font-size:16px;letter-spacing:1.2px}.head .meta{color:var(--mint);font-size:12px;letter-spacing:1.2px}
+.index{flex-direction:column;align-items:stretch;overscroll-behavior:contain;overflow:auto;scrollbar-color:#526764 transparent;scrollbar-width:thin;position:relative;padding-bottom:4px}
+.row{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;min-height:46px;text-align:left;font-size:14px;letter-spacing:.5px;padding:8px 18px;border-left:3px solid transparent;line-height:1.3}
+.row b,.row time{color:var(--muted);font-size:12px;letter-spacing:.8px}.row:hover{background:#203131}.row[aria-current]{background:#223433;border-color:var(--brick);font-weight:600}.row[aria-current] b,.row[aria-current] time{color:var(--brick)}.row:focus-visible{outline-offset:-2px}
+.group{padding:15px 18px 6px;color:var(--muted);font-size:11px;text-transform:uppercase;border-top:1px solid var(--d);letter-spacing:2px;margin-top:10px}
+.group:first-child{margin-top:0}
+.jump{display:flex;justify-content:center;border-top:1px solid var(--d);padding:10px;gap:10px;background:#162121;color:var(--text);font-size:13px}
+.jump i{font-style:normal;color:var(--brick);font-size:16px;line-height:1.4}
+footer{gap:20px;flex-wrap:wrap;border-top:1px solid var(--d);padding:20px 0 30px}.aids{gap:25px;flex-wrap:wrap;font-size:13px;color:var(--text)}
+#result{color:var(--brick);font-size:13px;padding:9px 13px;background:#362424}body:not([data-found]) .with,[hidden]{display:none!important}
+@media(min-width:1120px) and (max-height:800px){.frame{max-width:1440px}main{padding-block:18px}header{min-height:60px}.title{margin-top:14px}}
+@media(max-width:1050px){.aids,.rack{gap:15px}.left .line{flex-wrap:wrap;gap:9px}.note{display:none}.head{padding:12px 15px 6px}.row{padding:8px 14px;gap:6px}.row b,.row time{letter-spacing:.3px}.group{padding-left:16px}.title{flex-wrap:wrap;gap:9px}.title #ref{margin-left:0}.slots{gap:12px}.meta{letter-spacing:1px}}
+@media(max-width:880px){header{min-height:64px}main{grid-template-columns:1fr}.in{position:static}aside{height:auto}.index{max-height:450px}.row{padding:10px 16px}.group{margin-top:8px}.play{padding-inline:12px}.meta{font-size:11px}video{min-height:0;max-height:none}.title{margin-top:16px}.rack .meta{display:none}.jump{font-size:14px}.bracket{letter-spacing:0}.screen{font-size:clamp(11px,2.4vw,14px);padding:5px 11px}}
+@media(max-width:550px){.brand{font-size:17px;gap:9px;letter-spacing:.6px}.brand span{display:none}.brand svg{width:33px;height:31px}header{min-height:53px;gap:10px}.filelink{font-size:12px}.play output{font-size:12px;letter-spacing:.2px}.play{font-size:12px;gap:4px;padding:9px 7px}.play output span,.bracket{display:none}.screen{font-size:11px;line-height:1;letter-spacing:.3px;gap:6px;padding:3px 7px;top:61%}.screen:before{border-width:4px 0 4px 6px}.title{gap:8px}.title b{font-size:16px;padding-right:8px}#ref{font-size:12px}h1{font-size:20px}#body{font-size:14px}.slots{gap:11px}.aids{gap:10px 16px}.aids a{white-space:nowrap}.frame{padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}}
+@media(max-width:460px){.rack{gap:10px}.rack .with{display:none!important}.rack .pocket{font-weight:600;letter-spacing:.8px}}
+</style>
+</head><body><div class="frame">
+<header><div class="brand"><svg viewBox="0 0 50 48" aria-hidden="true"><path d="M2 5h9l-3 4H2zm0 9h6v4H2zm0 9h6v4H2zm0 9h6v4H2zM11 13l8-8h5v31h-6V13l-7 7zm17-8h18v16L34 31h12v5H27v-7l13-11v-8h-6v5h-6zm-17 35h35v3H11z"/></svg>
+十二号站 <span>合作放映</span></div>
+<div class="rack"><span class="meta">STATION 12　 /　 VOL. 02</span><a class="filelink pocket" href="十二号站_随身看景.html" target="_blank" rel="noopener">随身看景 <em>↗</em></a><a class="filelink with" href="../deliverables/index.html" target="_blank" rel="noopener">打开制作档案 <em>↗</em></a></div></header>
+<main>
+<section class="left">
+<div class="film"><video id="film" playsinline controls preload="metadata" poster="放映封面.jpg" aria-label="十二号站合作伙伴介绍，六分钟，中文字幕"><source src="十二号站_合作伙伴介绍.mp4" type="video/mp4"><source src="十二号站_合作伙伴介绍_分享版.mp4" type="video/mp4">请使用支持 MP4 的浏览器。</video>
+<button class="screen" type="button" id="start">开始放映</button></div>
+<div id="result" hidden role="status"></div>
+<div class="play"><output><time id="here">00:00</time><span> / 06:00</span></output>
+<div class="slots"><button id="prev"><span class="bracket">‹ </span>上一节</button><button aria-pressed="false" id="repeat" title="在当前章节内循环播放">循环本节</button><button id="next">下一节<span class="bracket"> ›</span></button></div></div>
+<div class="line title"><div class="title" style="margin:0"><b id="num">01</b><h1 id="topic">合作概览</h1></div><a id="ref" class="with" target="_blank" rel="noopener"></a></div>
+<p id="body"></p>
+</section>
+<aside><div class="in"><div class="head">放映目录 <span class="meta">19 节　/　06:00</span></div><nav class="index" aria-label="跳转章节"></nav>
+<button class="jump"><i>◎</i> 定位当前章节</button></div></aside>
+</main>
+<footer><div class="aids"><a id="actual" href="十二号站_合作伙伴介绍_分享版.mp4" download>下载影片</a><a href="十二号站_合作伙伴介绍.srt" download>字幕</a><a href="演示索引.csv" download>演示索引</a><a href="交付清单.csv" download>交付清单</a></div>
+<p class="note">含完整剧情　 · 　空格暂停　/　← → 前后五秒</p></footer></div>
+<script>
+(()=>{
+'use strict';
+const items=[{"start":0,"end":24,"label":"回风窗 · 原场","path":"../deliverables/02_时间轴/全场联排.html#t=34:22&view=player&p=P1&lane=A","title":"合作概览","info":"从回风窗看 astra6.3 制作流程，再看九组交付内容。"},{"start":24,"end":204,"label":"完整介绍","path":"../deliverables/09_介绍片/十二号站_完整介绍.mp4","title":"十二号站","info":"完整三分钟。明亮场景、人物、旧卷、两套座舱与八个玩家眼位。"},{"start":204,"end":216,"label":"制作档案","path":"../deliverables/index.html","title":"离线总览","info":"在电脑上解压，打开首页，查看第二张海报。"},{"start":216,"end":235,"label":"全场联排","path":"../deliverables/02_时间轴/全场联排.html#t=34:22&view=plan","title":"全场联排","info":"只看顶部。原速 5 秒，60 倍速 10 秒并跳转三次，恢复原速并听 A 路 4 秒。"},{"start":235,"end":240,"label":"联排时间轴","path":"../deliverables/02_时间轴/全场联排.html#t=26:35&view=plan&lane=A","title":"联排时间轴","info":"从 26:35 接着走，展开演出、灯光、设备与声画各轨。"},{"start":240,"end":252,"label":"P1 · 眼位","path":"../deliverables/02_时间轴/全场联排.html#t=26:40&view=player&p=P1&lane=A","title":"玩家眼位","info":"26:40 接到 P1，原速 5 秒，再拖至井舱、值班厅和放映厅等五处。"},{"start":252,"end":258,"label":"教授 · 分本","path":"../deliverables/02_时间轴/全场联排.html#t=34:30&tab=sides&actor=V","title":"一场戏的三份资料","info":"34:30 的走位、同段台本、教授分本各 2 秒。"},{"start":258,"end":264,"label":"玩家视角全文","path":"../deliverables/01_剧本/十二号站_玩家视角完整剧情.pdf","title":"01 剧情","info":"回首页，查看双线路线及各岗位手册入口。"},{"start":264,"end":274,"label":"场景明暗","path":"../deliverables/index.html#rooms","title":"02 场景明暗","info":"07 百叶窗与 10 凹枕。拖动光栅，比较工作光和体验光。"},{"start":274,"end":280,"label":"三维图鉴","path":"../deliverables/04_Blender/三维图鉴.html","title":"03 整站总装","info":"在首页旋转三维总装，连续观察 3 秒。"},{"start":280,"end":291,"label":"走位检查","path":"../deliverables/03_CAD/走位检查.html","title":"05 CAST","info":"从角色列表到俯视走位。看开场、分路、回风窗和隔离闸。"},{"start":291,"end":307,"label":"机电推演","path":"../deliverables/05_机电/机电推演.html","title":"04 体感机构","info":"旋转两种三联席，播放关键动作，切近景看丝杠和齿轮。"},{"start":307,"end":320,"label":"听排与录制","path":"../deliverables/06_素材/听排与录制.html","title":"05 素材试听","info":"试听 M03《没挂断》和 M06《回风》。"},{"start":320,"end":324,"label":"导演手册 · p14","path":"../deliverables/01_剧本/导演手册.pdf#page=14","title":"导演手册","info":"从回风窗的动作拆解入手。"},{"start":324,"end":326,"label":"回风窗 · E09","path":"../deliverables/05_机电/电气功能图/E09.svg","title":"电气功能图","info":"E09，回风窗 J4 的请求、到位与静演。"},{"start":326,"end":328,"label":"录制本 · p06","path":"../deliverables/01_剧本/画外音录制本.pdf#page=6","title":"画外音录制本","info":"提示演员从哪里开始录，哪几句应复用原声。"},{"start":328,"end":330,"label":"换装 · p02","path":"../deliverables/01_剧本/换装时间预算.pdf#page=2","title":"换装时间预算","info":"看莉达的卸件、穿戴、行走和休息时间。"},{"start":330,"end":332,"label":"触点 · p13","path":"../deliverables/01_剧本/取放与触点.pdf#page=13","title":"取放与触点","info":"回风窗前后各只手、物件及触点的对应关系。"},{"start":332,"end":360,"label":"完整目录","path":"../deliverables/index.html#files","title":"完整文件目录","info":"先在首页展开，再分三栏滚动全部文件名。最后回到模型工作台。"}], $=s=>document.querySelector(s), nav=$('nav'),video=$('#film'),launch=$('#start');
+let active=-1,loop=-1,seen=false,hold=0,pending=null,requested=false;
+const sections={0:'主题与交付',2:'总览与联排',7:'场景与素材',13:'排练资料',18:'交付清单'},pad=n=>String(n).padStart(2,'0'),clock=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+video.addEventListener('click',()=>{if(!video.controls)start()});
+const roots=new Image();roots.onload=()=>{document.body.setAttribute('data-found','')};roots.src='../deliverables/界面/sign.svg';
+function which(s){let i=0;while(i+1<items.length && items[i+1].start<=s)i++;return i}
+function label(s){return Math.max(0,Math.min(items.length-1,Math.floor(s||0)))}
+function say(s){$('#result').hidden=!s;$('#result').textContent=s}
+const rows=items.map((item,i)=>{
+ if(sections[i]){const g=document.createElement('div');g.className='group';g.textContent=sections[i];nav.append(g)}
+ const b=document.createElement('button');b.className='row';b.innerHTML=`<b>${pad(i+1)}</b><span>${item.title}</span><time>${clock(item.start)}</time>`;
+ b.addEventListener('click',()=>seek(i,true));nav.append(b);return b;
+});
+function locate(){
+ const b=rows[active];if(!b)return;
+ nav.scrollTop=b.offsetTop-(nav.clientHeight-b.offsetHeight)/2;
+}
+function show(n,force=false){
+ n=label(n);if(!force&&n===active)return;
+ if(active>=0)rows[active].removeAttribute('aria-current');
+ active=n;const a=items[n];rows[n].setAttribute('aria-current','true');$('#topic').textContent=a.title;$('#body').textContent=a.info;
+ $('#num').textContent=pad(n+1);$('#ref').href=a.path;$('#ref').textContent=a.label+'　↗';
+ $('#prev').disabled=n===0;$('#next').disabled=n===18;
+ const row=rows[n];if(force||performance.now()>hold&&(row.offsetTop<nav.scrollTop||row.offsetTop+row.offsetHeight>nav.scrollTop+nav.clientHeight))locate();
+ if(n>0||location.hash){try{history.replaceState(null,'','#s='+pad(n+1))}catch{}}
+}
+function setLoop(n){
+ loop=n;$('#repeat').setAttribute('aria-pressed',String(loop!==-1));$('#repeat').textContent=loop!==-1?'停止循环':'循环本节';
+}
+function update(){
+ if(pending!==null||video.seeking)return;
+ let s=video.currentTime||0;
+ if(loop!==-1){
+  const w=items[loop];
+  if(s>=w.end-.001 && s<w.end+.92 && (!video.paused||video.ended)){
+    const was=video.ended;video.currentTime=w.start;if(was)start();return;
+  }
+  if(s+0.002<w.start||s>=w.end+.92)setLoop(-1);
+ }
+ $('#here').textContent=clock(Math.min(360,s));show(which(s));
+}
+function start(){
+ requested=true;video.controls=true;
+ try{const z=video.play();if(z&&z.catch)z.catch(e=>{if(e.name==='NotAllowedError'&&!seen){launch.hidden=false;say('请点播放器中的播放键继续。')}})}
+ catch{say('请使用本地视频播放器打开 MP4。')}
+}
+function seek(i,run){
+ i=label(i);const item=items[i];
+ if(loop!==-1)setLoop(i);
+ if(i!==0){launch.hidden=true;video.controls=true;}
+ show(i,true);$('#here').textContent=clock(item.start);
+ if(video.readyState<1)pending=i;
+ else {pending=null;video.currentTime=item.start}
+ if(run)start()
+}
+function goHash(){
+ const q=new URLSearchParams(location.hash.slice(1)),i=label(Number(q.get('s')||1)-1);
+ if(i!==0||active>0)seek(i,false);else show(0,true)
+}
+launch.onclick=start;
+$('#prev').onclick=()=>seek(active-1,true);$('#next').onclick=()=>seek(active+1,true);
+$('.jump').onclick=locate;$('#repeat').onclick=()=>{if(loop>=0)setLoop(-1);else{setLoop(active);seek(active,true)}};
+const suspend=()=>hold=performance.now()+5500;
+nav.addEventListener('wheel',suspend,{passive:true});nav.addEventListener('touchstart',suspend,{passive:true});
+window.addEventListener('hashchange',goHash);
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,video,select'))return;
+ if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();if(video.paused)start();else video.pause()}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();if(video.readyState>0){setLoop(-1);video.currentTime=Math.max(0,Math.min(360,video.currentTime+(e.key==='ArrowLeft'?-5:5)))}
+ }
+});
+video.addEventListener('loadedmetadata',()=>{
+ const shared=decodeURI(video.currentSrc).includes('分享版');
+ $('#actual').href=video.currentSrc;$('#actual').textContent=shared?'下载影片 · 分享版':'下载影片 · 高清版';
+ if(pending!==null){const i=pending;pending=null;seek(i,requested)}
+});
+function painting(){if(!video.paused&&!video.ended){update();requestAnimationFrame(painting)}}
+video.addEventListener('play',()=>{video.controls=true;launch.hidden=true;seen=true;say('');requestAnimationFrame(painting)});
+video.addEventListener('timeupdate',update);video.addEventListener('seeked',update);
+video.addEventListener('ended',update);
+function fallback(){video.controls=true;launch.hidden=true;say('请把本页和《十二号站》合作介绍影片放在同一文件夹，解压后重新打开。')}
+video.addEventListener('error',fallback);video.querySelector('source:last-child').addEventListener('error',fallback);
+video.controls=false;goHash();
+})();
+</script></body></html>
