@@ -1,0 +1,192 @@
+{
+  "BUS": {
+    "id": "BUS",
+    "num": 1,
+    "name": "沙里那辆车",
+    "duration": 12,
+    "chan": "Q0",
+    "start": 1,
+    "end": 288,
+    "epoch": "18.04.2000"
+  },
+  "OUT": {
+    "id": "OUT",
+    "num": 2,
+    "name": "板缝",
+    "duration": 10,
+    "chan": "Q0",
+    "start": 289,
+    "end": 528,
+    "epoch": "18.04.2000"
+  },
+  "CAL": {
+    "id": "CAL",
+    "num": 3,
+    "name": "镜头对准椅子",
+    "duration": 9,
+    "chan": "Q1",
+    "start": 529,
+    "end": 744,
+    "epoch": "III / 78"
+  },
+  "TAG": {
+    "id": "TAG",
+    "num": 4,
+    "name": "留下号码",
+    "duration": 6,
+    "chan": "Q1",
+    "start": 745,
+    "end": 888,
+    "epoch": "III / 78"
+  },
+  "WET": {
+    "id": "WET",
+    "num": 5,
+    "name": "手还在往下滴",
+    "duration": 9,
+    "chan": "Q1",
+    "start": 889,
+    "end": 1104,
+    "epoch": "III / 78"
+  },
+  "TIN": {
+    "id": "TIN",
+    "num": 6,
+    "name": "穿上以后",
+    "duration": 8,
+    "chan": "Q1",
+    "start": 1105,
+    "end": 1296,
+    "epoch": "III / 78"
+  },
+  "SPL": {
+    "id": "SPL",
+    "num": 7,
+    "name": "片尾脱齿",
+    "duration": 5,
+    "chan": "Q1",
+    "start": 1297,
+    "end": 1416,
+    "epoch": "III / 78"
+  },
+  "BED": {
+    "id": "BED",
+    "num": 8,
+    "name": "松开的床腿",
+    "duration": 11,
+    "chan": "Q2",
+    "start": 1417,
+    "end": 1680,
+    "epoch": "1980"
+  },
+  "MAT": {
+    "id": "MAT",
+    "num": 9,
+    "name": "他睡地上",
+    "duration": 10,
+    "chan": "Q2 Q4",
+    "start": 1681,
+    "end": 1920,
+    "epoch": "1980 / 1983"
+  },
+  "LET": {
+    "id": "LET",
+    "num": 10,
+    "name": "盖住镜头的信",
+    "duration": 7,
+    "chan": "Q2",
+    "start": 1921,
+    "end": 2088,
+    "epoch": "1980"
+  },
+  "REC": {
+    "id": "REC",
+    "num": 11,
+    "name": "答录带",
+    "duration": 7,
+    "chan": "Q3",
+    "start": 2089,
+    "end": 2256,
+    "epoch": "17.04.2000"
+  },
+  "VNT": {
+    "id": "VNT",
+    "num": 12,
+    "name": "鞋跟",
+    "duration": 8,
+    "chan": "Q4",
+    "start": 2257,
+    "end": 2448,
+    "epoch": "1990"
+  },
+  "EAR": {
+    "id": "EAR",
+    "num": 13,
+    "name": "铁网后面",
+    "duration": 10,
+    "chan": "Q4",
+    "start": 2449,
+    "end": 2688,
+    "epoch": "1990"
+  },
+  "HLD": {
+    "id": "HLD",
+    "num": 14,
+    "name": "她一直站在这儿",
+    "duration": 9,
+    "chan": "Q4",
+    "start": 2689,
+    "end": 2904,
+    "epoch": "1990—2000"
+  },
+  "RIM": {
+    "id": "RIM",
+    "num": 15,
+    "name": "牵手",
+    "duration": 12,
+    "chan": "Q4",
+    "start": 2905,
+    "end": 3192,
+    "epoch": "2000"
+  },
+  "END": {
+    "id": "END",
+    "num": 16,
+    "name": "背靠着门",
+    "duration": 12,
+    "chan": "Q4",
+    "start": 3193,
+    "end": 3480,
+    "epoch": "2000"
+  },
+  "CRL": {
+    "id": "CRL",
+    "num": 17,
+    "name": "很低的一张脸",
+    "duration": 9,
+    "chan": "Q5",
+    "start": 3481,
+    "end": 3696,
+    "epoch": "2000"
+  },
+  "PAL": {
+    "id": "PAL",
+    "num": 18,
+    "name": "隔着帘子",
+    "duration": 8,
+    "chan": "Q2 Q5",
+    "start": 3697,
+    "end": 3888,
+    "epoch": "2000"
+  },
+  "SHT": {
+    "id": "SHT",
+    "num": 19,
+    "name": "再拍一张",
+    "duration": 7,
+    "chan": "Q4",
+    "start": 3889,
+    "end": 4056,
+    "epoch": "1983"
+  }
+}
