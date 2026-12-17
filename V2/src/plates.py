@@ -1,6 +1,8 @@
 """Blender 5.2 background frame worker. Specify a saved V2 assembly before -P.
 The cache is resumable after a normal quit. Does not touch the open GUI.
 -- BD 12345678 1920 10 first(0) last(239)
+A released light-specific .blend also works. In that case use exactly ONE
+mode and append 'native'. For isolated review, use 'review native'.
 """
 import sys,time
 from pathlib import Path
@@ -16,7 +18,13 @@ def intact(path):
         return f.read()==b'\xff\xd9'
 def run(args):
     modes,ids,w,ns,lo,hi=args[:6];w,ns,lo,hi=map(int,(w,ns,lo,hi))
-    root=TEMP/('render'if len(args)<7 else args[6]);t0=time.time()
+    native='native' in args[6:]
+    if native:
+        expected={'B':'掀顶总装','D':'压光预演'}
+        assert modes in expected and s.name.endswith(expected[modes]),(s.name,modes)
+    foldername=next((arg for arg in args[6:]if arg!='native'),'render')
+    root=TEMP/foldername;t0=time.time()
+    s.render.image_settings.file_format='JPEG';s.render.image_settings.color_mode='RGB'
     s.render.resolution_percentage=100;s.render.resolution_x=w;s.render.resolution_y=w*9//16
     s.render.image_settings.quality=97;s.render.use_persistent_data=True
     s.cycles.use_denoising=True;s.cycles.max_bounces=4;s.cycles.diffuse_bounces=2;s.cycles.transmission_bounces=2
@@ -24,10 +32,11 @@ def run(args):
     s.cycles.sample_clamp_indirect=5.5
     j=0
     for mode in modes:
-        if mode=='D':
-            import fingers
-            fingers.install()
-        ci.dim(mode)
+        if not native:
+            if mode=='D':
+                import fingers
+                fingers.install()
+            ci.dim(mode)
         gpu(ns if mode=='B'else max(5,ns-2))
         for n in map(int,ids):
             folder=root/(mode+str(n));folder.mkdir(exist_ok=True,parents=True)

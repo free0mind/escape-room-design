@@ -380,6 +380,12 @@ def cast(tag,loc=(0,0,0),yaw=0,code=None,zone='T'):
                 g.line([d,d+V((.004,0,-.042))],.002,'water',6)
         hand(g,part,sign,suff,C,tag,skin)
     mesh=g.end()
+    if tag in ('V','N','G','L'):
+        from tailoring import fit,hem
+        if tag!='L':
+            fitted=fit(mesh,tag,hip)
+            assert fitted and fitted['outside_after']==0,(code,fitted)
+        hem(mesh,tag,hip,neck)
     b.context.view_layer.objects.active=arm;arm.select_set(True);b.ops.object.mode_set(mode='EDIT')
     for name,(headv,tail,parent) in bones.items():
         bn=rig.edit_bones.new(name);bn.head=headv;bn.tail=tail

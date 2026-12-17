@@ -49,7 +49,7 @@ def technical(h,b,poses):
         for i,k in enumerate(sorted(meta['pieces'])):h['rack']['RK-'+k]=len(poses)//4+i*481*16
         poses+=buf
     return b,poses
-def models():
+def models(study=None):
     h=json.loads((GR/'header.json').read_text());b=bytearray((GR/'gpu.bin').read_bytes())
     vert=h['nv'];assert len(b)==vert*16+h['ni']*4
     u=(GR/'sky.u8').read_bytes();assert len(u)==vert+540000
@@ -67,7 +67,7 @@ def models():
     b,poses=technical(h,b,f.read_bytes())
     from extras import combine
     b=combine(h,b)
-    study=TEMP/'gpu/players'
+    if study is None:study=TEMP/'gpu/players'
     if (study/'G.npz').exists():
         b=combine(h,b,study)
         meta=json.loads((study/'header.json').read_text())

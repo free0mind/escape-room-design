@@ -24,7 +24,7 @@ def listed_paths(key):
         for f in (p/'A_铝罐.png',p/'B_镜头里的人.png',v,v.with_suffix('.srt'),v.with_suffix('.vtt')):pool[f.name]=f
         pool['打开前.txt']='十二号站　第二版\n\nA、B 两张海报和三十秒竖屏先导片可供选片。片中已有画面文字，字幕文件供剪接参考。\n\n随附的作品协议和采用配置请一并保留。授权状态见 WORK-ADOPTION.md。\n'.encode('utf-8-sig')
     if key=='screen':
-        checklist=['index.html','放映封面.jpg','十二号站_合作伙伴介绍_分享版.mp4','十二号站_合作伙伴介绍.srt','十二号站_合作伙伴介绍.vtt','演示索引.csv']
+        checklist=['index.html','放映封面.jpg','十二号站_随身看景.html','十二号站_合作伙伴介绍_分享版.mp4','十二号站_合作伙伴介绍.srt','十二号站_合作伙伴介绍.vtt','演示索引.csv']
         pool.update({x:TEAM/x for x in checklist})
         # This viewer travels without the 3D archive or the HD movie.
         html=(TEAM/'index.html').read_text()
@@ -33,7 +33,7 @@ def listed_paths(key):
         html=re.sub(r'<a class="filelink with"[^>]*>.*?</a>', '',html)
         assert html.count('<source ')==1 and HD not in html and 'roots.src'not in html
         pool['index.html']=html.encode()
-        pool['打开前.txt']='十二号站　第二版　／　合作放映　／　含结局\n\n请先解压，打开 index.html，或点开分享版 MP4。片长六分钟，可按十九节跳看或循环。\n本包只含影片与放映附件。需要联排和原工程时请使用完整交付包。\n\n随附的作品协议和采用配置请一并保留。授权状态见 WORK-ADOPTION.md。\n'.encode('utf-8-sig')
+        pool['打开前.txt']='十二号站　第二版　／　合作放映　／　含结局\n\n请先解压，打开 index.html，或点开分享版 MP4。片长六分钟，可按十九节跳看或循环。\n《十二号站_随身看景.html》约 12 MB，可单独打开，支持在九个位置看景和查看 232 件模型。请用支持 WebGL 2 的浏览器打开。\n需要联排和原工程时请使用完整交付包。\n\n随附的作品协议和采用配置请一并保留。授权状态见 WORK-ADOPTION.md。\n'.encode('utf-8-sig')
     if key=='all':
         for folder in (OUT,TEAM):checksums(folder)
         assert all(x.is_file() for x in (BASE/'README.md',BASE/'src/README.md',OUT/'index.html',TEAM/'index.html'))

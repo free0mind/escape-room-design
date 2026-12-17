@@ -13,6 +13,7 @@ def run(args):
     from plates import intact
     scale,count,modes,idx=[int(args[0]),int(args[1]),args[2],args[3]]
     target=TEMP/('sphere'if scale>=2880 else'spinproof')
+    if 'review' in args:target=TEMP/'fit/sphere'
     target.mkdir(exist_ok=True)
     for mode in modes:
         path=P/('十二号站_02_总装.blend'if mode=='B'else'十二号站_02_压光预演.blend')

@@ -33,7 +33,10 @@ def pixels(folder):
             if not archive.is_file():archive.write_bytes(a)
             p.write_bytes(clean);n+=1
     print('Headers stripped, pixel fingerprints identical',n,flush=True)
-def docs(apply=False):
+def docs(apply=False,reprints=None):
+    """When provided, reprints maps exact, clean JPEG digests to re-rendered
+    JPEGs of identical dimensions. All text, page geometry and links stay put."""
+    if reprints is None:reprints={}
     from pypdf import PdfReader,PdfWriter
     count=0;seen=[]
     for p in sorted(OUT.rglob('*.pdf')):
@@ -47,6 +50,10 @@ def docs(apply=False):
             data=o.get_data()
             count+=1
             new=jpg(data)
+            if reprints:
+                new=reprints.get(hashlib.sha256(new).digest(),new)
+                im=Image.open(io.BytesIO(new))
+                assert im.size==(o['/Width'],o['/Height'])
             assert os.fsencode(Path.home())not in new and b'.build/v2/'not in new
             if new!=data:found.append((j,data,new))
         if not found:continue

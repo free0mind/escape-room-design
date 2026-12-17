@@ -35,6 +35,7 @@ python3 -m venv .venv
 
 - 造景从 `atelier.py`、`surfaces.py`、`structure.py`、`rooms.py` 开始。设备、柜子和陈设分在 `machines.py`、`cabinets.py`、`furniture.py` 等文件。`people.py`、`rigging.py`、`fingers.py` 管五个角色的结构与动作。`cinema.py`、`motionlab.py` 管八处表演与机位。`measure.py`、`clearances.py` 读取物件实际包络。
 - `publish.py`、`native.py`、`portable.py` 和 `install_objects.py` 负责独立场景、两套总装、路径整理与回读。`handkit.py` 和 `emitkit.py` 处理 28 组手持与替件。`negative.py`、`negrun.py` 处理旧卷片场及 24 组片场道具。`artfloor.py` 对照四组资产生成点件册与逐件摘要。改贴图必须重查单体目录与相对层级。`finishcards.py` 把六件纸面更新到单体、缩略图及网页资产。先按脚本开头准备临时文件，核对六张图后再发布，随后重做点件册和空场灯光数据。
+- `tailoring.py` 在建模时修整裤料与外套的内外关系，调整领口上沿、前襟和莉达布条的刚性分区。已随 `people.cast` 执行。`refit.py` 是制作中批量修订早期工程的记录，需要当轮制作缓存。收到的工程已经调整完。改骨骼后，需要从 Blender 重取网格与姿态，再烘焙接触光，更新 GLB、独立看景页、图鉴和需要重拍的摄影。
 - `unitwork.py` 的 `T1`、`T2` 各有运动机构。`bench.py`、`motionverify.py` 检查代表帧、运动段与分解组件。`blockfilm.py` 处理三套 70 分钟全程走位，`stitch.py` 为 34:36–34:42 单独保存手指与灰巾。`tour.py`、`travelling.py`、`gate.py` 分别保存展示、空场、先导机位。`complete.py` 汇合 11 个场景和所用图像。六秒动作和先导机位另交独立工程。
 - `extract.py`、`gait.py`、`bindpose.py`、`webdata.py` 将原生模型取出为浏览器的索引网格、骨骼、步态和材质。`contactlight.cpp` 计算接触阴影。`exchange.py` 另出 GLB，`checkexchange.py`、`checkglb.cjs`、`readmodel.cjs` 对照结构、姿态和载入。成品网页直接读 `04_Blender/交互` 内的文件。改网页界面无需重新烘焙模型。
 
@@ -67,8 +68,14 @@ station12_blender -P V2/src/motionlab.py -- prep B 1 0 768
 
 # 玩家分镜，八场共 3840 帧。顺序一栏指定先后，不改变剪辑顺序
 station12_blender .build/v2/draft.blend -P V2/src/plates.py -- BD 71348256 1920 10 0 239
-station12_blender .build/v2/draft.blend -P V2/src/survey_renders.py --
+station12_blender .build/v2/draft.blend -P V2/src/survey_renders.py -- rooms roof
 "$V" V2/src/screening.py B12345678 D12345678 audit
+
+# 也可以跳过重建，直接从交付的检视版、压光版分场工程渲染。
+# 末尾的 native 保留文件里的灯光，避免重复挂灯。以关闸镜头为例，另存到 .build/v2/review。
+station12_blender "$P/十二号站_02_总装.blend" -P V2/src/plates.py -- B 8 1920 12 0 239 review native
+station12_blender "$P/十二号站_02_压光预演.blend" -P V2/src/plates.py -- D 8 1920 12 0 239 review native
+# 同一文件夹中已经写完的帧会跳过。满意后再将新帧放入 render/B8、render/D8，并重新编码、核对。
 
 # 整站、旧卷、空场、全景、两套机电和先导摄影，分别读独立工程
 station12_blender "$P/展示摄影_02.blend" -P V2/src/tour.py -- render
@@ -108,9 +115,15 @@ node V2/src/proofsites.cjs 1440 390
 node V2/src/acquire.cjs desk rail eye log overwrite
 node V2/src/samplehouse.cjs open story rooms orbit cast machine library tree overwrite
 .venv/bin/python V2/src/partner.py mix lead tail join share check
+# 网格、图鉴和灯位已通过检查，导出可单独传阅的三维页面
+.venv/bin/python V2/src/fieldkit.py prepare
+.venv/bin/python V2/src/fieldkit.py publish
+node V2/src/proofkit.cjs final
 .venv/bin/python V2/src/kinema.py
 node V2/src/proofwatch.cjs
 ```
+
+[随身看景](../合作演示/十二号站_随身看景.html) 把空场及图鉴的几何、骨架、材质图、可走范围和深度图放到单一 HTML。只改界面时可复用缓存跳过 `prepare`。正式核查在独立目录改名后断网打开，解码后比对顶点缓冲区摘要，并逐一绘制 232 件模型。桌面与窄屏测试用浏览器模拟，实际机型的帧率请另测。该文件有剧透，请勿混入无剧透物料。
 
 ### 06　交付复查
 
