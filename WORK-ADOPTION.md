@@ -9,12 +9,12 @@
 | 项目 | 本版记录 |
 | --- | --- |
 | 作品标识 | `free0mind/escape-room-design:ST12` · 《十二号站》 СТАНЦИЯ 12 |
-| 作品版本 | [`be59c037b793f9b15b35b34997d953c435c2b237`](https://github.com/free0mind/escape-room-design/tree/be59c037b793f9b15b35b34997d953c435c2b237)，接入前的内容快照 |
-| 配置版本与登记入口 | `ST12-A1` · [本文件变更记录](#history) · [仓库](https://github.com/free0mind/escape-room-design) |
+| 作品版本 | [`0596aba79e38e5537acf37400463c9703f5ad2c3`](https://github.com/free0mind/escape-room-design/tree/0596aba79e38e5537acf37400463c9703f5ad2c3/V2)，第二版内容快照 |
+| 配置版本与登记入口 | `ST12-A2` · [本文件变更记录](#history) · [仓库](https://github.com/free0mind/escape-room-design) |
 | 协议 | 《人工智能二次创作上下文集合许可与收益分配协议》`0.4-draft`，2026 年 10 月 31 日讨论稿 |
 | 随附全文 | [中文正式条款及附录 A](licenses/ai-context/agreement.zh.md#license-terms) · [English](licenses/ai-context/agreement.en.md#license-terms) · 未约定优先语言 |
 | 上游版本 | [free0mind/ai-context-creation-agreement · `17cc280614742bf1c72fda2cae09381c1a870a16`](https://github.com/free0mind/ai-context-creation-agreement/tree/17cc280614742bf1c72fda2cae09381c1a870a16) |
-| 适用范围 | [下列上下文](#context)中许可人有权许可的部分，合计一个作品。仓内无其他作品配置 |
+| 适用范围 | [下列上下文](#context)中许可人有权许可的部分，合计一个作品。[ST12-A1 归档](WORK-ADOPTION-A1.md) 对应同一作品第一版 |
 
 协议的推荐比例和指南中的算例不改变本作品的 4% 约定。分发相应仓库版本或打包副本时，保留本文件和同版 `licenses/ai-context/`，包括中英文全文、附录及配套资料。
 
@@ -32,16 +32,23 @@
 
 | 路径 | 内容 | 文件数 | 版本校验用 Git 对象 ID |
 | --- | --- | ---: | --- |
-| `deliverables/` | 剧本、时间轴、CAD、三维模型、机电设计、素材、海报、预演、介绍片及总览和校验文件 | 400 | `e66a70f67b282c3638900e5452e8d866a8879a8f` |
-| `output/` | 玩家视角剧情稿与 PDF | 2 | `17ff1a84c5d32261829540a2dc8465fd130ba3ce` |
-| `合作演示/` | 合作伙伴影片、放映页、字幕、索引与封面等 | 6 | `fda3849c9304c772d82556c4df5481bfd753aa80` |
-| `production/` | 设计源稿、提示词、制作与核验程序、工作流 | 153 | `ac32c6c8d1b7453703700faa6c0bc4cb2acc9eef` |
-| `.agents/skills/live-escape-direction/SKILL.md` | 项目创作准则 | 1 | `a14c24eeee103afd7f14b0c5d28a9de55fdf7351` |
-| `README.md` | 该快照的作品说明 | 1 | `d1339b88c79895307d3a1df8629c83d4d5148662` |
+| `V2/deliverables/` | 剧本、联排、CAD、模型、机电、音画素材、双海报、预演与介绍片、离线页面及校验表 | 1246 | `e26c6735eb58281e29c67c94eaeae05adea6c8b4` |
+| `V2/output/` | 玩家视角完整剧情稿与 PDF | 2 | `0ff3266b6b2e3f0a1d7a47a23f9b906ff074d696` |
+| `V2/合作演示/` | 合作放映页、六分钟分享版、索引、字幕、目录及校验文件 | 12 | `e821ada6ae0e26dd46adc1d0e884873e5a8fc1a6` |
+| `V2/src/` | 本版制作、建模、联排、剪辑与复核程序及说明 | 204 | `08d62d9cd60a046b7cf67d4af501a8d63757dc27` |
+| `V2/art/` | 图像创作与用途记录 | 1 | `7d6aa32fd4d20b5951ae445cb3cf9027e5ee4afe` |
+| `V2/notes/` | 修订条件与参考记录 | 1 | `5912e3c2bacd5d5727bfd472d0e6aaff1763e395` |
+| `V2/.agents/skills/live-escape-direction/SKILL.md` | 本版创作准则 | 1 | `23fbd37c6954d9509b76d228dc28e2ff0c84119e` |
+| `V2/README.md` | 第二版导引 | 1 | `bcd2bdea8e265e2d6191da72f1dbd35aa3ed5712` |
 
-目录计数包含随目录保存的辅助文件。可在原仓库用 `git -c core.quotepath=false ls-tree -r be59c037b793f9b15b35b34997d953c435c2b237` 导出逐文件清单。交付目录另附 `deliverables/SHA256SUMS.txt`，其 SHA-256 为 `9668a502aec782646b39f11814a526b7745893f97e1328cb35de99818f224fe8`。
+目录计数按本版提交中的文件计算，包含各自的辅助文件。用 `git -c core.quotepath=false ls-tree -r 0596aba79e38e5537acf37400463c9703f5ad2c3 -- V2` 可导出清单。本地放映母版与仓库分享版为同一剪辑的不同编码，母版及另打包的 ZIP 不计入本表。
 
-仓库管理文件、协议及其指南、未提交的草稿和本地缓存不作为本作品授权。制作所用的 Blender、FFmpeg、系统字库、`production/requirements.txt` 所列依赖及其他第三方代码、模型、素材或个人信息各依原有权利和许可处理。使用相关材料前须核验相应权限。既有授权不因本次配置追溯变更。
+| 仓库校验表 | 校验表本身的 SHA-256 |
+| --- | --- |
+| `V2/deliverables/SHA256SUMS.txt` | `d14ef8dbcb8daa2667f21cd249bd0c1679727f07699036cb9cc50664be101004` |
+| `V2/合作演示/SHA256SUMS.txt` | `4dbffe55c61b3136be5f1e2185cb9a37031fb7de70b06791226e691c4131fbae` |
+
+仓库管理文件、协议及其指南、未提交的草稿和本地缓存不作为本作品授权。制作所用的 Blender、FFmpeg、系统字库、`V2/src/requirements.txt` 所列依赖及其他第三方代码、模型、素材或个人信息各依原有权利和许可处理。使用相关材料前须核验相应权限。既有授权不因本次配置追溯变更。
 
 <a id="share"></a>
 
@@ -65,7 +72,7 @@
 
 ## 6. 继承条件与实际抽点
 
-本作品无上游继承条件。依[第 3 条 d 款](licenses/ai-context/agreement.zh.md#section-3-d)及[第 4 条 e 款](licenses/ai-context/agreement.zh.md#clause-4-e)，本版对直接子作品约定以下分配条件（`ST12-A1-4`），须随引用明示并有效接受。
+本作品无上游继承条件。依[第 3 条 d 款](licenses/ai-context/agreement.zh.md#section-3-d)及[第 4 条 e 款](licenses/ai-context/agreement.zh.md#clause-4-e)，本版对直接子作品约定以下分配条件（`ST12-A2-4`），须随引用明示并有效接受。
 
 **《十二号站》应得金额 = 直接子作品当期可分成的净收入 × 4%。** 同一子作品使用多份剧本、模型或其他素材，只计一次。
 
@@ -118,5 +125,6 @@
 | 记录日期 | 配置 | 作品快照 | 变更 | 生效记录 |
 | --- | --- | --- | --- | --- |
 | 2026-12-17 | ST12-A1 | `be59c037b793` | 首次配置，单级挂载，实际抽点 4% | 待配置／待接受，未生效 |
+| 2026-12-18 | ST12-A2 | `0596aba79e38` | 第二版，按主创本次修订更新作品范围与校验，沿用单级挂载和 4% 分成 | 待配置／待接受，未生效 |
 
 作品版本、挂载、比例、权重或其他条件变更时另存新版本，注明适用范围、生效时间及授权或协商依据。保留原有引用、异议和结算记录。未经有效授权，不追溯改变已有关系。
